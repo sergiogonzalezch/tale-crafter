@@ -1,0 +1,36 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.importlinter]
+root_packages = ["apps", "config"]
+
+[[tool.importlinter.contracts]]
+name = "Layers inside each app"
+type = "layers"
+layers = ["apps.*.routers", "apps.*.services", "apps.*.models"]
+containers = ["apps.users", "apps.projects", "apps.documents", "apps.entities", "apps.jobs", "apps.media", "apps.dossiers", "apps.exporter"]
+
+[[tool.importlinter.contracts]]
+name = "Services do not know adapters"
+type = "forbidden"
+source_modules = ["apps.*.services"]
+forbidden_modules = ["apps.*.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "Filters do not know services"
+type = "forbidden"
+source_modules = ["apps.*.filters"]
+forbidden_modules = ["apps.*.services"]

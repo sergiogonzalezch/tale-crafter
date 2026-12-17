@@ -1,0 +1,9 @@
+django>=5.0,<5.3
+djangorestframework
+django-filter
+bcrypt
+psycopg[binary]
+pytest
+pytest-django
+ruff
+import-linter
