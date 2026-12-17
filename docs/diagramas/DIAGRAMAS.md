@@ -1,4 +1,4 @@
-# DIAGRAMAS — ForgeStory
+# DIAGRAMAS — forge-story
 
 > Consulta rápida mientras programas. Basado en el HOR v2 y en `INSTRUCTION.md`. Los diagramas están en **Mermaid** (se ven en GitHub, VS Code con extensión Mermaid y en `DIAGRAMAS.html`).
 

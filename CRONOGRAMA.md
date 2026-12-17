@@ -1,6 +1,6 @@
-# CRONOGRAMA — ForgeStory (22 fases de 1 semana)
+# CRONOGRAMA — forge-story (22 fases de 1 semana)
 
-> Documento para el **agente de código**. Fuente: HOR de ForgeStory, versión 2 (12/12/2026). Se lee junto con `INSTRUCTION.md`.
+> Documento para el **agente de código**. Fuente: HOR de forge-story, versión 2 (12/12/2026). Se lee junto con `INSTRUCTION.md`.
 
 ## Cómo usar este documento
 

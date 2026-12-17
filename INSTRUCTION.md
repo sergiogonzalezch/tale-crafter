@@ -1,6 +1,6 @@
-# INSTRUCTION.md — Inicializar y construir ForgeStory
+# INSTRUCTION.md — Inicializar y construir forge-story
 
-> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de ForgeStory, versión 2 (12/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
+> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de forge-story, versión 2 (12/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
 
 ---
 
@@ -102,7 +102,7 @@ Estas reglas se **verifican automáticamente** con `import-linter` (ver §5.6).
 ## 4. Estructura de carpetas
 
 ```
-forgestory/
+forge-story/
 ├── INSTRUCTION.md              # este documento
 ├── CRONOGRAMA.md               # fases (para el agente)
 ├── README.md  LICENSE  CHANGELOG.md  SECURITY.md  CONTRIBUTING.md
@@ -491,7 +491,7 @@ Nadie más lee `os.environ` para banderas. Todas nacen **apagadas** o con el val
 ### 8.1 Repositorio y entorno
 
 ```bash
-mkdir forgestory && cd forgestory
+mkdir forge-story && cd forge-story
 git init -b main
 mkdir -p docker docs/{hof,adr,diagramas,api,motores} contracts/forge_contracts scripts backend frontend
 cp /ruta/INSTRUCTION.md /ruta/CRONOGRAMA.md .

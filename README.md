@@ -1,4 +1,4 @@
-# ForgeStory
+# forge-story
 
 Open source, local-first studio to forge stories: worlds, characters and lore generated with your own local models (LM Studio / llama.cpp, ComfyUI).
 
