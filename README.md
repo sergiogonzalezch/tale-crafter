@@ -8,14 +8,16 @@ Estudio open source y *local-first* para crear mundos, personajes y lore a parti
 |---|---|
 | `docs/hof/HOR_tale-crafter_v2.html` | Requisitos y decisiones del proyecto (HOR, versión 2) |
 | `INSTRUCTION.md` | Reglas de construcción: capas, principios, plantilla |
-| `CRONOGRAMA.md` · `docs/plan/CRONOGRAMA.html` | Plan de 22 fases de una semana (versión para el agente y para leer) |
+| `CRONOGRAMA.md` | Plan vigente, de 24 fases de una semana |
+| `docs/plan/CRONOGRAMA.html` | Plan original de 22 fases, sin los cambios posteriores |
+| `USO_RESPONSABLE.md` | Usos no permitidos y responsabilidades |
 | `docs/diagramas/DIAGRAMAS.md` · `.html` | Diagramas de flujo, clases y secuencia |
 | `docs/adr/` | Decisiones técnicas de cada fase |
 | `CHANGELOG.md` | Cambios por fase |
 
 ## Estado
 
-En desarrollo: fases 1 a 4 de 22 completadas. Hay una primera API; el inicio de sesión, el motor de IA y la interfaz llegan después.
+En desarrollo: fases 1 a 4 de 24 completadas. Hay una primera API; el inicio de sesión, el motor de IA y la interfaz llegan después.
 
 | Fase | Contenido | Estado |
 |---:|---|---|
@@ -25,6 +27,7 @@ En desarrollo: fases 1 a 4 de 22 completadas. Hay una primera API; el inicio de 
 | 4 | API v1: proyectos, documentos (lectura), entidades y contenidos | Hecha |
 | 5 | Autenticación local | Siguiente |
 | 7 | Conexión con LM Studio o llama.cpp | Pendiente |
+| 7S | Guardrails de texto | Pendiente |
 | 15 | Interfaz web | Pendiente |
 
 Por ahora el motor de IA se simula en las pruebas: no hacen falta LM Studio, ComfyUI ni GPU.
@@ -72,6 +75,10 @@ curl -u USUARIO http://127.0.0.1:8000/api/v1/projects/
 ```
 
 El contrato completo está en `docs/api/openapi.yaml`. La autenticación básica es solo para desarrollo, hasta la fase 5.
+
+## Uso responsable
+
+Quien usa, modifica o instala tale-crafter es responsable de ese uso y de sus cambios. Los usos no permitidos están en [`USO_RESPONSABLE.md`](USO_RESPONSABLE.md).
 
 ## Nota
 

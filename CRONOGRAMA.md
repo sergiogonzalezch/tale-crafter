@@ -1,4 +1,4 @@
-# CRONOGRAMA — tale-crafter (22 fases de 1 semana)
+# CRONOGRAMA — tale-crafter (24 fases de 1 semana)
 
 > Documento para el **agente de código**. Fuente: HOR de tale-crafter, versión 2 (12/12/2026). Se lee junto con `INSTRUCTION.md`.
 
@@ -12,7 +12,7 @@
 
 ## Resumen
 
-- **Duración:** 22 semanas (una fase por semana). Las fases 21 y 22 absorben la holgura.
+- **Duración:** 24 semanas (una fase por semana). Las fases de seguridad 7S y 11S se añadieron sin renumerar las demás. Las fases 21 y 22 absorben la holgura.
 - **Restricción de la fase 1:** primero se construye el **tronco de la lógica del servicio** (modelos y servicios con puertos y falsos), sin HTTP ni interfaz.
 - **Pila:** Core en Django 5 + DRF; Motor de IA en FastAPI; Qdrant, Redis y PostgreSQL; frontend React 19 + Vite.
 - **Modelos:** motor de texto del usuario (LM Studio o llama.cpp) por API compatible con OpenAI; FLUX.2 [klein] 4B en ComfyUI; embedder integrado `paraphrase-multilingual-MiniLM-L12-v2`.
@@ -26,10 +26,12 @@
 | 5 | API del Core | [Autenticación local y primer arranque](#fase-5) | FR-001, FR-028, FR-029 |
 | 6 | API del Core | [Banderas, Ajustes y salud del sistema](#fase-6) | FR-030, FR-034, FR-040 (parte del Core) |
 | 7 | Motor de IA | [Motor de IA: esqueleto y cliente de LLM](#fase-7) | FR-027, FR-037, FR-038, FR-040 (parte del motor) |
+| 7S | Seguridad | [Guardrails de texto](#fase-7s) | FR-021, SEC-006 |
 | 8 | Motor de IA | [Embedder integrado y almacén vectorial](#fase-8) | FR-039, FR-041, FR-042 |
 | 9 | Motor de IA | [Ingesta de documentos](#fase-9) | FR-003, FR-004, FR-005 |
 | 10 | Motor de IA | [Consulta RAG y streaming](#fase-10) | FR-009, FR-012 |
-| 11 | Motor de IA | [Story Engine y moderación](#fase-11) | FR-008, FR-010, FR-011, FR-021, FR-035 |
+| 11 | Motor de IA | [Story Engine](#fase-11) | FR-008, FR-010, FR-011 |
+| 11S | Seguridad | [Guardrails semánticos y pruebas de ataque](#fase-11s) | FR-021, FR-035 |
 | 12 | Motor de IA | [Generación de imagen con ComfyUI](#fase-12) | FR-014, FR-015, FR-036 |
 | 13 | Motor de IA | [Del contenido confirmado a la imagen](#fase-13) | FR-014, FR-016 |
 | 14 | Motor de IA | [Auto-Discovery de entidades](#fase-14) | FR-006 |
@@ -235,6 +237,8 @@
 - [ ] Comando `createadmin` y bandera `REGISTRATION_MODE` (`closed`, `invite`, `open`; por defecto `closed`).
 - [ ] Limitación de intentos en el login.
 - [ ] `.env.example` con marcadores y verificación de que el arranque exige definir los secretos.
+- [ ] Seguridad (ADR 0005): longitud máxima en todos los textos y listas que acepta la API, y tamaño máximo de petición.
+- [ ] Seguridad: escaneo de secretos y de dependencias en CI (adelantado de la fase 20) y `SECURITY.md`.
 
 **Archivos esperados**
 
@@ -243,14 +247,18 @@
 - `backend/core/apps/users/routers/`
 - `backend/core/apps/users/management/commands/createadmin.py`
 - `backend/core/apps/common/filters/rate_limit.py`
+- `SECURITY.md`
+- `.github/workflows/ci.yml`
 
-**Requisitos del HOR:** FR-001, FR-028, FR-029; SEC-001, SEC-002, SEC-009, SEC-011, SEC-014
+**Requisitos del HOR:** FR-001, FR-028, FR-029; SEC-001, SEC-002, SEC-009, SEC-011, SEC-014; SEC-013
 
 **Criterios de salida**
 
 - [ ] Pruebas de login, refresh, revocación y modo de registro cerrado.
 - [ ] Arrancar sin `SECRET_KEY` falla con un mensaje claro.
 - [ ] Prueba específica: un refresh token no sirve como access token.
+- [ ] Un texto por encima del límite devuelve 400 y no llega al servicio.
+- [ ] CI falla si detecta un secreto o una dependencia con una vulnerabilidad conocida.
 
 **No hacer (YAGNI)**
 
@@ -273,6 +281,9 @@
 - [ ] Endpoints `/api/v1/settings/`, `/health/` y `/version/`.
 - [ ] Utilidad para que un router de una función futura devuelva 404 cuando su bandera está apagada.
 - [ ] Pruebas con banderas encendidas y apagadas.
+- [ ] Seguridad (ADR 0005): veredictos `allowed`, `blocked` y `unverified` en el contrato del motor; error de dominio propio para el contenido bloqueado.
+- [ ] Seguridad: un bloqueo deja el job o el documento en `failed`, no guarda el texto y crea una fila en `ModerationLog`.
+- [ ] Seguridad: `unverified` continúa y se registra con `DEPLOYMENT_PROFILE=local`, y se bloquea con `hosted`.
 
 **Archivos esperados**
 
@@ -280,13 +291,15 @@
 - `backend/core/apps/common/services/settings_service.py`
 - `backend/core/apps/common/routers/health.py`
 - `backend/core/config/settings/`
+- `backend/core/apps/jobs/services/moderation_log_service.py`
 
-**Requisitos del HOR:** FR-030, FR-034, FR-040 (parte del Core); NFR-023, NFR-025; BAN-001 a BAN-008
+**Requisitos del HOR:** FR-030, FR-034, FR-040 (parte del Core); NFR-023, NFR-025; BAN-001 a BAN-008; FR-021, SEC-006 (parte del Core)
 
 **Criterios de salida**
 
 - [ ] Con todas las banderas apagadas la API no expone rutas de compartición ni comunidad.
 - [ ] Los valores por defecto están documentados en `.env.example`.
+- [ ] Los tres veredictos están probados en ambos perfiles con un motor falso.
 
 **No hacer (YAGNI)**
 
@@ -333,10 +346,51 @@
 
 ---
 
+<a id="fase-7s"></a>
+## Fase 7S — Guardrails de texto
+
+**Semana:** 8 · **Bloque:** Seguridad
+
+**Objetivo.** Filtrar y delimitar el texto antes de que exista la ingesta o la generación, sin depender de ningún modelo (ADR 0005).
+
+**Tareas**
+
+- [ ] Normalizador de texto para detección: caracteres invisibles, letras parecidas de otros alfabetos, letras espaciadas y texto completo sin truncar.
+- [ ] Filtro por regex con patrones separados de entrada y salida, basado en el del prototipo; detecta alfabetos no cubiertos y bloques codificados y los marca `unverified`. Se usa a través del puerto `Moderator`.
+- [ ] Constructor de prompts con system prompt fijo, datos en un mensaje aparte, delimitadores aleatorios y marcas del modelo neutralizadas.
+- [ ] Protección de las reglas: viven en el servidor, sin bandera, ajuste ni endpoint que las desactive o modifique; huella de los archivos de reglas visible en `/health/`.
+- [ ] Colección de casos (ataques, evasiones y ficción legítima) ejecutada en CI.
+
+**Archivos esperados**
+
+- `backend/ai_engine/app/filters/text_normalizer.py`
+- `backend/ai_engine/app/filters/lexical_guard.py`
+- `backend/ai_engine/app/services/prompt_builder.py`
+- `backend/ai_engine/app/services/guard_integrity.py`
+- `backend/ai_engine/app/tests/security/`
+- `.github/CODEOWNERS`
+
+**Requisitos del HOR:** FR-021; SEC-006
+
+**Criterios de salida**
+
+- [ ] Una palabra bloqueada lo sigue estando con letras rusas o griegas, caracteres invisibles o letras espaciadas, y también al final de un texto largo.
+- [ ] La ficción legítima de la colección pasa sin bloqueos, incluidos nombres en otros alfabetos.
+- [ ] Un dato que imita un delimitador o una marca del modelo no altera la estructura del prompt.
+- [ ] Ninguna petición a la API, bandera o ajuste cambia el veredicto de un texto bloqueado.
+- [ ] Si un archivo de reglas no coincide con su huella, `/health/` indica «reglas modificadas».
+
+**No hacer (YAGNI)**
+
+- No cifrar ni ofuscar las reglas: la clave tendría que distribuirse con el código.
+- No añadir palabras idioma por idioma: lo no cubierto es `unverified`.
+
+---
+
 <a id="fase-8"></a>
 ## Fase 8 — Embedder integrado y almacén vectorial
 
-**Semana:** 8 · **Bloque:** Motor de IA
+**Semana:** 9 · **Bloque:** Motor de IA
 
 **Objetivo.** Generar y guardar vectores sin depender del motor de texto.
 
@@ -374,7 +428,7 @@
 <a id="fase-9"></a>
 ## Fase 9 — Ingesta de documentos
 
-**Semana:** 9 · **Bloque:** Motor de IA
+**Semana:** 10 · **Bloque:** Motor de IA
 
 **Objetivo.** Subir documentos y dejarlos indexados de forma asíncrona.
 
@@ -386,6 +440,8 @@
 - [ ] Cola de trabajos (Celery + Redis) en el Core que invoca al Motor de IA; reintentos y error visible.
 - [ ] Notas escritas por el usuario («Biblia del mundo») con indexación inmediata.
 - [ ] Hash de contenido para evitar indexar dos veces el mismo archivo.
+- [ ] Seguridad (ADR 0005): comprobar el tipo real del archivo, no solo su extensión, y limitar páginas, texto extraído y tiempo de extracción.
+- [ ] Seguridad: moderar el documento completo antes de indexarlo; avisar si contiene frases que parecen instrucciones para el modelo.
 
 **Archivos esperados**
 
@@ -396,12 +452,13 @@
 - `backend/core/apps/documents/services/ingest_dispatch.py`
 - `backend/core/apps/documents/routers/`
 
-**Requisitos del HOR:** FR-003, FR-004, FR-005; MOD-004, MOD-010
+**Requisitos del HOR:** FR-003, FR-004, FR-005; MOD-004, MOD-010; SEC-006
 
 **Criterios de salida**
 
 - [ ] Subir un PDF de prueba lo deja `indexed` y buscable en Qdrant.
 - [ ] Un archivo corrupto queda `failed` con mensaje y sin bloquear la cola.
+- [ ] Un archivo con extensión falsa se rechaza y un documento bloqueado no deja vectores en Qdrant.
 
 **No hacer (YAGNI)**
 
@@ -413,7 +470,7 @@
 <a id="fase-10"></a>
 ## Fase 10 — Consulta RAG y streaming
 
-**Semana:** 10 · **Bloque:** Motor de IA
+**Semana:** 11 · **Bloque:** Motor de IA
 
 **Objetivo.** Responder preguntas sobre el mundo con citas auditables y respuesta en vivo.
 
@@ -424,6 +481,9 @@
 - [ ] Al terminar, el Core guarda `GeneratedText` y `RagCitation` (fragmento, posición, puntuación).
 - [ ] Caché semántica opcional en Redis, con invalidación al cambiar documentos.
 - [ ] Cancelación de la generación desde el cliente.
+- [ ] Seguridad (ADR 0005): moderar la petición antes de buscar y la respuesta por tramos, antes de enviarlos al cliente.
+- [ ] Seguridad: la búsqueda se limita siempre a la colección del proyecto y los fragmentos entran por el constructor de prompts.
+- [ ] Seguridad: pruebas con documentos maliciosos, automáticas con un LLM simulado y manuales con LM Studio.
 
 **Archivos esperados**
 
@@ -433,12 +493,14 @@
 - `backend/core/apps/jobs/routers/stream.py`
 - `backend/ai_engine/app/adapters/cache_redis.py`
 
-**Requisitos del HOR:** FR-009, FR-012; NFR-012
+**Requisitos del HOR:** FR-009, FR-012; NFR-012; FR-021, SEC-006
 
 **Criterios de salida**
 
 - [ ] Una pregunta devuelve tokens en vivo y, al final, las citas guardadas.
 - [ ] Las citas conservan su fragmento aunque el documento se borre.
+- [ ] Un tramo bloqueado no llega al cliente, corta la generación y no se guarda.
+- [ ] Las pruebas con documentos maliciosos no cambian la tarea ni revelan el system prompt; los resultados con el modelo real quedan documentados.
 
 **No hacer (YAGNI)**
 
@@ -447,33 +509,29 @@
 ---
 
 <a id="fase-11"></a>
-## Fase 11 — Story Engine y moderación
+## Fase 11 — Story Engine
 
-**Semana:** 11 · **Bloque:** Motor de IA
+**Semana:** 12 · **Bloque:** Motor de IA
 
-**Objetivo.** Generación por categoría con control de extensión, varios personajes y filtros de contenido.
+**Objetivo.** Generación por categoría con control de extensión y varios personajes.
 
 **Tareas**
 
 - [ ] Plantillas de prompt por categoría y tipo de entidad (backstory, appearance, scene, lore).
 - [ ] Recuperación multicanal: un canal por entidad y uno de contexto común.
 - [ ] Control de extensión (sinopsis, escena, crónica).
-- [ ] Filtros de moderación de entrada, salida y documento con registro en `moderation_log`.
-- [ ] Cierre abierto si el moderador falla (la petición continúa y se registra el fallo).
 
 **Archivos esperados**
 
 - `backend/ai_engine/app/services/story_engine.py`
 - `backend/ai_engine/app/services/prompt_templates.py`
-- `backend/ai_engine/app/filters/moderation.py`
-- `backend/core/apps/jobs/services/moderation_log_service.py`
 
-**Requisitos del HOR:** FR-008, FR-010, FR-011, FR-021, FR-035; SEC-006; MOD-013
+**Requisitos del HOR:** FR-008, FR-010, FR-011; MOD-013
 
 **Criterios de salida**
 
 - [ ] Prueba con dos entidades que mezcla contexto de ambas.
-- [ ] Cada activación de un filtro deja una fila en `moderation_log`.
+- [ ] Todos los prompts pasan por el constructor de la fase 7S y sus respuestas por los filtros.
 
 **No hacer (YAGNI)**
 
@@ -482,10 +540,44 @@
 
 ---
 
+<a id="fase-11s"></a>
+## Fase 11S — Guardrails semánticos y pruebas de ataque
+
+**Semana:** 13 · **Bloque:** Seguridad
+
+**Objetivo.** Cubrir la intención y los idiomas que la regex no alcanza, y comprobar las defensas con el modelo real (ADR 0005).
+
+**Tareas**
+
+- [ ] Moderador semántico (Llama Guard 3) como segunda implementación del puerto `Moderator`, para entrada, salida y documento.
+- [ ] Si el moderador falla, el veredicto es `unverified`: continúa en `local`, se bloquea en `hosted`, y siempre se registra.
+- [ ] Comprobar qué idiomas cubre el moderador; los demás siguen como `unverified`.
+- [ ] Ataques con LM Studio: peticiones, documentos maliciosos e inyección de prompts.
+- [ ] Ajustar patrones y categorías para reducir los falsos bloqueos en ficción.
+
+**Archivos esperados**
+
+- `backend/ai_engine/app/adapters/moderator_llama_guard.py`
+- `docs/seguridad.md`
+
+**Requisitos del HOR:** FR-021, FR-035 (texto); SEC-006
+
+**Criterios de salida**
+
+- [ ] La colección de casos se ejecuta con y sin moderador semántico, y se documentan las diferencias por idioma.
+- [ ] Cada activación de un filtro deja una fila en `moderation_log`.
+- [ ] Los ataques que aún funcionan quedan documentados como límites conocidos.
+
+**No hacer (YAGNI)**
+
+- No entrenar ni ajustar modelos.
+
+---
+
 <a id="fase-12"></a>
 ## Fase 12 — Generación de imagen con ComfyUI
 
-**Semana:** 12 · **Bloque:** Motor de IA
+**Semana:** 14 · **Bloque:** Motor de IA
 
 **Objetivo.** Generar imágenes de forma asíncrona con FLUX.2 [klein] 4B.
 
@@ -496,6 +588,7 @@
 - [ ] Job `image_diffusion`: responde 202, procesa en segundo plano y registra el estado.
 - [ ] Almacenamiento de activos en disco local o MinIO mediante `StoragePort`; registro de `MediaAsset`.
 - [ ] Carga y descarga secuencial del modelo de imagen respecto al de texto cuando comparten GPU.
+- [ ] Seguridad (ADR 0005): moderar el prompt de imagen antes de enviarlo; filtro opcional del resultado (FR-035, PD-028).
 
 **Archivos esperados**
 
@@ -506,12 +599,13 @@
 - `backend/core/apps/media/adapters/storage_local.py`
 - `backend/core/apps/media/services/media_service.py`
 
-**Requisitos del HOR:** FR-014, FR-015, FR-036; NFR-019, NFR-027
+**Requisitos del HOR:** FR-014, FR-015, FR-036; NFR-019, NFR-027; FR-035
 
 **Criterios de salida**
 
 - [ ] Con `IMAGE_BACKEND=mock` el flujo completo corre sin GPU.
 - [ ] Con ComfyUI real se genera una imagen y queda registrada con semilla y parámetros.
+- [ ] Un prompt bloqueado no llega a ComfyUI.
 
 **No hacer (YAGNI)**
 
@@ -523,7 +617,7 @@
 <a id="fase-13"></a>
 ## Fase 13 — Del contenido confirmado a la imagen
 
-**Semana:** 13 · **Bloque:** Motor de IA
+**Semana:** 15 · **Bloque:** Motor de IA
 
 **Objetivo.** Conectar texto e imagen: solo se genera imagen desde un contenido confirmado.
 
@@ -534,6 +628,7 @@
 - [ ] Asignación de imágenes a la entidad con rol (avatar, banner, galería) y orden.
 - [ ] URLs prefirmadas o servidas con control de acceso; los activos nunca son públicos por defecto.
 - [ ] Regla de dominio: rechazar la petición si el contenido no está confirmado.
+- [ ] Seguridad (ADR 0005): validar los atributos visuales con un esquema estricto y volver a moderar el prompt si el usuario lo edita.
 
 **Archivos esperados**
 
@@ -558,7 +653,7 @@
 <a id="fase-14"></a>
 ## Fase 14 — Auto-Discovery de entidades
 
-**Semana:** 14 · **Bloque:** Motor de IA
+**Semana:** 16 · **Bloque:** Motor de IA
 
 **Objetivo.** Proponer entidades a partir de los documentos subidos para darlas de alta con un clic.
 
@@ -568,6 +663,7 @@
 - [ ] Endpoint de propuestas y de aceptación individual o masiva.
 - [ ] Detección de duplicados contra entidades existentes (nombre único por proyecto).
 - [ ] Ejecución asíncrona con estado consultable.
+- [ ] Seguridad (ADR 0005): validar las propuestas con un esquema estricto (tipo, longitud y cantidad) y descartar las que no lo cumplan.
 
 **Archivos esperados**
 
@@ -591,7 +687,7 @@
 <a id="fase-15"></a>
 ## Fase 15 — Frontend: base y asistente de primer uso
 
-**Semana:** 15 · **Bloque:** Interfaz
+**Semana:** 17 · **Bloque:** Interfaz
 
 **Objetivo.** Cimientos de la interfaz y configuración de motores desde pantalla.
 
@@ -627,7 +723,7 @@
 <a id="fase-16"></a>
 ## Fase 16 — Frontend: estudio, documentos y RAG
 
-**Semana:** 16 · **Bloque:** Interfaz
+**Semana:** 18 · **Bloque:** Interfaz
 
 **Objetivo.** Trabajo diario del creador: proyectos, entidades, documentos y preguntas con streaming.
 
@@ -638,6 +734,7 @@
 - [ ] Panel de consulta con respuesta en streaming, citas desplegables y cancelación.
 - [ ] Revisión de propuestas de Auto-Discovery.
 - [ ] Aviso de «reindexar» si cambió el modelo de embeddings.
+- [ ] Seguridad (ADR 0005): mostrar Markdown sin HTML activo ni recursos remotos, y avisar de textos sin verificar.
 
 **Archivos esperados**
 
@@ -661,7 +758,7 @@
 <a id="fase-17"></a>
 ## Fase 17 — Frontend: contenido, imágenes y fichas
 
-**Semana:** 17 · **Bloque:** Interfaz
+**Semana:** 19 · **Bloque:** Interfaz
 
 **Objetivo.** Editar y confirmar contenido, generar imágenes y componer la ficha de la entidad.
 
@@ -671,6 +768,7 @@
 - [ ] Generación de imagen con prompt editable y vista de estado.
 - [ ] Galería y asignación de roles de imagen.
 - [ ] Editor de secciones del dossier con orden y imagen destacada.
+- [ ] Seguridad (ADR 0005): usar el mismo visor seguro de Markdown en contenidos y fichas.
 
 **Archivos esperados**
 
@@ -693,7 +791,7 @@
 <a id="fase-18"></a>
 ## Fase 18 — Dossier y exportación de la ficha
 
-**Semana:** 18 · **Bloque:** Producto
+**Semana:** 20 · **Bloque:** Producto
 
 **Objetivo.** Compartir es exportar: ZIP, Markdown, HTML estático y PDF.
 
@@ -704,6 +802,7 @@
 - [ ] Garantía de que la exportación no incluye secretos ni datos de otros usuarios.
 - [ ] Botón de exportar en la interfaz y descarga.
 - [ ] Formato de exportación documentado en `docs/formato-exportacion.md`.
+- [ ] Seguridad (ADR 0005): sanear el HTML y el Markdown exportados, sin scripts ni recursos remotos.
 
 **Archivos esperados**
 
@@ -718,6 +817,7 @@
 
 - [ ] El HTML exportado se abre sin red y sin servidor.
 - [ ] Prueba automática que busca secretos y datos ajenos en el archivo exportado.
+- [ ] Un contenido con HTML o imágenes remotas se exporta sin contenido activo ni peticiones de red.
 
 **No hacer (YAGNI)**
 
@@ -728,7 +828,7 @@
 <a id="fase-19"></a>
 ## Fase 19 — Contenedores, instalación y guía de motores
 
-**Semana:** 19 · **Bloque:** Producto
+**Semana:** 21 · **Bloque:** Producto
 
 **Objetivo.** Que un tercero instale el proyecto con pocos pasos.
 
@@ -766,17 +866,18 @@
 <a id="fase-20"></a>
 ## Fase 20 — Seguridad, calidad y observabilidad
 
-**Semana:** 20 · **Bloque:** Producto
+**Semana:** 22 · **Bloque:** Producto
 
 **Objetivo.** Endurecer lo construido y dejar la calidad medible.
 
 **Tareas**
 
 - [ ] Límites de tasa por tipo, cabeceras de seguridad y revisión de CSRF y cookies.
-- [ ] Escaneo de secretos y de dependencias en CI; inventario de licencias.
+- [ ] Inventario de licencias (el escaneo de secretos y dependencias se adelantó a la fase 5).
 - [ ] Logging estructurado con identificador de petición y de job; métricas básicas.
 - [ ] Pruebas de contrato en CI contra un servidor simulado compatible con OpenAI y manual con LM Studio y llama.cpp.
 - [ ] Pruebas de rendimiento de los endpoints de listado y de la ingesta.
+- [ ] Seguridad (ADR 0005): repasar todas las defensas con la colección de casos completa y el modelo real.
 
 **Archivos esperados**
 
@@ -801,7 +902,7 @@
 <a id="fase-21"></a>
 ## Fase 21 — Banderas de despliegue futuro y opcionales
 
-**Semana:** 21 · **Bloque:** Cierre
+**Semana:** 23 · **Bloque:** Cierre
 
 **Objetivo.** Dejar preparado, apagado y probado, lo que podría activarse en un despliegue.
 
@@ -833,7 +934,7 @@
 <a id="fase-22"></a>
 ## Fase 22 — Estabilización y publicación
 
-**Semana:** 22 · **Bloque:** Cierre
+**Semana:** 24 · **Bloque:** Cierre
 
 **Objetivo.** Cerrar la versión inicial y dejar el proyecto listo para recibir contribuciones.
 
@@ -884,4 +985,6 @@
 | VRAM insuficiente al combinar LLM e imagen (RK-020) | Carga secuencial desde la fase 12 y modo `mock` para desarrollar. |
 | Cambios del motor de texto elegido (RK-021) | Un solo cliente compatible con OpenAI y pruebas de contrato en la fase 20. |
 | Licencias de modelos (RK-011, RK-019) | Los pesos nunca van en el repositorio; revisión en la fase 22. |
+| Evasión de los filtros o inyección de prompts | Varias capas, veredicto `unverified` y colección de casos en CI desde la fase 7S (ADR 0005). |
+| Las fases 7S y 11S alargan el plan | Se recorta primero la fase 21, que es opcional. La 7S no se recorta. |
 | Retrasos acumulados | Las fases 21 y 22 absorben holgura; lo opcional de la 21 se recorta primero. |
