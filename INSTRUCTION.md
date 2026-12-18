@@ -24,7 +24,7 @@
 | Texto (LLM) | El usuario abre **su** motor (LM Studio o llama.cpp). El sistema solo usa una **API compatible con OpenAI** y una dirección configurable. Nunca arranca el motor. |
 | Embeddings | **Embedder integrado** en el Motor de IA: `paraphrase-multilingual-MiniLM-L12-v2` (384 dim., CPU, `sentence-transformers`). Se descarga en el primer arranque a una carpeta del anfitrión; **no** va en la imagen de Docker. |
 | Imagen | **FLUX.2 [klein] 4B** en ComfyUI (externo, por dirección). Backends: `comfyui`, `mock` (y `runpod` opcional). |
-| Frontend | React 19 + Vite + TypeScript. |
+| Frontend | **Angular 22** + TypeScript (SPA), con **spartan/ui** para los componentes y **Tailwind CSS 4** para los estilos (ADR 0007). |
 | Modelos pesados | Nunca en el repositorio ni en volúmenes de Docker. |
 
 ---
@@ -35,7 +35,7 @@ Cada principio tiene una **regla comprobable**. Si no se puede comprobar, no es 
 
 ### 2.1 KISS — mantenlo simple
 - Una función o clase hace una cosa y cabe en una pantalla (≈ 40 líneas por método).
-- Sin metaprogramación, sin decoradores mágicos propios, sin frameworks de inyección de dependencias.
+- Sin metaprogramación, sin decoradores mágicos propios, sin frameworks de inyección de dependencias (en el frontend se usa la propia de Angular).
 - **Regla:** si una solución necesita un diagrama para entenderse, hay una más simple.
 
 ### 2.2 YAGNI — no lo construyas hasta necesitarlo
@@ -151,7 +151,11 @@ tale-crafter/
 │           ├── adapters/       # llm_openai.py, embedder_st.py, vector_qdrant.py, image_comfy.py, image_mock.py
 │           └── tests/
 ├── frontend/
-│   └── src/{app/, features/<feature>/{api,components,hooks,pages}, shared/{api,ui,lib}}
+│   ├── angular.json  package.json
+│   └── src/
+│       ├── styles/             # Tailwind y variables del tema
+│       └── app/{core/{api,layout}, features/<feature>/{data-access,components,pages}, shared/{ui,util}}
+│                               # shared/ui: componentes helm de spartan/ui, copiados
 └── scripts/                    # preload_embedder.py y utilidades de desarrollo
 ```
 
@@ -484,7 +488,7 @@ Nadie más lee `os.environ` para banderas. Todas nacen **apagadas** o con el val
 
 ## 8. Inicializar el proyecto (fase 1, día 1)
 
-> Requisitos: Python 3.12, Node 20+, Docker, Git, `make`.
+> Requisitos: Python 3.12, Node 24 LTS (solo desde la fase 15), Docker, Git, `make`.
 
 ### 8.1 Repositorio y entorno
 
@@ -582,7 +586,7 @@ dev-down:
 
 ### 8.7 Motor de IA y frontend
 
-No se crean en la fase 1. Se inicializan con la **misma plantilla de capas** en las fases 7 y 15 respectivamente.
+No se crean en la fase 1. El Motor de IA se inicializa en la fase 7 con la **misma plantilla de capas**. El frontend se inicializa en la fase 15 con Angular CLI y la estructura de §4: `data-access` habla con la API, `components` solo presenta y `pages` une ambos. Las reglas de uso de spartan/ui y Tailwind están en el ADR 0007.
 
 ### 8.8 Primer commit
 

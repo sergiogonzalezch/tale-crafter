@@ -313,7 +313,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     </defs>
     <!-- clientes -->
     <rect class="s-box" x="40" y="15" width="380" height="62"/>
-    <text class="s-tb" x="230" y="40" text-anchor="middle">Frontend SPA (React 19 / Vite)</text>
+    <text class="s-tb" x="230" y="40" text-anchor="middle">Frontend SPA (Angular 22)</text>
     <text class="s-ts" x="230" y="60" text-anchor="middle">Estudio: proyectos, entidades, panel RAG + imagen</text>
     <rect class="s-fut" x="480" y="15" width="380" height="62"/>
     <text class="s-tb" x="670" y="40" text-anchor="middle">Lector público (Fase 2)</text>
@@ -362,7 +362,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <path class="s-ln" d="M740 278V390"/>
     <path class="s-ld" d="M800 278V345H827V390"/>
     <text class="s-ts" x="30" y="470">Almacenes del Core</text><text class="s-ts" x="470" y="470">Almacén vectorial y motores de inferencia</text>
-    <text class="s-ts" x="30" y="500">Fuente: [S3 §3.1], ajustada con [U1]. Trazo discontinuo = futuro. El prototipo actual agrupa API e IA en un único backend FastAPI [S1][S2].</text>
+    <text class="s-ts" x="30" y="500">Fuente: [S3 §3.1], ajustada con [U1] y [U3]. Trazo discontinuo = futuro. El prototipo actual agrupa API e IA en un único backend FastAPI [S1][S2].</text>
     <text class="s-ts" x="30" y="520">Por defecto todo se ejecuta en local (self-hosted); RunPod, S3/R2 y el login con Google son opcionales. Motor de texto y modelo de imagen: [U2].</text>
   </svg>
   <figcaption>Figura 1. Arquitectura conceptual objetivo (tale-crafter 2.0). En modo local, LM Studio y ComfyUI se ejecutan como servicios del anfitrión (7.2).</figcaption>
@@ -461,9 +461,10 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 
   <h3>8.4 Componentes del Frontend <span class="tag pl">PLANIFICADO</span></h3>
   <ul>
-    <li><b>Fase 1:</b> <code>RagPromptBox</code>, <code>GenerationStreamView</code>, <code>ImageGeneratorPanel</code>, <code>AssetGallery</code>; páginas Login, Projects, ProjectDetail y EntityStudio; hooks <code>useStreaming</code>, <code>useExport</code>, <code>useJobStatus</code> [S3 §7.1].</li>
+    <li><b>Fase 1:</b> <code>RagPromptBox</code>, <code>GenerationStreamView</code>, <code>ImageGeneratorPanel</code>, <code>AssetGallery</code>; páginas Login, Projects, ProjectDetail y EntityStudio; servicios <code>StreamingService</code>, <code>ExportService</code> y <code>JobStatusService</code>, que sustituyen a los hooks de React del plan original [S3 §7.1][U3].</li>
     <li><b>Fase 2:</b> <code>SectionEditor</code>, <code>AssetSelectorModal</code>, <code>CleanReaderLayout</code>, <code>DossierEditorPage</code>, <code>PublicReaderPage</code> [S3 §7.2].</li>
     <li><b>Fase 3:</b> <code>AudioGeneratorPanel</code>, <code>AudioPlayerWidget</code>, <code>VideoPreviewModal</code>, <code>AmbientAudioPlayer</code> [S3 §7.3].</li>
+    <li><b>Base visual:</b> componentes de spartan/ui y estilos con Tailwind CSS 4 (ADR 0007) [U3].</li>
   </ul>
   <h3>8.5 Componentes de distribución open source <span class="tag pr">PROPUESTO</span> [U1]</h3>
   <ul>
@@ -729,7 +730,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">TEC-004</td><td>Vectorial</td><td>Qdrant</td><td><span class="tag ex">EXISTENTE</span></td><td>[S2][S3]</td></tr>
     <tr><td class="id">TEC-005</td><td>LLM</td><td>LM Studio como servidor local (alternativa: llama.cpp <code>llama-server</code>); modelos GGUF candidatos del diseño previo: Llama 3.2 y Llama Guard 3 (moderación), pendientes de confirmar (PD-019)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U2][S2][S3]</td></tr>
     <tr><td class="id">TEC-006</td><td>Imagen</td><td>ComfyUI (GPL-3.0, servicio externo), RunPod opcional; modelo FLUX.2 [klein] 4B (Apache-2.0) en lugar de Flux / SDXL genéricos</td><td><span class="tag pr">PROPUESTO</span></td><td>[U2][S2][S3]</td></tr>
-    <tr><td class="id">TEC-007</td><td>Frontend</td><td>React 19, Vite, TypeScript (archivos <code>.tsx</code>)</td><td><span class="tag pl">PLANIFICADO</span></td><td>[S3 §3.1, §7.1]</td></tr>
+    <tr><td class="id">TEC-007</td><td>Frontend</td><td>Angular 22, TypeScript, spartan/ui y Tailwind CSS 4 (ADR 0007). Sustituye a React 19 + Vite [S3 §3.1, §7.1]</td><td><span class="tag pl">PLANIFICADO</span></td><td>[U3]</td></tr>
     <tr><td class="id">TEC-008</td><td>Infraestructura</td><td>Docker Compose, Nginx, Redis, MinIO / S3 / R2</td><td><span class="tag pl">PLANIFICADO</span></td><td>[S3 §7.1]</td></tr>
     <tr><td class="id">TEC-009</td><td>Testing</td><td>pytest</td><td><span class="tag ex">EXISTENTE</span></td><td>[S1 §5]</td></tr>
     <tr><td class="id">TEC-010</td><td>Documentación técnica</td><td>Mermaid (ERD, secuencia, estados, clases)</td><td><span class="tag ex">EXISTENTE</span></td><td>[S2][S3]</td></tr>
@@ -870,7 +871,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 <!-- ===================== 19 ===================== -->
 <section id="s19" class="gauth">
   <h2>19. Autenticación con Google <span class="tag pr">PROPUESTO</span></h2>
-  <div class="callout prop"><b>Estado:</b> funcionalidad <u>propuesta, no desarrollada</u>. El diseño se adapta a la arquitectura documentada: login local con JWT en <code>apps/users</code> del Core Django [S3 §7.1], SPA React 19 [S3 §3.1] y, en el prototipo, un backend FastAPI con hash bcrypt y <code>token_version</code> [S2 §3.1]. Las rutas, nombres de tablas y configuraciones son propuestas pendientes de validación. En la versión 2 (proyecto mayormente open source) la integración es <b>opcional y está desactivada por defecto</b>: el login local sigue siendo el método primario y cada operador de una instancia auto-hospedada registra su propio cliente OAuth en Google Cloud [U1]. Como la documentación no describe los endpoints de autenticación actuales, se asume que emiten JWT propios.</div>
+  <div class="callout prop"><b>Estado:</b> funcionalidad <u>propuesta, no desarrollada</u>. El diseño se adapta a la arquitectura documentada: login local con JWT en <code>apps/users</code> del Core Django [S3 §7.1], SPA Angular 22 [U3] y, en el prototipo, un backend FastAPI con hash bcrypt y <code>token_version</code> [S2 §3.1]. Las rutas, nombres de tablas y configuraciones son propuestas pendientes de validación. En la versión 2 (proyecto mayormente open source) la integración es <b>opcional y está desactivada por defecto</b>: el login local sigue siendo el método primario y cada operador de una instancia auto-hospedada registra su propio cliente OAuth en Google Cloud [U1]. Como la documentación no describe los endpoints de autenticación actuales, se asume que emiten JWT propios.</div>
 
   <h3>19.1 Objetivo</h3>
   <p>Permitir que un creador se registre e inicie sesión con su cuenta de Google, reduciendo la fricción de alta, sin eliminar el login local ni comprometer el principio de privacidad por defecto [S3 §1.1.1].</p>
@@ -900,7 +901,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     </defs>
     <!-- actors -->
     <rect class="s-prop" x="30" y="12" width="130" height="36"/><text class="s-tb" x="95" y="35" text-anchor="middle">Usuario</text>
-    <rect class="s-box" x="225" y="12" width="150" height="36"/><text class="s-tb" x="300" y="35" text-anchor="middle">SPA React (GIS)</text>
+    <rect class="s-box" x="225" y="12" width="150" height="36"/><text class="s-tb" x="300" y="35" text-anchor="middle">SPA Angular (GIS)</text>
     <rect class="s-box" x="445" y="12" width="140" height="36"/><text class="s-tb" x="515" y="35" text-anchor="middle">Google</text>
     <rect class="s-box" x="650" y="12" width="110" height="36"/><text class="s-tb" x="705" y="35" text-anchor="middle">Core API</text>
     <rect class="s-db" x="795" y="12" width="85" height="36"/><text class="s-tb" x="837" y="35" text-anchor="middle">BD</text>
@@ -999,7 +1000,7 @@ user_identities
     <tr><td class="id">GFR-003</td><td>Tabla <code>user_identities</code> y migración; <code>hashed_password</code> nullable.</td><td>Backend / BD</td></tr>
     <tr><td class="id">GFR-004</td><td>Alta automática de usuarios nuevos con <code>username</code> único generado.</td><td>Backend</td></tr>
     <tr><td class="id">GFR-005</td><td>Flujo de vinculación segura con cuentas locales (confirmación previa) y endpoint de desvinculación.</td><td>Backend</td></tr>
-    <tr><td class="id">GFR-006</td><td>Botón «Continuar con Google» (GIS) en <code>LoginPage.tsx</code>, con generación y envío de <code>nonce</code>.</td><td>Frontend</td></tr>
+    <tr><td class="id">GFR-006</td><td>Botón «Continuar con Google» (GIS) en el componente <code>LoginPage</code>, con generación y envío de <code>nonce</code>.</td><td>Frontend</td></tr>
     <tr><td class="id">GFR-007</td><td>Gestión de errores y cancelaciones en la interfaz (sección 19.8) y estado de carga.</td><td>Frontend</td></tr>
     <tr><td class="id">GFR-008</td><td>Sección de perfil para vincular/desvincular Google y mostrar métodos de acceso.</td><td>Frontend</td></tr>
     <tr><td class="id">GFR-009</td><td>Feature flag <code>AUTH_GOOGLE_ENABLED</code> para activar/desactivar sin despliegue de código; desactivada por defecto.</td><td>Ambos</td></tr>
@@ -1035,9 +1036,8 @@ GOOGLE_ALLOWED_HD=            # opcional: dominio permitido
 GOOGLE_JWKS_CACHE_SECONDS=3600
 JWT_SECRET_KEY=&lt;secreto-propio&gt;
 
-# Frontend (Vite)
-VITE_GOOGLE_CLIENT_ID=&lt;client-id&gt;.apps.googleusercontent.com
-VITE_AUTH_GOOGLE_ENABLED=false</code></pre>
+# Frontend (Angular): sin variables propias.
+# Recibe del Core, en tiempo de ejecución, la bandera y el client ID (nunca el secreto).</code></pre>
   <p>Cada entorno (desarrollo, staging, producción) debe usar un <i>client ID</i> propio o, como mínimo, orígenes autorizados distintos. En un proyecto open source, estos valores pertenecen a cada operador: se definen en su <code>.env</code> y nunca se versionan.</p>
 
   <h3>19.12 Criterios de aceptación</h3>
@@ -1230,7 +1230,7 @@ VITE_AUTH_GOOGLE_ENABLED=false</code></pre>
     <tr><td class="id">S3</td><td><code>MASTER-PLAN-ESTUDIO-CREATIVO-IA.md</code></td><td>Visión 2.0, esquema 11 tablas, arquitectura, secuencias, fases, árbol de directorios, Story Engine y taxonomía de entidades.</td></tr>
     <tr><td class="id">U1</td><td>Indicaciones del responsable del proyecto (13/11/2026)</td><td>Proyecto mayormente open source, local-first; compartir = exportar la ficha; despliegue futuro mediante banderas; se conserva Django.</td></tr>
     <tr><td class="id">U2</td><td>Indicaciones del responsable del proyecto (12/12/2026)</td><td>Se abandona Ollama; se adopta LM Studio como motor de texto principal, con llama.cpp como alternativa intercambiable (se evaluaron también ComfyUI y Unsloth); se mantiene FLUX.2 [klein] 4B como modelo de imagen (Krea 2 descartada por ahora).</td></tr>
-    <tr><td class="id">U3</td><td>Indicaciones del responsable del proyecto (17/12/2026)</td><td>Un solo contenido confirmado por categoría y recuperación de descartados; plan de seguridad con las fases 7S y 11S; uso responsable; licencia Apache 2.0.</td></tr>
+    <tr><td class="id">U3</td><td>Indicaciones del responsable del proyecto (17/12/2026)</td><td>Un solo contenido confirmado por categoría y recuperación de descartados; plan de seguridad con las fases 7S y 11S; uso responsable; licencia Apache 2.0; frontend con Angular, spartan/ui y Tailwind CSS (ADR 0007).</td></tr>
     <tr><td class="id">R1</td><td>Repositorio <code>sergiogonzalezch/loremaster</code> (rama principal, leído el 12/12/2026)</td><td>Código del prototipo: <code>backend/Dockerfile</code>, <code>app/engine/rag.py</code> y <code>app/core/config</code>; modelo de embeddings, descarga y carga desde caché.</td></tr>
   </table></div>
   <h3>Matriz de cobertura</h3>
@@ -1254,7 +1254,7 @@ VITE_AUTH_GOOGLE_ENABLED=false</code></pre>
   <div class="tablewrap"><table>
     <tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr>
     <tr><td class="id">1</td><td>12/11/2026</td><td>Documento inicial: 18 secciones y propuesta de autenticación con Google (sección 19).</td></tr>
-    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11, el 12/12 y el 17/12/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). Revisión 29/11: proyección de despliegue (sección 20): compartir = exportar la ficha, banderas BAN-001 a BAN-008, DR-001 (conservar Django), OBJ-012, ACT-010, MOD-009, FR-031 a FR-034, NFR-022 a NFR-025, BR-017 a BR-019, INT-013, SEC-015/016, TEC-013, RK-016 a RK-018, PD-020 a PD-024, IM-015 a IM-017. Revisión 12/12 [U2] (motores como servicios del anfitrión que el usuario abre por su cuenta: FR-037/038, NFR-028/029, BR-021, RK-022, PD-030, IM-021/022). Embeddings [R1]: embedder integrado (7.5, 12.7), FR-039 a FR-042, NFR-030, BR-022, RK-023, PD-019 decidido, PD-031, IM-023; FR-038 simplificado a una dirección y Ajustes: se abandona Ollama; LM Studio como motor de texto principal y llama.cpp como alternativa (secciones 7.2 y 7.3; PD-025 cerrada), se mantiene FLUX.2 [klein] 4B y Krea 2 queda descartada por ahora (sección 7.4); FR-035/036, NFR-026/027, SEC-017, BR-020, RK-019 a RK-021, PD-025 a PD-029, IM-018 a IM-020, DEP-016/017. Revisión 17/12 [U3]: estado de construcción (sección 21); BR-023/024; SEC-018 a SEC-022; RK-024; resueltos PD-001, PD-003, PD-005, PD-010, PD-012 y PD-014; licencia Apache 2.0.</td></tr>
+    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11, el 12/12 y el 17/12/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). Revisión 29/11: proyección de despliegue (sección 20): compartir = exportar la ficha, banderas BAN-001 a BAN-008, DR-001 (conservar Django), OBJ-012, ACT-010, MOD-009, FR-031 a FR-034, NFR-022 a NFR-025, BR-017 a BR-019, INT-013, SEC-015/016, TEC-013, RK-016 a RK-018, PD-020 a PD-024, IM-015 a IM-017. Revisión 12/12 [U2] (motores como servicios del anfitrión que el usuario abre por su cuenta: FR-037/038, NFR-028/029, BR-021, RK-022, PD-030, IM-021/022). Embeddings [R1]: embedder integrado (7.5, 12.7), FR-039 a FR-042, NFR-030, BR-022, RK-023, PD-019 decidido, PD-031, IM-023; FR-038 simplificado a una dirección y Ajustes: se abandona Ollama; LM Studio como motor de texto principal y llama.cpp como alternativa (secciones 7.2 y 7.3; PD-025 cerrada), se mantiene FLUX.2 [klein] 4B y Krea 2 queda descartada por ahora (sección 7.4); FR-035/036, NFR-026/027, SEC-017, BR-020, RK-019 a RK-021, PD-025 a PD-029, IM-018 a IM-020, DEP-016/017. Revisión 17/12 [U3]: estado de construcción (sección 21); BR-023/024; SEC-018 a SEC-022; RK-024; resueltos PD-001, PD-003, PD-005, PD-010, PD-012 y PD-014; licencia Apache 2.0; frontend con Angular en lugar de React (TEC-007, sección 8.4, ADR 0007).</td></tr>
   </table></div>
 </section>
 

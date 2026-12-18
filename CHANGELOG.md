@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- El frontend pasa de React a Angular 22, con spartan/ui y Tailwind CSS 4 (ADR 0007).
 - Documentación al día: HOR revisado, diagramas y cronograma HTML generado desde `CRONOGRAMA.md` (`make docs`).
 - Licencia Apache 2.0 (ADR 0006).
 - Plan de seguridad y guardrails (ADR 0005), con las fases nuevas 7S y 11S, y política de uso responsable.

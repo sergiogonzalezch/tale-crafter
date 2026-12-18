@@ -14,7 +14,7 @@
 
 - **Duración:** 24 semanas (una fase por semana). Las fases de seguridad 7S y 11S se añadieron sin renumerar las demás. Las fases 21 y 22 absorben la holgura.
 - **Restricción de la fase 1:** primero se construye el **tronco de la lógica del servicio** (modelos y servicios con puertos y falsos), sin HTTP ni interfaz.
-- **Pila:** Core en Django 5 + DRF; Motor de IA en FastAPI; Qdrant, Redis y PostgreSQL; frontend React 19 + Vite.
+- **Pila:** Core en Django 5 + DRF; Motor de IA en FastAPI; Qdrant, Redis y PostgreSQL; frontend Angular 22 con spartan/ui y Tailwind CSS 4.
 - **Modelos:** motor de texto del usuario (LM Studio o llama.cpp) por API compatible con OpenAI; FLUX.2 [klein] 4B en ComfyUI; embedder integrado `paraphrase-multilingual-MiniLM-L12-v2`.
 
 | Fase | Bloque | Título | Requisitos principales |
@@ -693,7 +693,9 @@
 
 **Tareas**
 
-- [ ] Proyecto React 19 + Vite + TypeScript con estructura por funcionalidades.
+- [ ] Proyecto Angular 22 + TypeScript (componentes standalone, sin SSR) con estructura por funcionalidades.
+- [ ] Tailwind CSS 4 con tema propio y los componentes de spartan/ui que use esta fase, según el ADR 0007.
+- [ ] Pruebas, lint y compilación del frontend en `make` y en CI.
 - [ ] Cliente de API tipado generado desde el OpenAPI del Core; manejo único de errores y de renovación de sesión.
 - [ ] Pantallas de registro/inicio de sesión y layout general.
 - [ ] Asistente de primer uso y Ajustes: direcciones de los motores, «Probar conexión», listas de modelos y progreso del embedder.
@@ -701,10 +703,12 @@
 
 **Archivos esperados**
 
-- `frontend/src/shared/api/`
-- `frontend/src/features/auth/`
-- `frontend/src/features/settings/`
-- `frontend/src/app/`
+- `frontend/src/app/core/api/`
+- `frontend/src/app/features/auth/`
+- `frontend/src/app/features/settings/`
+- `frontend/src/app/core/layout/`
+- `frontend/src/app/shared/ui/`
+- `frontend/src/styles/`
 
 **Requisitos del HOR:** FR-040, FR-042; NFR-011 (base responsive)
 
@@ -716,7 +720,8 @@
 **No hacer (YAGNI)**
 
 - No añadir gestor de estado global hasta que dos funcionalidades lo necesiten.
-- No añadir librería de componentes: estilos propios mínimos.
+- No añadir más librerías de componentes o estilos que spartan/ui y Tailwind CSS.
+- No copiar componentes de spartan/ui que ninguna pantalla use todavía.
 
 ---
 
@@ -738,10 +743,10 @@
 
 **Archivos esperados**
 
-- `frontend/src/features/projects/`
-- `frontend/src/features/entities/`
-- `frontend/src/features/documents/`
-- `frontend/src/features/rag/`
+- `frontend/src/app/features/projects/`
+- `frontend/src/app/features/entities/`
+- `frontend/src/app/features/documents/`
+- `frontend/src/app/features/rag/`
 
 **Requisitos del HOR:** FR-002, FR-003, FR-005, FR-006, FR-007, FR-041
 
@@ -772,9 +777,9 @@
 
 **Archivos esperados**
 
-- `frontend/src/features/content/`
-- `frontend/src/features/images/`
-- `frontend/src/features/dossiers/`
+- `frontend/src/app/features/content/`
+- `frontend/src/app/features/images/`
+- `frontend/src/app/features/dossiers/`
 
 **Requisitos del HOR:** FR-013, FR-014, FR-016, FR-018
 
@@ -809,7 +814,7 @@
 - `backend/core/apps/exporter/services/`
 - `backend/core/apps/exporter/routers/`
 - `backend/core/apps/dossiers/services/dossier_service.py`
-- `frontend/src/features/export/`
+- `frontend/src/app/features/export/`
 
 **Requisitos del HOR:** FR-017, FR-018, FR-031, FR-032; SEC-015; NFR-010, NFR-022
 

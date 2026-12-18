@@ -5,5 +5,5 @@ indent_size = 4
 end_of_line = lf
 insert_final_newline = true
 charset = utf-8
-[*.{yml,yaml,json,html,ts,tsx}]
+[*.{yml,yaml,json,html,ts,css,scss}]
 indent_size = 2

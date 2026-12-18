@@ -28,7 +28,7 @@ En desarrollo: fases 1 a 4 de 24 completadas. Hay una primera API; el inicio de 
 | 5 | Autenticación local | Siguiente |
 | 7 | Conexión con LM Studio o llama.cpp | Pendiente |
 | 7S | Guardrails de texto | Pendiente |
-| 15 | Interfaz web | Pendiente |
+| 15 | Interfaz web (Angular, spartan/ui y Tailwind CSS) | Pendiente |
 
 Por ahora el motor de IA se simula en las pruebas: no hacen falta LM Studio, ComfyUI ni GPU.
 
