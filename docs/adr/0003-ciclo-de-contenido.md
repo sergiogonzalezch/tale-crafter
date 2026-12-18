@@ -25,6 +25,8 @@ La interfaz usa **Corta, Media y Larga**. En el código son `short`, `medium` y 
 
 Nota: estos nombres son una ayuda para leer la interfaz, no valores del sistema. Otros sinónimos válidos: «semblanza» por resumen, «retrato» por descripción, «episodio» por secuencia y «leyenda» por apunte. Conviene no usar «Escena» como extensión, porque ya es una categoría.
 
+Nota: el **tono** (como el mundo, épico, íntimo, oscuro o con humor) es una idea de la maqueta 3, sin decidir. No es un requisito ni tiene fase asignada. Si se aprueba, sería opcional, «como el mundo» por defecto, e independiente de la categoría y de la extensión.
+
 ## Decisiones
 
 - **`SourceTextPort`.** `ContentService` vive en `entities` y necesita textos de `jobs`, que ya depende de `entities`. El puerto evita la importación circular; lo implementa `TextGenerationService`. Sustituye a la dependencia directa del diagrama C2.
