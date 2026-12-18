@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOF/HOR · Lore Master · Versión 2</title>
+<title>HOF/HOR · tale-crafter · Versión 2</title>
 <style>
 :root{
   --bg:#f6f7fb; --paper:#ffffff; --ink:#1b2233; --muted:#5b6478; --line:#dfe3ee;
@@ -14,27 +14,28 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.layout{min-height:100vh}
-nav.toc{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;overflow-y:auto;background:#171a3a;color:#d7daf5;padding:24px 18px;z-index:70;transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
-body.sb-open nav.toc{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s;box-shadow:4px 0 24px rgba(10,12,40,.25)}
-nav.toc .brand{padding-right:40px}
-nav.toc li a.active{background:#2d3170;color:#fff;font-weight:600}
-.sb-open-btn{position:fixed;top:12px;left:12px;z-index:40;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--brand);cursor:pointer;box-shadow:0 2px 8px rgba(20,24,60,.12)}
-.sb-open-btn:hover{background:#eceefb}
-body.sb-open .sb-open-btn{display:none}
-.sb-close{position:absolute;top:14px;right:12px;width:34px;height:34px;border:0;border-radius:8px;background:#262a5c;color:#d7daf5;font-size:16px;line-height:1;cursor:pointer}
-.sb-close:hover{background:#34397a;color:#fff}
-.sb-open-btn:focus-visible,.sb-close:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
-.sb-backdrop{position:fixed;inset:0;background:rgba(10,12,40,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
-.sb-init,.sb-init *{transition:none !important}
+.layout{display:flex;min-height:100vh}
+nav.toc{position:fixed;top:0;left:0;bottom:0;width:300px;overflow-y:auto;background:#171a3a;color:#d7daf5;padding:24px 18px;z-index:60;transform:translateX(-102%);transition:transform .25s ease;visibility:hidden;box-shadow:2px 0 14px rgba(0,0,0,.25)}
+body.sb-open nav.toc{transform:none;visibility:visible}
+body:not(.sb-init) nav.toc{transition:none}
+main{transition:margin-left .25s ease}
+body:not(.sb-init) main{transition:none}
 @media (min-width:981px){body.sb-open main{margin-left:300px}}
+.sb-open-btn{position:fixed;top:12px;left:12px;z-index:55;width:42px;height:42px;border:0;border-radius:10px;background:#2a2d78;color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.sb-open-btn:hover{background:#3b3f9e}
+body.sb-open .sb-open-btn{visibility:hidden}
+.sb-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:8px;background:#262a5c;color:#fff;font-size:16px;cursor:pointer}
+.sb-close:hover{background:#3b3f9e}
+.sb-backdrop{display:none;position:fixed;inset:0;background:rgba(10,12,30,.55);z-index:58}
+nav.toc li a.active{background:#3b3f9e;color:#fff;font-weight:600}
+nav.toc .brand{padding-right:40px}
 nav.toc .brand{font-weight:700;font-size:17px;color:#fff;margin-bottom:2px}
 nav.toc .sub{font-size:12px;color:#9aa0d6;margin-bottom:18px}
 nav.toc ol{list-style:none;margin:0;padding:0}
 nav.toc li a{display:block;padding:5px 10px;border-radius:6px;color:#c9cdf2;text-decoration:none;font-size:13.5px}
 nav.toc li a:hover{background:#262a5c;color:#fff}
 nav.toc li.extra a{color:#ffd98a}
-main{min-width:0;padding:56px 24px 60px;transition:margin-left .25s ease}
+main{flex:1;min-width:0;padding:32px 24px 60px}
 .doc{max-width:980px;margin:0 auto}
 .header-bar{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:22px}
 .cover{background:linear-gradient(135deg,#2a2d78,#6a4fd6);color:#fff;border-radius:16px;padding:48px 40px;margin-bottom:28px}
@@ -90,8 +91,10 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .s-ld{stroke:#6a2fb5;stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#arr2)}
 .s-life{stroke:#b9bfe8;stroke-width:1.2;stroke-dasharray:4 4}
 @media (max-width:980px){
-  body.sb-open .sb-backdrop{opacity:1;visibility:visible;transition:opacity .25s ease}
-  main{padding:60px 12px 40px}
+  .layout{flex-direction:column}
+  body.sb-open .sb-backdrop{display:block}
+  nav.toc{width:290px;max-width:86vw}
+  main{padding:16px 12px 40px}
   section{padding:20px 16px}
   .cover{padding:28px 20px}.cover h1{font-size:26px}
   .grid2{grid-template-columns:1fr}
@@ -114,19 +117,16 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   a{color:inherit;text-decoration:none}
 }
 </style>
-<noscript><style>nav.toc{position:static;transform:none;visibility:visible;width:auto;max-width:none}.sb-open-btn,.sb-close{display:none}main{margin-left:0}</style></noscript>
 </head>
-<body class="sb-init">
+<body>
+<noscript><style>nav.toc{position:static;transform:none;visibility:visible;width:100%}.sb-open-btn{display:none}main{margin-left:0 !important}.layout{flex-direction:column}</style></noscript>
+<button class="sb-open-btn" id="sbOpen" type="button" aria-label="Abrir índice" aria-controls="toc" aria-expanded="false">☰</button>
+<div class="sb-backdrop" id="sbBackdrop"></div>
 <div class="layout">
 
-<button class="sb-open-btn" id="sbOpen" type="button" aria-label="Mostrar índice de contenidos" aria-controls="toc" aria-expanded="false">
-  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-</button>
-<div class="sb-backdrop" id="sbBackdrop"></div>
-
 <nav class="toc" id="toc" aria-label="Índice de contenidos">
-  <button class="sb-close" id="sbClose" type="button" aria-label="Ocultar índice de contenidos">✕</button>
-  <div class="brand">Lore Master</div>
+  <button class="sb-close" id="sbClose" type="button" aria-label="Cerrar índice">✕</button>
+  <div class="brand">tale-crafter</div>
   <div class="sub">HOF/HOR · Versión 2 (borrador)</div>
   <ol>
     <li><a href="#s1">1. Portada e identificación</a></li>
@@ -156,17 +156,17 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 <main>
 <div class="doc">
 
-<div class="header-bar"><span>Lore Master · Documento HOF/HOR</span><span>Versión 2 (borrador) · 29/11/2026</span></div>
+<div class="header-bar"><span>tale-crafter · Documento HOF/HOR</span><span>Versión 2 (borrador) · 12/12/2026</span></div>
 
 <!-- ===================== 1 ===================== -->
 <section id="s1">
   <div class="cover">
     <div class="kicker">High-Level Overview / High-Level Requirements</div>
-    <h1>Lore Master</h1>
-    <p class="lead">Estudio creativo privado de world-building y generación multimodal con IA (texto RAG, imagen, y a futuro audio y video), con exportación universal. Proyecto mayormente open source y local-first: compartir es exportar la ficha (los enlaces no listados quedan como opción futura) y el despliegue se prepara mediante banderas.</p>
+    <h1>tale-crafter</h1>
+    <p class="lead">Estudio creativo privado de world-building y generación multimodal con IA (texto RAG, imagen, y a futuro audio y video), con exportación universal y compartición mediante enlaces no listados. Proyecto mayormente open source y local-first: compartir es exportar la ficha (los enlaces no listados quedan como opción futura) y el despliegue se prepara mediante banderas.</p>
     <div class="meta">
       <div><b>Documento</b>HOF/HOR · Versión 2 (borrador)</div>
-      <div><b>Fecha</b>29 de noviembre de 2026</div>
+      <div><b>Fecha</b>12 de diciembre de 2026</div>
       <div><b>Estado del sistema</b>Prototipo existente + rediseño 2.0 planificado</div>
       <div><b>Distribución</b>Open source · auto-hospedado</div>
       <div><b>Fuentes</b>3 documentos Markdown + indicaciones del responsable (Anexo A)</div>
@@ -176,37 +176,34 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <h2>1. Portada e identificación del proyecto</h2>
   <div class="tablewrap"><table>
     <tr><th>Campo</th><th>Valor</th></tr>
-    <tr><td>Nombre del proyecto</td><td>Lore Master (rediseño «Lore Master 2.0»)</td></tr>
+    <tr><td>Nombre del proyecto</td><td>tale-crafter (rediseño «tale-crafter 2.0»)</td></tr>
     <tr><td>Tipo de sistema</td><td>Plataforma web RAG para world-building y generación creativa multimodal</td></tr>
     <tr><td>Motor de persistencia</td><td>PostgreSQL / SQLite (prototipo, vía SQLModel/SQLAlchemy y Alembic); PostgreSQL 16 (diseño 2.0)</td></tr>
-    <tr><td>Modelo de distribución</td><td>Proyecto mayormente open source y auto-hospedable (local-first); el despliegue es una opción futura sin fecha [U1]</td></tr>
-    <tr><td>Compartición</td><td>Exportación de la ficha (ZIP, Markdown, HTML estático, PDF). El enlace no listado y la comunidad quedan tras banderas desactivadas (sección 20) [U1]</td></tr>
-    <tr><td>Proyección de despliegue</td><td>Sin fecha. Preparada con banderas de configuración, módulos opcionales y la base Django conservada (sección 20) [U1]</td></tr>
+    <tr><td>Modelo de distribución</td><td>Proyecto mayormente open source y auto-hospedable (local-first); el despliegue gestionado es una opción futura [U1]</td></tr>
     <tr><td>Licencia del código</td><td>Por definir (ver PD-014)</td></tr>
     <tr><td>Alcance documental</td><td>Visión general, arquitectura conceptual, requisitos de alto nivel y propuesta de autenticación con Google</td></tr>
     <tr><td>Documentos origen</td><td><code>INFORME_MODELO_ER_Y_FORMAS_NORMALES.md</code> [S2], <code>PLAN-REFACTOR-3FN.md</code> [S1], <code>MASTER-PLAN-ESTUDIO-CREATIVO-IA.md</code> [S3]; indicaciones del responsable del proyecto [U1]</td></tr>
   </table></div>
 
   <h3>Convención de estados y trazabilidad</h3>
-  <p>Cada elemento indica su origen documental entre corchetes (<code>[S1]</code>, <code>[S2]</code>, <code>[S3]</code>, y <code>[U1]</code> para las indicaciones del responsable, con apartado cuando aplica) y uno de estos estados:</p>
+  <p>Cada elemento indica su origen documental entre corchetes (<code>[S1]</code>, <code>[S2]</code>, <code>[S3]</code>, <code>[U1]</code> y <code>[U2]</code> para las indicaciones del responsable, y <code>[R1]</code> para el código del repositorio original, con apartado cuando aplica) y uno de estos estados:</p>
   <div class="legend">
     <span class="tag ex">EXISTENTE</span> descrito como implementado en el prototipo [S1][S2]
     <span class="tag pl">PLANIFICADO</span> definido en el Master Plan 2.0 o en el plan de refactor, aún no implementado
     <span class="tag pr">PROPUESTO</span> recomendación de este documento, pendiente de validación
-    <span class="tag fu">FUTURO · FLAG</span> capacidad conservada en el código pero desactivada hasta un eventual despliegue (sección 20)
   </div>
   <div class="callout warn">
     <b>Aviso de consistencia:</b> los documentos describen dos realidades: un prototipo (FastAPI + SQLModel, 10 tablas) [S2] y un rediseño «clean slate» (Django + FastAPI, 11 tablas) [S3]. Este documento las distingue explícitamente; las divergencias se listan en las secciones 16 y 17.</div>
-  <div class="callout prop"><b>Cambio de dirección (versión 2):</b> el proyecto pasa a ser <b>mayormente open source</b>; el despliegue (servicio gestionado) es una opción futura sin fecha: hoy el proyecto es local-first, compartir significa exportar la ficha, y la compartición por enlace queda tras una bandera para un eventual despliegue sobre la base Django (sección 20). Los elementos nuevos se marcan con <code>[U1]</code> y se resumen en el historial de versiones del Anexo A.
+  <div class="callout prop"><b>Cambio de dirección (versión 2):</b> el proyecto pasa a ser <b>mayormente open source</b>; el despliegue (servicio gestionado) es una opción futura y no condiciona el diseño base. Los elementos nuevos se marcan con <code>[U1]</code> y se resumen en el historial de versiones del Anexo A.<br><b>Cambio de motor y de modelo (12/12/2026) [U2]:</b> Ollama deja de ser el motor de texto local: el motor principal es <b>LM Studio</b>, con llama.cpp (<code>llama-server</code>) como alternativa intercambiable mediante la API de OpenAI, y Unsloth solo para ajuste fino (PD-025). El modelo de imágenes se mantiene en <b>FLUX.2 [klein] 4B</b> (Apache-2.0); Krea 2 se evaluó y se descartó por ahora (sección 7.4).
   </div>
 </section>
 
 <!-- ===================== 2 ===================== -->
 <section id="s2">
   <h2>2. Resumen ejecutivo</h2>
-  <p>Lore Master permite a escritores y Game Masters construir mundos de ficción: suben documentos o redactan lore directamente, el sistema los indexa vectorialmente y, mediante RAG, genera historias, fichas e ilustraciones coherentes con ese lore. El prototipo actual gestiona colecciones, documentos, entidades (personaje, criatura, facción, locación, objeto), textos generados con citas, contenido editable con ciclo de vida, generación de imágenes por lotes, moderación y un feed público [S2].</p>
+  <p>tale-crafter permite a escritores y Game Masters construir mundos de ficción: suben documentos o redactan lore directamente, el sistema los indexa vectorialmente y, mediante RAG, genera historias, fichas e ilustraciones coherentes con ese lore. El prototipo actual gestiona colecciones, documentos, entidades (personaje, criatura, facción, locación, objeto), textos generados con citas, contenido editable con ciclo de vida, generación de imágenes por lotes, moderación y un feed público [S2].</p>
   <p>El Master Plan 2.0 [S3] replantea el producto como un <b>estudio privado por defecto</b>: sustituye el feed público por enlaces de referencia no listados, generaliza la generación a un patrón multimodal (<code>generation_jobs</code> + <code>media_assets</code>), separa responsabilidades entre un núcleo Django REST y un motor de IA FastAPI, y apunta a 100 % de Tercera Forma Normal (3FN). En paralelo, un plan de refactor [S1] propone llevar el prototipo a 3FN estricta eliminando columnas redundantes y exponiendo vistas SQL de compatibilidad.</p>
-  <p><b>Dirección open source (versión 2):</b> el código se concibe para publicarse abierto y ejecutarse en la infraestructura del propio usuario (local-first), sin cuentas ni servicios de terceros obligatorios. Los servicios externos (GPU en la nube, almacenamiento S3/R2, inicio de sesión con Google) son siempre opcionales. El despliegue gestionado queda como posibilidad futura sobre el mismo núcleo abierto [U1]. Compartir una ficha o historia significa exportarla como archivo; la compartición por enlace y la capa comunitaria quedan en módulos desactivados por bandera, y se conserva la base Django para poder desplegar algún día, sin fecha definida (sección 20).</p>
+  <p><b>Dirección open source (versión 2):</b> el código se concibe para publicarse abierto y ejecutarse en la infraestructura del propio usuario (local-first), sin cuentas ni servicios de terceros obligatorios. Los servicios externos (GPU en la nube, almacenamiento S3/R2, inicio de sesión con Google) son siempre opcionales. El despliegue gestionado queda como posibilidad futura sobre el mismo núcleo abierto [U1].</p>
   <div class="grid2">
     <div class="card"><b>Valor principal</b><br>Contexto de lore amplio (de ~1.600 caracteres a 4.000–8.000 tokens), auto-descubrimiento de entidades, crossovers multi-entidad y exportación sin bloqueo de plataforma [S3 §8].</div>
     <div class="card"><b>Adición solicitada</b><br>Sección 19: autenticación con Google (OAuth 2.0 / OpenID Connect) como funcionalidad <span class="tag pr">PROPUESTA</span>, adaptada a la arquitectura documentada; opcional y desactivada por defecto en instancias auto-hospedadas.</div>
@@ -232,8 +229,9 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td>Compartición</td><td>Feed público / galería (<code>is_shared</code>) [S1][S2]</td><td>Enlaces no listados por <code>share_token</code>; sin feeds ni comentarios [S3 §1.1, §6]</td></tr>
     <tr><td>Generación</td><td>Tablas específicas de texto e imagen</td><td>Patrón genérico multimodal (<code>modality</code>, <code>media_type</code>) [S3 §2]</td></tr>
     <tr><td>Normalización</td><td>1FN/2FN completas; 3FN con desnormalización controlada de <code>collection_id</code> [S2 §5-6]</td><td>«100 % 3FN» como principio de diseño [S3 §2.2]</td></tr>
+    <tr><td>Motor de texto local</td><td>Ollama / vLLM [S3 §3.1]</td><td>LM Studio como motor principal (API compatible con OpenAI); llama.cpp como alternativa intercambiable; Ollama deja de usarse [U2]</td></tr>
+    <tr><td>Modelo de generación de imagen</td><td>Flux / SDXL [S3 §3.1]</td><td>FLUX.2 [klein] 4B, licencia Apache-2.0 [U2]</td></tr>
     <tr><td>Distribución</td><td colspan="2">Las fuentes [S1][S2][S3] no definen modelo de distribución. Versión 2: proyecto mayormente open source, auto-hospedable; despliegue gestionado opcional futuro [U1].</td></tr>
-    <tr><td>Compartición (v2)</td><td colspan="2">Modo local: exportar la ficha como archivo. Enlace no listado (<code>share_token</code>) solo con la bandera <code>SHARING_ENABLED</code> en un eventual despliegue (sección 20) [U1].</td></tr>
   </table></div>
 </section>
 
@@ -244,16 +242,16 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><th>ID</th><th>Objetivo</th><th>Fuente</th><th>Estado</th></tr>
     <tr><td class="id">OBJ-001</td><td>Ofrecer un estudio creativo privado por defecto: todo contenido es propiedad exclusiva del autor.</td><td>[S3 §1.1.1]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">OBJ-002</td><td>Garantizar exportación universal a formatos abiertos (Markdown con frontmatter YAML, ZIP con imágenes en alta resolución, JSON).</td><td>[S3 §1.1.2, §6]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
-    <tr><td class="id">OBJ-003</td><td>Compartir contenido como documentos de referencia mediante enlaces únicos no indexados. En la v2 queda diferido: en modo local se comparte exportando la ficha (OBJ-012) y los enlaces quedan tras la bandera <code>SHARING_ENABLED</code>.</td><td>[S3 §1.1.3][U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">OBJ-003</td><td>Compartir contenido como documentos de referencia mediante enlaces únicos no indexados.</td><td>[S3 §1.1.3]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">OBJ-004</td><td>Permitir nuevas modalidades (audio, video, 3D) sin alterar el esquema relacional central.</td><td>[S3 §1.1.4, §7.3]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">OBJ-005</td><td>Eliminar las anomalías de actualización y alcanzar 3FN estricta, manteniendo velocidad de lectura mediante vistas SQL y sin regresiones en la API.</td><td>[S1 §1]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">OBJ-006</td><td>Resolver el cuello de botella de contexto del RAG y automatizar la creación de entidades.</td><td>[S3 §8]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">OBJ-007</td><td>Separar responsabilidades: núcleo de plataforma (Django) y motor de IA (FastAPI + workers).</td><td>[S3 §1.1.5]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">OBJ-008</td><td>Ofrecer, de forma opcional, inicio de sesión con Google para reducir la fricción de acceso.</td><td>Sección 19</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">OBJ-009</td><td>Desarrollar el proyecto como software mayormente open source: código público, instalación auto-hospedada reproducible y contribuciones de la comunidad.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">OBJ-010</td><td>Preparar la posibilidad de un despliegue futuro (sin fecha) mediante banderas de configuración y módulos desacoplados, conservando la base Django, sin condicionar el uso local actual.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">OBJ-010</td><td>Mantener el despliegue gestionado como opción futura, construida sobre el núcleo abierto y sin condicionar el diseño base.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">OBJ-011</td><td>Operar de forma local-first: ningún servicio de terceros es obligatorio; cada componente de nube tiene alternativa local.</td><td>[U1][S3 §8.5]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">OBJ-012</td><td>Permitir compartir una ficha o historia exportándola como archivo autocontenido (ZIP, Markdown, HTML estático, PDF), sin servidor público.</td><td>[U1][S3 §1.1.2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">OBJ-012</td><td>Preparar el despliegue futuro sin implementarlo: mantener la base Django, el esquema y las banderas (flags) necesarios para activarlo sin rediseñar.</td><td>[U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
   </table></div>
 </section>
 
@@ -262,16 +260,14 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <h2>5. Alcance y exclusiones</h2>
   <h3>5.1 Dentro del alcance</h3>
   <ul>
-    <li><b>Fase 1 (MVP):</b> estudio privado, RAG de texto (Qdrant + Ollama), generación de imágenes (ComfyUI / RunPod), exportador ZIP + Markdown [S3 §6, §7.1].</li>
-    <li><b>Fase 2:</b> Dossier (ficha ensamblada) con exportación [S3 §7.2]; el lector público no listado <code>/view/:share_token</code> queda tras la bandera <code>SHARING_ENABLED</code>, desactivada [U1].</li>
+    <li><b>Fase 1 (MVP):</b> estudio privado, RAG de texto (Qdrant + servidor LLM local), generación de imágenes (ComfyUI / RunPod), exportador ZIP + Markdown [S3 §6, §7.1].</li>
+    <li><b>Fase 2:</b> Dossier (ficha ensamblada) y lector público no listado <code>/view/:share_token</code> [S3 §7.2].</li>
     <li><b>Fase 3:</b> pipelines de audio (MusicGen, Bark/XTTS) y video (Wan2.1/SVD) [S3 §7.3].</li>
     <li><b>Refactor 3FN</b> del prototipo y vistas de compatibilidad [S1].</li>
     <li><b>Story Engine</b> con ingesta dual, Auto-Discovery, parent-document retrieval y multi-canal [S3 §8].</li>
     <li>Autenticación con Google, opcional y desactivada por defecto <span class="tag pr">PROPUESTO</span>.</li>
     <li><b>Open source (v2):</b> publicación del código con licencia OSI (por definir), documentación de instalación y guía de contribución <span class="tag pr">PROPUESTO</span> [U1].</li>
-    <li><b>Compartir = exportar:</b> la ficha se exporta como archivo (ZIP, Markdown, HTML estático, PDF) <span class="tag pr">PROPUESTO</span> [U1].</li>
-    <li><b>Preparación del despliegue futuro:</b> banderas, módulos opcionales y perfiles <code>local</code>/<code>hosted</code>, sin construir lo que aún no se usa (sección 20) <span class="tag pr">PROPUESTO</span> [U1].</li>
-    <li><b>Self-hosting como vía principal:</b> instalación con Docker Compose y proveedores locales por defecto (Ollama, ComfyUI, MinIO o disco local) <span class="tag pr">PROPUESTO</span> [U1].</li>
+    <li><b>Self-hosting como vía principal:</b> instalación con Docker Compose y proveedores locales por defecto (LM Studio, ComfyUI con FLUX.2 [klein] 4B, MinIO o disco local) <span class="tag pr">PROPUESTO</span> [U1].</li>
   </ul>
   <h3>5.2 Fuera del alcance (según la documentación)</h3>
   <ul>
@@ -279,8 +275,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <li>Capa comunitaria (foros, «Biblioteca del Gremio»): opcional, solo tras consolidar el estudio (Fase 4), módulo desacoplado <code>apps.community</code> [S3 §6, §7.4].</li>
     <li>Envío de datos del usuario a terceros: el diseño privilegia entorno local/privado [S3 §8.5].</li>
     <li>Cambios en los esquemas Pydantic de respuesta durante el refactor 3FN [S1 §1.4].</li>
-    <li>Servicio gestionado (SaaS), facturación, cuotas comerciales y operación multi-tenant a escala: opción futura sin fecha, fuera del alcance actual (proyección en la sección 20) [U1].</li>
-    <li>Compartición por enlace, lector público, feed público y capa comunitaria en modo local: no aplican; se sustituyen por la exportación de la ficha (FR-031) [U1].</li>
+    <li>Servicio gestionado (SaaS), facturación, cuotas comerciales y operación multi-tenant a escala: opción futura, fuera del alcance actual [U1].</li>
     <li>Telemetría o analítica enviada a terceros: no se incluye; en caso de añadirse sería opt-in (NFR-021).</li>
   </ul>
   <div class="callout prop"><b>Exclusión propuesta:</b> la sección 19 no incluye autorización de APIs de Google (Drive, Calendar, etc.); solo identidad. <span class="tag pr">PROPUESTO</span></div>
@@ -293,14 +288,14 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><th>ID</th><th>Actor</th><th>Responsabilidades</th><th>Fuente</th><th>Estado</th></tr>
     <tr><td class="id">ACT-001</td><td>Creador (escritor / Game Master)</td><td>Gestiona proyectos, documentos, entidades, genera y edita contenido, exporta y comparte.</td><td>[S3 §1, §6]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">ACT-002</td><td>Administrador</td><td>Privilegios administrativos (<code>is_admin</code>); backoffice vía Django Admin en 2.0.</td><td>[S2 §3.1][S3 §3.1]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
-    <tr><td class="id">ACT-003</td><td>Lector invitado</td><td>Accede en solo lectura a un Dossier mediante <code>/view/:share_token</code>, sin cuenta. Solo existe si se activa <code>SHARING_ENABLED</code> (despliegue futuro); en modo local el destinatario recibe un archivo exportado.</td><td>[S3 §4.2][U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">ACT-003</td><td>Lector invitado</td><td>Accede en solo lectura a un Dossier mediante <code>/view/:share_token</code>, sin cuenta.</td><td>[S3 §4.2]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
     <tr><td class="id">ACT-004</td><td>Motor de IA (actor de sistema)</td><td>Ejecuta RAG, streaming SSE, difusión; notifica a Django al terminar un job.</td><td>[S3 §3.1, §4.1]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">ACT-005</td><td>Subsistema de moderación</td><td>Evalúa entradas, salidas y documentos (léxico + Llama Guard 3) y registra evidencia.</td><td>[S2 §3.10]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">ACT-006</td><td>Proveedor de identidad Google</td><td>Autentica al usuario y emite el ID token (sección 19).</td><td>Sección 19</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">ACT-007</td><td>Miembro de la comunidad</td><td>Publica y debate dossiers en la Biblioteca del Gremio (opcional; requiere <code>COMMUNITY_ENABLED</code>).</td><td>[S3 §6 Fase 4]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">ACT-007</td><td>Miembro de la comunidad</td><td>Publica y debate dossiers en la Biblioteca del Gremio (opcional).</td><td>[S3 §6 Fase 4]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
     <tr><td class="id">ACT-008</td><td>Operador de instancia (auto-hospedador)</td><td>Instala, configura (variables de entorno, proveedores), actualiza y asegura su propia instancia; es responsable de los datos que aloja.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">ACT-009</td><td>Contribuidor / mantenedor open source</td><td>Propone cambios, revisa PR, mantiene releases, documentación y política de seguridad.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">ACT-010</td><td>Operador del servicio (despliegue futuro)</td><td>Administra una instancia pública: TLS, respaldos, moderación, cuotas y soporte a usuarios.</td><td>Sección 20 [U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">ACT-010</td><td>Receptor de una ficha exportada</td><td>Recibe el archivo exportado (ZIP, Markdown, HTML estático o PDF) por un canal externo y lo lee sin necesidad de cuenta ni servidor.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
   </table></div>
 </section>
 
@@ -320,7 +315,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <text class="s-tb" x="230" y="40" text-anchor="middle">Frontend SPA (React 19 / Vite)</text>
     <text class="s-ts" x="230" y="60" text-anchor="middle">Estudio: proyectos, entidades, panel RAG + imagen</text>
     <rect class="s-fut" x="480" y="15" width="380" height="62"/>
-    <text class="s-tb" x="670" y="40" text-anchor="middle">Lector público (futuro · flag)</text>
+    <text class="s-tb" x="670" y="40" text-anchor="middle">Lector público (Fase 2)</text>
     <text class="s-ts" x="670" y="60" text-anchor="middle">/view/:share_token · solo lectura</text>
     <!-- nginx -->
     <rect class="s-box" x="250" y="110" width="400" height="46"/>
@@ -355,9 +350,9 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <rect class="s-db" x="470" y="390" width="95" height="52"/>
     <text class="s-tb" x="517" y="413" text-anchor="middle">Qdrant</text><text class="s-ts" x="517" y="430" text-anchor="middle">vectores</text>
     <rect class="s-box" x="575" y="390" width="95" height="52"/>
-    <text class="s-tb" x="622" y="413" text-anchor="middle">Ollama / vLLM</text><text class="s-ts" x="622" y="430" text-anchor="middle">Llama 3.2</text>
+    <text class="s-tb" x="622" y="413" text-anchor="middle">LM Studio</text><text class="s-ts" x="622" y="430" text-anchor="middle">API OpenAI</text>
     <rect class="s-box" x="680" y="390" width="95" height="52"/>
-    <text class="s-tb" x="727" y="413" text-anchor="middle">ComfyUI</text><text class="s-ts" x="727" y="430" text-anchor="middle">RunPod opcional</text>
+    <text class="s-tb" x="727" y="413" text-anchor="middle">ComfyUI</text><text class="s-ts" x="727" y="430" text-anchor="middle">FLUX.2 klein 4B</text>
     <rect class="s-fut" x="785" y="390" width="85" height="52"/>
     <text class="s-tb" x="827" y="413" text-anchor="middle">Audio/Video</text><text class="s-ts" x="827" y="430" text-anchor="middle">Fase 3</text>
     <path class="s-ln" d="M92 335V390"/><path class="s-ln" d="M227 335V390"/><path class="s-ln" d="M365 335V390"/>
@@ -367,9 +362,9 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <path class="s-ld" d="M800 278V345H827V390"/>
     <text class="s-ts" x="30" y="470">Almacenes del Core</text><text class="s-ts" x="470" y="470">Almacén vectorial y motores de inferencia</text>
     <text class="s-ts" x="30" y="500">Fuente: [S3 §3.1], ajustada con [U1]. Trazo discontinuo = futuro. El prototipo actual agrupa API e IA en un único backend FastAPI [S1][S2].</text>
-    <text class="s-ts" x="30" y="520">Por defecto todo se ejecuta en local (self-hosted); RunPod, S3/R2 y el login con Google son opcionales.</text>
+    <text class="s-ts" x="30" y="520">Por defecto todo se ejecuta en local (self-hosted); RunPod, S3/R2 y el login con Google son opcionales. Motor de texto y modelo de imagen: [U2].</text>
   </svg>
-  <figcaption>Figura 1. Arquitectura conceptual objetivo (Lore Master 2.0).</figcaption>
+  <figcaption>Figura 1. Arquitectura conceptual objetivo (tale-crafter 2.0). En modo local, LM Studio y ComfyUI se ejecutan como servicios del anfitrión (7.2).</figcaption>
   </figure>
 
   <h3>7.1 Decisiones arquitectónicas documentadas</h3>
@@ -383,22 +378,51 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <p>La misma base de código debe poder ejecutarse en tres modos. Solo los dos primeros están en el alcance actual.</p>
   <div class="tablewrap"><table>
     <tr><th>Modo</th><th>Descripción</th><th>Estado</th></tr>
-    <tr><td><b>A. Auto-hospedado local</b> (predeterminado)</td><td>Docker Compose en la máquina o servidor del usuario, con todos los servicios en local y sin dependencias de terceros.</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td><b>A. Auto-hospedado local</b> (predeterminado)</td><td>Docker Compose para la infraestructura (PostgreSQL, Redis, Qdrant, MinIO, Core, Motor de IA, Nginx) y <b>servicios del anfitrión</b> para los modelos (LM Studio u otro motor de texto, y ComfyUI), que el usuario abre por su cuenta y a los que el sistema se conecta por dirección. Los modelos viven en carpetas normales del disco, nunca en volúmenes ni contenedores [U2]. Sin dependencias de terceros.</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td><b>B. Auto-hospedado con servicios opcionales</b></td><td>Igual que A, pero con GPU en la nube (RunPod), almacenamiento S3/R2 y/o login con Google, activados por configuración.</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td><b>C. Servicio gestionado</b></td><td>Instancia operada para terceros (multi-tenant, cuotas, observabilidad). Opción futura sin fecha (PD-016): se activa con el perfil <code>hosted</code> y las banderas de la sección 20, sobre la base Django conservada.</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td><b>C. Servicio gestionado</b></td><td>Instancia operada para terceros (multi-tenant, cuotas, observabilidad). Opción futura, sin diseño definido (PD-016).</td><td>Futuro</td></tr>
   </table></div>
   <div class="tablewrap"><table>
     <tr><th>Capa</th><th>Predeterminado (open source, local)</th><th>Alternativa opcional</th></tr>
-    <tr><td>Inferencia de texto</td><td>Ollama [S3 §3.1]</td><td>vLLM [S3 §3.1] u otros servidores compatibles con la API de OpenAI</td></tr>
-    <tr><td>Generación de imagen</td><td>ComfyUI local</td><td>RunPod [S2 §3.8]</td></tr>
+    <tr><td>Inferencia de texto</td><td>LM Studio [U2] (principal)</td><td>llama.cpp <code>llama-server</code> [U2], vLLM [S3 §3.1] u otro servidor compatible con la API de OpenAI</td></tr>
+    <tr><td>Generación de imagen</td><td>ComfyUI local con FLUX.2 [klein] 4B [U2]</td><td>RunPod [S2 §3.8]</td></tr>
     <tr><td>Almacenamiento de activos</td><td>MinIO o disco local</td><td>S3 / Cloudflare R2 [S3 §3.1]</td></tr>
     <tr><td>Autenticación</td><td>Login local con JWT</td><td>Google (sección 19)</td></tr>
     <tr><td>Base de datos, vectorial, cola</td><td>PostgreSQL, Qdrant, Redis + Celery</td><td>Servicios gestionados equivalentes</td></tr>
   </table></div>
   <ul>
     <li>El cambio de proveedor se hace por configuración (variables de entorno), sin modificar el código (FR-027).</li>
-    <li>La compartición por enlace y la capa comunitaria son módulos opcionales, desactivados por defecto mediante banderas (sección 20) [U1].</li>
   </ul>
+  <h3>7.3 Evaluación del motor de texto local [U2] <span class="tag pr">PROPUESTO</span></h3>
+  <p>Ollama deja de usarse. Se evaluaron cuatro herramientas; no todas cumplen la misma función.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Herramienta</th><th>Licencia</th><th>Rol en el proyecto</th><th>Valoración</th></tr>
+    <tr><td><b>llama.cpp</b> (<code>llama-server</code>)</td><td>MIT</td><td>Servidor LLM: API compatible con OpenAI para chat y embeddings, streaming, GGUF, CPU/GPU, imagen Docker oficial. El modo router carga y descarga modelos bajo demanda.</td><td><b>Alternativa intercambiable</b>: 100 % open source y sin interfaz; la más adecuada para servidores y contenedores.</td></tr>
+    <tr><td><b>LM Studio</b></td><td>Aplicación propietaria gratuita (también para trabajo); CLI y SDK en MIT</td><td>Servidor local con interfaz o sin ella (<code>llmster</code>), carga bajo demanda; usa llama.cpp o MLX por debajo.</td><td><b>Motor principal elegido</b>: cómodo de operar, aunque no es open source en sí (RK-021).</td></tr>
+    <tr><td><b>Unsloth</b></td><td>Núcleo Apache-2.0; interfaz Studio AGPL-3.0</td><td>Ajuste fino y exportación a GGUF; su servidor de inferencia pasa por la interfaz Studio.</td><td>Herramienta opcional de entrenamiento, no el servidor del sistema.</td></tr>
+    <tr><td><b>ComfyUI</b></td><td>GPL-3.0</td><td>Motor de grafos de difusión (imagen y vídeo); no sirve modelos de texto.</td><td>Se mantiene como motor de imagen, como servicio externo por API (implicaciones de copyleft por confirmar).</td></tr>
+  </table></div>
+  <ul>
+    <li>El motor elegido sirve los modelos de generación y de moderación (Llama Guard): LM Studio los carga bajo demanda (JIT); en llama.cpp, varias instancias o el modo router (<code>--models-dir</code>, <code>--models-max</code>, <code>--sleep-idle-seconds</code>). Los embeddings <b>no</b> los sirve el motor: los genera un embedder integrado en el Motor de IA (7.5).</li>
+    <li><b>Decisión [U2]:</b> LM Studio es el motor principal y llama.cpp queda soportado como alternativa mediante la misma API de OpenAI (FR-027, FR-038, IM-012). Como LM Studio no es open source en sí, el sistema no debe depender de funciones exclusivas suyas (RK-021).</li>
+  </ul>
+
+  <h3>7.4 Modelo de imagen: FLUX.2 [klein] 4B [U2] <span class="tag pr">PROPUESTO</span></h3>
+  <p>Se mantiene <b>FLUX.2 [klein] 4B</b> como modelo de generación de imágenes, servido por ComfyUI. Es la única variante de FLUX.2 con licencia <b>Apache-2.0</b> (uso comercial sin restricciones); la variante 9B se publica con una licencia de uso no comercial y no debe usarse en el proyecto.</p>
+  <div class="callout"><b>Krea 2 evaluada y descartada por ahora [U2].</b> Se publicó con pesos abiertos en junio de 2026 bajo una licencia propia (Krea 2 Community License v.1, 22/06/2026) que no es OSI: el uso comercial solo se permite con ingresos anuales de la organización inferiores a US$ 1 000 000, exige un filtro de contenido, no es sublicenciable y Krea puede terminarla con 30 días de aviso. Frente a la licencia Apache-2.0 de FLUX.2 [klein] 4B, esas condiciones no compensan el cambio. Puede reconsiderarse como backend alternativo gracias a la abstracción <code>IMAGE_BACKEND</code>.</div>
+  <h3>7.5 Modelo de embeddings [R1][U2] <span class="tag pr">PROPUESTO</span></h3>
+  <p>El prototipo original ya resuelve los embeddings dentro del backend, sin pasar por Ollama. La versión 2 conserva ese enfoque y cambia solo dónde se guarda el modelo.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Aspecto</th><th>Prototipo original [R1]</th><th>Versión 2</th></tr>
+    <tr><td>Modelo</td><td><code>paraphrase-multilingual-MiniLM-L12-v2</code>: 384 dimensiones, multilingüe, ≈ 90 MB</td><td>Se mantiene como valor por defecto (PD-019)</td></tr>
+    <tr><td>Ejecución</td><td><code>sentence-transformers</code> en CPU dentro del backend, con torch solo para CPU</td><td>Igual, integrado en el Motor de IA; no ocupa VRAM</td></tr>
+    <tr><td>Descarga</td><td>Al construir la imagen de Docker; el modelo queda dentro de la imagen</td><td>En el primer arranque, a una carpeta del anfitrión; no va en la imagen (NFR-028)</td></tr>
+    <tr><td>Sin conexión</td><td>Si falla Hugging Face, carga desde la caché local</td><td>Se conserva (NFR-030) y se añade una precarga opcional (IM-023)</td></tr>
+    <tr><td>Usos</td><td>Indexar documentos, buscar en Qdrant y caché semántica</td><td>Igual</td></tr>
+    <tr><td>Cambio de modelo</td><td>No contemplado</td><td>Se guardan modelo y dimensiones; se avisa y se reindexa (FR-041, BR-022)</td></tr>
+    <tr><td>Configuración</td><td>Variables <code>EMBEDDING_MODEL</code> y <code>EMBEDDING_DIMS</code></td><td>Se mantienen como ajuste avanzado</td></tr>
+  </table></div>
+  <p>Al no depender del motor de texto, el embedder funciona igual con LM Studio, llama.cpp u otro, y reduce la presión sobre la GPU (RK-020).</p>
 </section>
 
 <!-- ===================== 8 ===================== -->
@@ -412,16 +436,16 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">MOD-003</td><td><code>apps/entities</code></td><td>Entidades con tipo, rol, tags y resumen</td><td>Entity</td><td>1</td><td>[S3 §7.1, §9.5]</td></tr>
     <tr><td class="id">MOD-004</td><td><code>apps/jobs</code></td><td>Despacho de jobs a Celery y auditoría de inferencia</td><td>GenerationJob, GeneratedText, RagCitation</td><td>1</td><td>[S3 §7.1]</td></tr>
     <tr><td class="id">MOD-005</td><td><code>apps/media</code></td><td>Registro de activos y conector S3/R2</td><td>MediaAsset, EntityAsset</td><td>1</td><td>[S3 §7.1]</td></tr>
-    <tr><td class="id">MOD-006</td><td><code>apps/exporter</code></td><td>Exportación a Markdown (frontmatter YAML) y ZIP; propuesto: HTML estático autocontenido y PDF de la ficha [U1]</td><td>—</td><td>1</td><td>[S3 §7.1]</td></tr>
-    <tr><td class="id">MOD-007</td><td><code>apps/dossiers</code></td><td>Compilador de fichas (editor y exportación); el enlace secreto se separa en <code>apps/sharing</code> [U1]</td><td>Dossier, DossierSection</td><td>2</td><td>[S3 §7.2][U1]</td></tr>
-    <tr><td class="id">MOD-008</td><td><code>apps/community</code></td><td>Foros y biblioteca pública voluntaria; opcional, tras <code>COMMUNITY_ENABLED</code> (desactivada) [U1]</td><td>ForumCategory, ForumThread, Post, GuildDossier</td><td>4</td><td>[S3 §7.4]</td></tr>
-    <tr><td class="id">MOD-009</td><td><code>apps/sharing</code> (opcional)</td><td>Enlace no listado y lector público; desactivado por defecto (<code>SHARING_ENABLED=false</code>) [U1]</td><td>DossierShare (propuesto, PD-020)</td><td>—</td><td>[U1] <span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">MOD-006</td><td><code>apps/exporter</code></td><td>Exportación a Markdown (frontmatter YAML) y ZIP</td><td>—</td><td>1</td><td>[S3 §7.1]</td></tr>
+    <tr><td class="id">MOD-007</td><td><code>apps/dossiers</code></td><td>Compilador de fichas y enlace secreto</td><td>Dossier, DossierSection</td><td>2</td><td>[S3 §7.2]</td></tr>
+    <tr><td class="id">MOD-008</td><td><code>apps/community</code></td><td>Foros y biblioteca pública voluntaria</td><td>ForumCategory, ForumThread, Post, GuildDossier</td><td>4</td><td>[S3 §7.4]</td></tr>
+    <tr><td class="id">MOD-009</td><td><code>apps/sharing</code></td><td>Módulo opcional: enlaces no listados y lectura pública. Desactivado salvo <code>SHARING_ENABLED</code></td><td>DossierShare (<code>dossier_shares</code>)</td><td>Futuro</td><td>[U1][S3 §4.2]</td></tr>
   </table></div>
 
   <h3>8.2 Componentes del Motor de IA (FastAPI) <span class="tag pl">PLANIFICADO</span></h3>
   <div class="tablewrap"><table>
     <tr><th>ID</th><th>Componente</th><th>Responsabilidad</th><th>Fuente</th></tr>
-    <tr><td class="id">MOD-010</td><td><code>pipelines/rag</code></td><td>Extracción (PDF, MD, TXT), chunking semántico, cliente Qdrant, streaming Ollama</td><td>[S3 §7.1]</td></tr>
+    <tr><td class="id">MOD-010</td><td><code>pipelines/rag</code></td><td>Extracción (PDF, MD, TXT), chunking semántico, embedder integrado (<code>sentence-transformers</code>), cliente Qdrant, streaming vía API compatible con OpenAI (LM Studio) [U2]</td><td>[S3 §7.1]</td></tr>
     <tr><td class="id">MOD-011</td><td><code>pipelines/image</code></td><td>Enriquecimiento de prompt con lore y cliente ComfyUI/RunPod (WebSocket)</td><td>[S3 §7.1]</td></tr>
     <tr><td class="id">MOD-012</td><td><code>pipelines/audio</code> y <code>pipelines/video</code></td><td>Música, voces de NPC y animación de escenas</td><td>[S3 §7.3]</td></tr>
     <tr><td class="id">MOD-013</td><td>Story Engine</td><td>Recuperación multi-canal, parent-document retrieval, control de extensión, prompting literario</td><td>[S3 §8.3]</td></tr>
@@ -442,11 +466,11 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   </ul>
   <h3>8.5 Componentes de distribución open source <span class="tag pr">PROPUESTO</span> [U1]</h3>
   <ul>
-    <li><b>Empaquetado:</b> <code>docker/</code> con Compose y perfiles (mínimo, completo, GPU) y <code>.env.example</code> [S3 §7.1].</li>
+    <li><b>Empaquetado:</b> <code>docker/</code> con Compose y perfiles (mínimo, completo) y <code>.env.example</code> [S3 §7.1].</li>
+    <li><b>Guía de motores:</b> una página por motor (LM Studio, llama.cpp) con el puerto y la dirección que se escriben en Ajustes, y cómo cargar el modelo [U2].</li>
     <li><b>Documentación:</b> <code>README</code>, guía de instalación y de proveedores, arquitectura y referencia de configuración.</li>
     <li><b>Comunidad:</b> <code>LICENSE</code>, <code>CONTRIBUTING</code>, <code>CODE_OF_CONDUCT</code>, <code>SECURITY</code>, plantillas de issues y PR.</li>
     <li><b>Calidad:</b> CI público con pruebas, linting y escaneo de secretos y dependencias.</li>
-    <li><b>Configuración:</b> módulo de banderas (feature flags) y perfiles <code>local</code> y <code>hosted</code> en los settings de Django (sección 20) [U1].</li>
   </ul>
 </section>
 
@@ -471,24 +495,32 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">FR-014</td><td>El sistema debe generar imágenes por lotes (backends comfyui, runpod, mock) con prompt automático por LLM y prompt final editable, registrando semilla, tiempos y dimensiones.</td><td>[S2 §3.8-3.9]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">FR-015</td><td>Toda petición a modelos debe registrarse como <code>generation_job</code> con modalidad, parámetros y estado (queued, processing, completed, failed).</td><td>[S3 §2.2.5]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">FR-016</td><td>El usuario debe asignar activos a una entidad con rol (avatar, banner, gallery, theme_song, action_clip) y orden.</td><td>[S3 §2.2.9]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
-    <tr><td class="id">FR-017</td><td>El sistema debe exportar una entidad (<code>GET /api/v1/entities/{id}/export/</code>) como ZIP con <code>character_sheet.md</code> (frontmatter YAML) e imágenes en <code>/images/</code>; el diseño indica además exportación JSON estructurada. En la v2 la exportación es el mecanismo de compartición en modo local (FR-031).</td><td>[S3 §1.1.2, §6]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
+    <tr><td class="id">FR-017</td><td>El sistema debe exportar una entidad (<code>GET /api/v1/entities/{id}/export/</code>) como ZIP con <code>character_sheet.md</code> (frontmatter YAML) e imágenes en <code>/images/</code>; el diseño indica además exportación JSON estructurada.</td><td>[S3 §1.1.2, §6]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">FR-018</td><td>El usuario debe ensamblar un Dossier por entidad (1:1) con secciones ordenadas, texto Markdown e imagen destacada.</td><td>[S3 §2.2.10-11, §6 Fase 2]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
-    <tr><td class="id">FR-019</td><td>Con <code>SHARING_ENABLED</code> activa (despliegue futuro), el usuario debe poder activar o revocar un enlace no listado (<code>share_token</code>) para lectura pública del Dossier.</td><td>[S3 §4.2][U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">FR-019</td><td>El usuario debe poder activar o revocar un enlace no listado (<code>share_token</code>) para lectura pública del Dossier.</td><td>[S3 §4.2]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
     <tr><td class="id">FR-020</td><td>La eliminación debe ser lógica (<code>is_deleted</code>, <code>deleted_at</code>) con borrado en cascada por colección y por entidad.</td><td>[S1 §3 Fase 5][S2 §7.2]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">FR-021</td><td>El sistema debe moderar entradas, salidas y documentos y registrar cada activación en <code>moderation_log</code>.</td><td>[S2 §3.10]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
-    <tr><td class="id">FR-022</td><td>El sistema debe ofrecer feed público y galería de contenido compartido (<code>is_shared</code>) en el prototipo; en la v2 queda fuera del modo local y solo podría reactivarse tras una bandera.</td><td>[S1][S2 §3.7, §3.9][U1]</td><td><span class="tag ex">EXISTENTE</span> (ver PD-002)</td></tr>
+    <tr><td class="id">FR-022</td><td>El sistema debe ofrecer feed público y galería de contenido compartido (<code>is_shared</code>).</td><td>[S1][S2 §3.7, §3.9]</td><td><span class="tag ex">EXISTENTE</span> (ver PD-002)</td></tr>
     <tr><td class="id">FR-023</td><td>El sistema debe generar audio (música, voces, ambiente) y video asociados a entidades.</td><td>[S3 §7.3, §9.2]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
-    <tr><td class="id">FR-024</td><td>Con <code>COMMUNITY_ENABLED</code> activa (futuro), el sistema debe permitir, de forma voluntaria, publicar un Dossier en una biblioteca comunitaria con foros por género.</td><td>[S3 §6 Fase 4][U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">FR-024</td><td>El sistema debe permitir, de forma voluntaria, publicar un Dossier en una biblioteca comunitaria con foros por género.</td><td>[S3 §6 Fase 4]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
     <tr><td class="id">FR-025</td><td>El sistema debe ofrecer, de forma opcional y desactivada por defecto, inicio de sesión con Google (requisitos detallados <code>GFR-001</code> a <code>GFR-011</code> en la sección 19).</td><td>Sección 19</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">FR-026</td><td>El sistema debe poder instalarse y arrancarse de forma reproducible con Docker Compose (perfiles con y sin GPU) y un archivo <code>.env.example</code> documentado.</td><td>[U1][S3 §7.1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">FR-027</td><td>El sistema debe permitir intercambiar proveedores por configuración, sin cambios de código: inferencia de texto (Ollama, vLLM u otro servidor compatible), imagen (ComfyUI local o RunPod) y almacenamiento (disco, MinIO, S3/R2).</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-026</td><td>El sistema debe poder instalarse y arrancarse de forma reproducible con Docker Compose, conectándose a los motores de texto e imagen del usuario por dirección, más un archivo <code>.env.example</code> documentado.</td><td>[U1][S3 §7.1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-027</td><td>El sistema debe permitir intercambiar proveedores por configuración, sin cambios de código: inferencia de texto (LM Studio, llama.cpp, vLLM u otro servidor compatible con OpenAI), imagen (ComfyUI local o RunPod) y almacenamiento (disco, MinIO, S3/R2).</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">FR-028</td><td>El sistema debe funcionar completo, sin cuentas ni servicios de terceros, con el login local como método de acceso por defecto.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">FR-029</td><td>En el primer arranque debe crearse el usuario administrador inicial mediante comando o asistente, sin credenciales predeterminadas; el registro abierto debe poder desactivarse.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">FR-030</td><td>El sistema debe exponer un endpoint de salud y de versión para que el operador verifique el estado de la instancia.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">FR-031</td><td>El usuario debe poder exportar la ficha (Dossier) como archivo autocontenido para compartirla: ZIP con Markdown e imágenes y, como propuesta, HTML estático y PDF, sin conexión ni servicios externos.</td><td>[U1][S3 §1.1.2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">FR-032</td><td>El sistema debe gobernar las capacidades de despliegue mediante banderas de configuración (<code>SHARING_ENABLED</code>, <code>COMMUNITY_ENABLED</code>, <code>AUTH_GOOGLE_ENABLED</code>, <code>REGISTRATION_MODE</code>, entre otras) y un perfil <code>local</code>/<code>hosted</code>; todas desactivadas o en valor local por defecto.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">FR-033</td><td>Con <code>SHARING_ENABLED=false</code>, el sistema no debe exponer rutas públicas de lectura ni permitir crear tokens: los endpoints de lectura pública responden 404.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">FR-034</td><td>Con <code>SHARING_ENABLED=true</code> el sistema debe habilitar el módulo <code>apps/sharing</code> (enlace no listado, revocación y lector público) sin cambios de código, solo configuración y migraciones.</td><td>[U1][S3 §4.2]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">FR-031</td><td>El usuario debe poder exportar la ficha de un proyecto o dossier como ZIP, Markdown, HTML estático autocontenido o PDF, para compartirla por un canal externo.</td><td>[U1][S3 §4.2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-032</td><td>El HTML estático exportado debe poder abrirse sin servidor, sin conexión y sin dependencias externas.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-033</td><td>La compartición mediante enlace (<code>share_token</code>, lector público) debe estar controlada por la bandera <code>SHARING_ENABLED</code>, desactivada por defecto.</td><td>[U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">FR-034</td><td>Con las banderas desactivadas, la interfaz no debe mostrar controles de compartición por enlace, comunidad ni registro externo.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-035</td><td>El sistema debe poder aplicar un filtro de contenido a las imágenes y textos generados (clasificador abierto, API de moderación o revisión humana).</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-036</td><td>El sistema debe poder alternar la carga del modelo de texto y del de imagen en una misma GPU (carga y descarga secuencial) sin intervención manual.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-037</td><td>El sistema no debe iniciar ni detener motores externos: solo se conecta a ellos por dirección y, si no responden, muestra un mensaje claro que indica qué comprobar (motor abierto, puerto, modelo cargado).</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-038</td><td>El Motor de IA debe acceder al LLM mediante un único cliente compatible con OpenAI, configurado con una dirección (<code>LLM_BASE_URL</code>), una clave opcional y los modelos de chat y de moderación elegidos en Ajustes, sin código específico por motor (LM Studio, llama.cpp u otro).</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-039</td><td>El Motor de IA debe incluir un embedder integrado (<code>sentence-transformers</code>, en CPU) que descargue su modelo en el primer arranque, lo guarde en una carpeta del anfitrión (por defecto la caché de Hugging Face) y, si no hay conexión, lo cargue desde esa caché local.</td><td>[U2][R1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-040</td><td>La aplicación debe ofrecer un asistente de primer uso y una pantalla de Ajustes con: dirección del motor de texto, dirección de ComfyUI, botón «Probar conexión» y listas de modelos obtenidas de <code>/v1/models</code>.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-041</td><td>El sistema debe guardar por proyecto el nombre del modelo de embeddings y el tamaño de los vectores, avisar si cambian y ofrecer reindexar los documentos antes de buscar.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">FR-042</td><td>Durante la primera descarga del embedder, la interfaz debe mostrar su progreso (≈ 90 MB para el modelo por defecto) y bloquear la indexación hasta que termine.</td><td>[U2][R1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
   </table></div>
 
   <h3>9.1 Taxonomía de entidades y generación multimodal [S3 §9]</h3>
@@ -518,21 +550,26 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">NFR-008</td><td>Extensibilidad</td><td>Añadir modalidades sin alterar el esquema relacional central (tablas polimórficas).</td><td>[S3 §1.1.4, §7.3]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">NFR-009</td><td>Escalabilidad</td><td>Preparación para escalabilidad horizontal; generación asíncrona vía cola y workers. Relevante sobre todo para el despliegue gestionado opcional; la instalación auto-hospedada prioriza la simplicidad de una sola instancia [U1].</td><td>[S3 encabezado, §4.1]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">NFR-010</td><td>Portabilidad de datos</td><td>Exportación en formatos abiertos compatibles con Obsidian y Notion en cualquier momento.</td><td>[S3 §1.1.2, §8.5]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
-    <tr><td class="id">NFR-011</td><td>Usabilidad</td><td>Cuando la compartición por enlace esté activa (despliegue futuro), el lector público debe ser limpio, optimizado para móviles y tablets, sin elementos de edición, likes ni comentarios.</td><td>[S3 §6 Fase 2][U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">NFR-011</td><td>Usabilidad</td><td>Lector público limpio, optimizado para móviles y tablets, sin elementos de edición, likes ni comentarios.</td><td>[S3 §6 Fase 2]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
     <tr><td class="id">NFR-012</td><td>Latencia percibida</td><td>Generación de texto en streaming (tokens en vivo) con soporte de crónicas largas; imágenes asíncronas con consulta de estado.</td><td>[S3 §4.1, §8.4]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">NFR-013</td><td>Despliegue</td><td>Entorno contenedorizado (Docker Compose: Postgres, Redis, Qdrant, MinIO, Core, AI, Nginx), concebido como la vía principal de instalación auto-hospedada [U1]; el despliegue gestionado es una opción futura.</td><td>[S3 §7.1]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">NFR-014</td><td>Mantenibilidad</td><td>Módulos desacoplados; la capa comunitaria debe poder eliminarse sin afectar al estudio.</td><td>[S3 §7.4]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">NFR-015</td><td>Observabilidad</td><td>Logging estructurado, métricas y trazas de jobs; sin definición en las fuentes.</td><td>—</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">NFR-016</td><td>Licenciamiento</td><td>El código se publica con una licencia aprobada por la OSI; las dependencias deben tener licencias compatibles y mantenerse inventariadas.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">NFR-017</td><td>Independencia de proveedor</td><td>Ninguna funcionalidad básica depende de un servicio propietario o de pago; todo componente en la nube tiene una alternativa local.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-017</td><td>Independencia de proveedor</td><td>Ninguna funcionalidad básica depende de un servicio propietario o de pago; todo componente en la nube tiene una alternativa local. LM Studio es gratuito pero propietario; su alternativa abierta es llama.cpp (RK-021).</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">NFR-018</td><td>Documentación</td><td>Documentación pública de instalación, configuración, arquitectura y contribución, mantenida junto al código.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">NFR-019</td><td>Requisitos de hardware</td><td>Documentar el hardware mínimo y recomendado; permitir desarrollo y pruebas sin GPU mediante el backend <code>mock</code>.</td><td>[U1][S2 §3.8]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">NFR-020</td><td>Calidad abierta</td><td>CI público, versionado semántico, changelog y pruebas automatizadas obligatorias para fusionar cambios.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">NFR-021</td><td>Telemetría</td><td>Sin telemetría por defecto; cualquier recolección de métricas de uso debe ser opt-in y documentada.</td><td>[U1][S3 §8.5]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">NFR-022</td><td>Modularidad</td><td>Un módulo desactivado por bandera no debe dejar rutas, endpoints, tablas ni puertos expuestos, ni afectar el funcionamiento del resto.</td><td>[U1][S3 §7.4]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">NFR-023</td><td>Activación sin reescritura</td><td>Pasar de modo local a hosted debe requerir configuración, migraciones y operación, no rediseño del núcleo.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">NFR-024</td><td>Paridad de pruebas</td><td>El CI debe ejecutar la suite en los perfiles <code>local</code> y <code>hosted</code>, para que el código detrás de banderas no se degrade.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">NFR-025</td><td>Ficha exportada autocontenida</td><td>El HTML exportado debe funcionar sin dependencias externas (fuentes, scripts, imágenes remotas) y verse igual sin conexión.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-022</td><td>Portabilidad</td><td>El formato de exportación es documentado y estable, y permite reimportar o leer la ficha sin la aplicación.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-023</td><td>Preparación para despliegue</td><td>El código de las funciones futuras se mantiene detrás de banderas y no altera el comportamiento local cuando están apagadas.</td><td>[U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">NFR-024</td><td>Compatibilidad de esquema</td><td>El esquema 3FN incluye desde el inicio las tablas y columnas que el despliegue necesitará, para evitar migraciones disruptivas.</td><td>[U1][S2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-025</td><td>Configuración</td><td>Todas las banderas se leen de variables de entorno, con valores por defecto seguros y documentados.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-026</td><td>Cumplimiento de licencias de modelos</td><td>Los pesos de modelos no se incluyen en el repositorio ni en las imágenes Docker; cada operador los descarga y acepta su licencia. Se documenta la licencia de cada modelo y su condición de uso comercial.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-027</td><td>Uso de VRAM</td><td>Con una GPU de 12 GB, el modelo de texto y el de imagen no se mantienen cargados a la vez; el tiempo de intercambio se documenta y se mide.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-028</td><td>Almacenamiento de modelos</td><td>Los modelos se guardan en carpetas del anfitrión configurables; no se almacenan en volúmenes de Docker ni dentro de contenedores o imágenes, y se descargan una sola vez. Incluye el modelo de embeddings: no se incorpora a la imagen al construirla, sino que se descarga en el primer arranque a una carpeta del anfitrión (7.5).</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-029</td><td>Conectividad con el anfitrión</td><td>El Motor de IA alcanza los servicios del anfitrión mediante URLs configurables (<code>LLM_BASE_URL</code>, <code>IMAGE_BASE_URL</code>), con <code>host.docker.internal</code> por defecto; en Linux se añade <code>extra_hosts</code> con <code>host-gateway</code>.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">NFR-030</td><td>Funcionamiento sin conexión</td><td>Tras la primera descarga del embedder, la indexación y la búsqueda funcionan sin internet; los errores de red al arrancar no impiden cargar el modelo desde la caché local.</td><td>[R1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
   </table></div>
 </section>
 
@@ -549,7 +586,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">BR-006</td><td><code>generated_text_chunks.document_id</code> es referencia débil sin FK, para preservar trazabilidad al borrar documentos; los chunks se eliminan en cascada con su texto generado.</td><td>[S2 §3.6, §7.1]</td></tr>
     <tr><td class="id">BR-007</td><td><code>moderation_log</code> no tiene FKs restrictivas, para que ningún borrado suprima evidencia forense.</td><td>[S2 §3.10]</td></tr>
     <tr><td class="id">BR-008</td><td>La eliminación de entidades y colecciones es lógica; el borrado en cascada marca <code>is_deleted</code> en los registros descendientes.</td><td>[S1 §3 Fase 5][S2 §7.2]</td></tr>
-    <tr><td class="id">BR-009</td><td>Cada entidad tiene como máximo un Dossier; el <code>share_token</code> es único y solo da acceso si <code>is_share_enabled = true</code> (aplica únicamente con <code>SHARING_ENABLED</code>, despliegue futuro).</td><td>[S3 §2.2.10]</td></tr>
+    <tr><td class="id">BR-009</td><td>Cada entidad tiene como máximo un Dossier; el <code>share_token</code> es único y solo da acceso si <code>is_share_enabled = true</code>.</td><td>[S3 §2.2.10]</td></tr>
     <tr><td class="id">BR-010</td><td>Un activo no puede asignarse dos veces a la misma entidad con el mismo rol: <code>UNIQUE(entity_id, media_asset_id, role)</code>.</td><td>[S3 §2.2.9]</td></tr>
     <tr><td class="id">BR-011</td><td>Al revocar el enlace, el Dossier vuelve a estado privado; la exportación local sigue disponible en cualquier estado.</td><td>[S3 §4.2]</td></tr>
     <tr><td class="id">BR-012</td><td>Las dimensiones de imagen pertenecen al lote de generación (<code>image_generations</code>) y no al registro individual (post-refactor).</td><td>[S1 §2]</td></tr>
@@ -557,9 +594,12 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">BR-014</td><td>La capa comunitaria es opt-in explícito del autor; el estudio nunca depende de ella.</td><td>[S3 §6 Fase 4]</td></tr>
     <tr><td class="id">BR-015</td><td>El funcionamiento básico no puede requerir cuentas, claves ni servicios de terceros; los servicios externos son siempre opcionales y configurables.</td><td>[U1]</td></tr>
     <tr><td class="id">BR-016</td><td>Los secretos y credenciales no se versionan en el repositorio; se aportan por variables de entorno de cada instancia.</td><td>[U1]</td></tr>
-    <tr><td class="id">BR-017</td><td>En modo local (<code>SHARING_ENABLED=false</code>) no existe ninguna ruta pública: no se crean tokens ni se sirven fichas a usuarios sin sesión.</td><td>[U1]</td></tr>
-    <tr><td class="id">BR-018</td><td>Compartir en modo local equivale a exportar: el archivo exportado es una copia independiente y el autor decide por qué canal enviarla.</td><td>[U1]</td></tr>
-    <tr><td class="id">BR-019</td><td>Las banderas de despliegue están desactivadas por defecto; activarlas es una decisión explícita del operador y debe cumplir la lista de verificación de la sección 20.6.</td><td>[U1]</td></tr>
+    <tr><td class="id">BR-017</td><td>Compartir una ficha equivale a exportarla; ningún contenido sale de la instancia local sin una acción explícita del usuario.</td><td>[U1]</td></tr>
+    <tr><td class="id">BR-018</td><td>Las funciones de despliegue (enlaces, comunidad, registro externo) existen en el código pero permanecen apagadas hasta activar su bandera.</td><td>[U1]</td></tr>
+    <tr><td class="id">BR-019</td><td>Se conserva Django como base del Core aunque el despliegue sea futuro (DR-001).</td><td>[U1]</td></tr>
+    <tr><td class="id">BR-020</td><td>Los pesos de los modelos no se redistribuyen con el repositorio; se usa FLUX.2 [klein] 4B (Apache-2.0) y no su variante 9B, de uso no comercial.</td><td>[U2]</td></tr>
+    <tr><td class="id">BR-021</td><td>Las carpetas de modelos pertenecen al usuario y quedan fuera del repositorio (<code>.gitignore</code>); pueden compartirse con otras herramientas (p. ej. LM Studio) para no duplicar archivos.</td><td>[U2]</td></tr>
+    <tr><td class="id">BR-022</td><td>Los vectores de un proyecto se generan siempre con un único modelo de embeddings; no se mezclan modelos ni dimensiones en una misma colección de Qdrant.</td><td>[U2][R1]</td></tr>
   </table></div>
 </section>
 
@@ -592,10 +632,10 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <li>El usuario acepta todas o selecciona; las entidades se crean con un clic.</li>
   </ol>
 
-  <h3>12.4 Ciclo de vida del Dossier y compartición <span class="tag pl">PLANIFICADO</span> [S3 §4.2] · en la v2 el paso «Compartido» queda tras <code>SHARING_ENABLED</code> [U1]</h3>
+  <h3>12.4 Ciclo de vida del Dossier y compartición <span class="tag pl">PLANIFICADO</span> [S3 §4.2]</h3>
   <ol>
     <li><b>Borrador privado:</b> edición de lore, generación de activos, ensamblado de secciones.</li>
-    <li><b>Compartido no listado (solo con <code>SHARING_ENABLED</code>, despliegue futuro):</b> «Activar Share» genera el enlace <code>/view/{share_token}</code> (solo lectura, sin comentarios ni feed).</li>
+    <li><b>Compartido no listado:</b> «Activar Share» genera el enlace <code>/view/{share_token}</code> (solo lectura, sin comentarios ni feed).</li>
     <li>«Hacer Privado» revoca el enlace; desde cualquier estado puede exportarse a ZIP/Markdown.</li>
   </ol>
 
@@ -605,18 +645,21 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <h3>12.6 Instalación auto-hospedada <span class="tag pr">PROPUESTO</span> [U1]</h3>
   <ol>
     <li>El operador clona el repositorio y copia <code>.env.example</code> a <code>.env</code>, definiendo sus propios secretos.</li>
-    <li>Inicia los servicios con Docker Compose, eligiendo el perfil (mínimo, completo o GPU).</li>
+    <li>Inicia la infraestructura con Docker Compose.</li>
     <li>Ejecuta las migraciones y crea el usuario administrador inicial.</li>
-    <li>Descarga los modelos en Ollama y configura ComfyUI (o el backend <code>mock</code> para pruebas).</li>
+    <li>Abre su motor de texto (LM Studio u otro) y ComfyUI, cada uno con sus propios modelos (FLUX.2 [klein] 4B para imágenes). El modelo de embeddings no se instala a mano: el sistema lo descarga solo la primera vez a la carpeta del anfitrión. Para pruebas sin GPU se usa el backend <code>mock</code>.</li>
+    <li>En el asistente de primer uso indica las direcciones, pulsa «Probar conexión» y elige los modelos de chat y moderación.</li>
     <li>Accede a la SPA; opcionalmente activa RunPod, S3/R2 o el login con Google mediante variables de entorno.</li>
   </ol>
 
-  <h3>12.7 Compartir una ficha en modo local (exportación) <span class="tag pr">PROPUESTO</span> [U1]</h3>
+  <h3>12.7 Primer uso, indexado y consulta <span class="tag pr">PROPUESTO</span> [U2]</h3>
   <ol>
-    <li>El autor completa la ficha (Dossier): secciones, texto e imágenes.</li>
-    <li>Elige «Exportar» y el formato: ZIP con Markdown e imágenes, HTML estático o PDF.</li>
-    <li>El sistema genera el archivo localmente, sin enviar datos a terceros.</li>
-    <li>El autor envía el archivo por el canal que prefiera (correo, mensajería, repositorio o un hosting estático propio).</li>
+    <li><b>Conectar:</b> el usuario indica la dirección del motor de texto y de ComfyUI; el Motor de IA consulta <code>/v1/models</code> y rellena las listas de modelos.</li>
+    <li><b>Embedder:</b> en el primer arranque descarga su modelo; la interfaz muestra el progreso (FR-042).</li>
+    <li><b>Indexar:</b> al subir un documento, el embedder integrado genera los vectores y se guardan en Qdrant junto con el nombre del modelo y las dimensiones (FR-041).</li>
+    <li><b>Preguntar:</b> la pregunta se convierte en vector con el mismo embedder, se recuperan los fragmentos en Qdrant y el motor de texto redacta la respuesta en streaming.</li>
+    <li><b>Imagen:</b> el Motor de IA envía el workflow de FLUX.2 [klein] 4B a ComfyUI; el motor de texto no interviene.</li>
+    <li><b>Cambio de modelo:</b> si el embedder cambia, se avisa y se ofrece reindexar antes de buscar.</li>
   </ol>
 </section>
 
@@ -626,8 +669,8 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <div class="tablewrap"><table>
     <tr><th>ID</th><th>Servicio</th><th>Uso</th><th>Fuente</th><th>Estado</th></tr>
     <tr><td class="id">INT-001</td><td>Qdrant</td><td>Base vectorial de chunks; búsqueda por similitud coseno</td><td>[S2 §3.6][S3 §3]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
-    <tr><td class="id">INT-002</td><td>Ollama / vLLM (Llama 3.2)</td><td>Inferencia de texto en streaming</td><td>[S3 §3.1]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
-    <tr><td class="id">INT-003</td><td>ComfyUI / RunPod (Flux/SDXL)</td><td>Difusión de imágenes; backends <code>comfyui</code> (local, predeterminado), <code>runpod</code> (GPU en la nube, opcional) y <code>mock</code></td><td>[S2 §3.8][S3 §3.1]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
+    <tr><td class="id">INT-002</td><td>LM Studio (servidor local, API compatible con OpenAI)</td><td>Inferencia de texto en streaming (los embeddings los genera el embedder integrado, 7.5); sustituye a Ollama / vLLM del diseño previo. Alternativas: llama.cpp (<code>llama-server</code>), vLLM</td><td>[U2][S3 §3.1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">INT-003</td><td>ComfyUI / RunPod (FLUX.2 [klein] 4B)</td><td>Difusión de imágenes; backends <code>comfyui</code> (local, predeterminado), <code>runpod</code> (GPU en la nube, opcional) y <code>mock</code></td><td>[S2 §3.8][S3 §3.1]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">INT-004</td><td>S3 / Cloudflare R2 / MinIO</td><td>Almacenamiento de activos y URLs CDN; MinIO o disco local por defecto, S3/R2 opcionales [U1]</td><td>[S2 §3.9][S3 §3.1]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">INT-005</td><td>Redis + Celery</td><td>Broker, caché y cola de jobs</td><td>[S3 §3.1]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">INT-006</td><td>Llama Guard 3</td><td>Moderación semántica de entrada/salida/documentos</td><td>[S2 §3.10]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
@@ -637,7 +680,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">INT-010</td><td>Clerk (referencia en <code>moderation_log.user_id</code>)</td><td>Posible proveedor de identidad; no aparece en el resto del modelo (ver PD-006)</td><td>[S2 §3.10, §2]</td><td>Por confirmar</td></tr>
     <tr><td class="id">INT-011</td><td>Google Identity Services / OAuth 2.0 / OIDC</td><td>Inicio de sesión con Google (opcional, desactivado por defecto)</td><td>Sección 19</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">INT-012</td><td>Repositorio público, CI y registro de contenedores</td><td>Distribución del código, contribuciones, releases e imágenes Docker (plataforma por definir)</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">INT-013</td><td>Hosting, dominio, TLS, CDN y correo transaccional</td><td>Necesarios solo para un despliegue público (sección 20); proveedores sin definir</td><td>[U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">INT-013</td><td>Canal externo de compartición</td><td>Correo, mensajería o almacenamiento del usuario para enviar el archivo exportado; fuera del sistema</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
   </table></div>
 </section>
 
@@ -649,7 +692,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">SEC-001</td><td>Las contraseñas se almacenan como hash bcrypt; nunca en claro.</td><td>[S2 §2 USERS]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">SEC-002</td><td>La invalidación de sesiones se controla con <code>users.token_version</code>.</td><td>[S2 §2 USERS]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">SEC-003</td><td>Autorización multitenant: toda consulta se restringe a la colección/proyecto del propietario autenticado.</td><td>[S2 §6.3 Caso 1]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
-    <tr><td class="id">SEC-004</td><td>El <code>share_token</code> debe ser criptográficamente seguro (<code>secrets.token_urlsafe(32)</code>), único y revocable; el lector no está indexado. Aplica solo con <code>SHARING_ENABLED</code>.</td><td>[S3 §2.2.10, §6][U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">SEC-004</td><td>El <code>share_token</code> debe ser criptográficamente seguro (<code>secrets.token_urlsafe(32)</code>), único y revocable; el lector no está indexado.</td><td>[S3 §2.2.10, §6]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
     <tr><td class="id">SEC-005</td><td>Los activos se sirven desde storage privado mediante URLs prefirmadas (<code>get_presigned_url</code>).</td><td>[S3 §5]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">SEC-006</td><td>Moderación en tres capas (input, output, document) con auditoría en <code>moderation_log</code>.</td><td>[S2 §3.10]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">SEC-007</td><td>Backup previo (<code>volume-backups</code>) y prueba en staging antes de cada migración destructiva.</td><td>[S1 §4]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
@@ -660,8 +703,9 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">SEC-012</td><td>Configuración segura por defecto: PostgreSQL, Redis, Qdrant, MinIO y el Motor de IA no se exponen públicamente; solo el proxy publica HTTP(S), con guía para habilitar TLS.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">SEC-013</td><td>Política de divulgación responsable de vulnerabilidades (<code>SECURITY</code>) y escaneo automático de secretos y dependencias en CI.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">SEC-014</td><td>Registro de usuarios configurable (abierto, cerrado o por invitación) para instancias personales o compartidas.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">SEC-015</td><td>Con las banderas de despliegue apagadas, el proxy y la aplicación no publican rutas ni puertos de esas funciones (superficie mínima).</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">SEC-016</td><td>Antes de activar un despliegue público debe cumplirse la lista de verificación DEP-001 a DEP-015 (sección 20.6).</td><td>[U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">SEC-015</td><td>Las exportaciones no incluyen secretos, tokens, claves ni datos de otros usuarios; incluyen solo el contenido de la ficha elegida.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">SEC-016</td><td>Al activar un despliegue, la revisión de seguridad de la sección 20.6 es previa y obligatoria.</td><td>[U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">SEC-017</td><td>Documentar la licencia vigente de cada modelo de texto e imagen y verificarla antes de cualquier uso comercial o despliegue.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
   </table></div>
   <div class="callout warn"><b>Observación:</b> el diseño 2.0 [S3 §8.3.4] retira las advertencias defensivas de los prompts privados, pero el prototipo mantiene moderación por capas [S2 §3.10]. La política de moderación para contenido privado vs. compartido debe confirmarse (PD-005).</div>
 </section>
@@ -672,18 +716,18 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <div class="tablewrap"><table>
     <tr><th>ID</th><th>Capa</th><th>Tecnología</th><th>Estado</th><th>Fuente</th></tr>
     <tr><td class="id">TEC-001</td><td>Backend prototipo</td><td>FastAPI, SQLModel, SQLAlchemy, Alembic, Pydantic</td><td><span class="tag ex">EXISTENTE</span></td><td>[S1][S2]</td></tr>
-    <tr><td class="id">TEC-002</td><td>Backend core 2.0</td><td>Django 5, Django REST Framework, Django Admin, Celery; base conservada por decisión para un eventual despliegue (sección 20.7) [U1]</td><td><span class="tag pl">PLANIFICADO</span></td><td>[S3 §3, §7.1]</td></tr>
+    <tr><td class="id">TEC-002</td><td>Backend core 2.0</td><td>Django 5, Django REST Framework, Django Admin, Celery</td><td><span class="tag pl">PLANIFICADO</span></td><td>[S3 §3, §7.1]</td></tr>
     <tr><td class="id">TEC-003</td><td>Base de datos</td><td>SQLite (local), PostgreSQL / PostgreSQL 16 (JSONB en 2.0)</td><td><span class="tag ex">EXISTENTE</span></td><td>[S1][S2][S3]</td></tr>
     <tr><td class="id">TEC-004</td><td>Vectorial</td><td>Qdrant</td><td><span class="tag ex">EXISTENTE</span></td><td>[S2][S3]</td></tr>
-    <tr><td class="id">TEC-005</td><td>LLM</td><td>Ollama / vLLM con Llama 3.2; Llama Guard 3 (moderación)</td><td><span class="tag ex">EXISTENTE</span></td><td>[S2][S3]</td></tr>
-    <tr><td class="id">TEC-006</td><td>Imagen</td><td>ComfyUI, RunPod; modelos Flux / SDXL</td><td><span class="tag ex">EXISTENTE</span></td><td>[S2][S3]</td></tr>
+    <tr><td class="id">TEC-005</td><td>LLM</td><td>LM Studio como servidor local (alternativa: llama.cpp <code>llama-server</code>); modelos GGUF candidatos del diseño previo: Llama 3.2 y Llama Guard 3 (moderación), pendientes de confirmar (PD-019)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U2][S2][S3]</td></tr>
+    <tr><td class="id">TEC-006</td><td>Imagen</td><td>ComfyUI (GPL-3.0, servicio externo), RunPod opcional; modelo FLUX.2 [klein] 4B (Apache-2.0) en lugar de Flux / SDXL genéricos</td><td><span class="tag pr">PROPUESTO</span></td><td>[U2][S2][S3]</td></tr>
     <tr><td class="id">TEC-007</td><td>Frontend</td><td>React 19, Vite, TypeScript (archivos <code>.tsx</code>)</td><td><span class="tag pl">PLANIFICADO</span></td><td>[S3 §3.1, §7.1]</td></tr>
     <tr><td class="id">TEC-008</td><td>Infraestructura</td><td>Docker Compose, Nginx, Redis, MinIO / S3 / R2</td><td><span class="tag pl">PLANIFICADO</span></td><td>[S3 §7.1]</td></tr>
     <tr><td class="id">TEC-009</td><td>Testing</td><td>pytest</td><td><span class="tag ex">EXISTENTE</span></td><td>[S1 §5]</td></tr>
     <tr><td class="id">TEC-010</td><td>Documentación técnica</td><td>Mermaid (ERD, secuencia, estados, clases)</td><td><span class="tag ex">EXISTENTE</span></td><td>[S2][S3]</td></tr>
     <tr><td class="id">TEC-011</td><td>Distribución</td><td>Repositorio público, Docker Compose con perfiles y CI (plataforma por definir)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
     <tr><td class="id">TEC-012</td><td>Licencias</td><td>Licencia OSI del código por definir (PD-014); modelos con licencias propias (RK-011)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
-    <tr><td class="id">TEC-013</td><td>Banderas y perfiles</td><td>Variables de entorno y settings de Django por perfil (<code>local</code>/<code>hosted</code>); mecanismo concreto por definir (PD-022)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
+    <tr><td class="id">TEC-013</td><td>Banderas</td><td>Variables de entorno (<code>SHARING_ENABLED</code>, <code>DEPLOYMENT_PROFILE</code>, etc.) leídas por Core y frontend</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
   </table></div>
   <h3>Modelo de datos objetivo (resumen) [S3 §2.2]</h3>
   <div class="tablewrap"><table>
@@ -720,14 +764,19 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">RK-008</td><td>Campos JSONB y atomicidad</td><td>El 2.0 usa <code>tags</code> y <code>parameters</code>/<code>technical_metadata</code> en JSONB; su compatibilidad con la meta «100 % 3FN» (atomicidad de 1FN) conviene justificarla explícitamente.</td></tr>
     <tr><td class="id">RK-009</td><td>Complejidad operativa de dos backends</td><td>Django + FastAPI + Celery + Redis requieren callbacks internos, contratos entre servicios y despliegue coordinado.</td></tr>
     <tr><td class="id">RK-010</td><td>Brecha funcional entre prototipo y 2.0</td><td>El 2.0 no describe el ciclo <code>pending/confirmed/discarded</code> de <code>entity_contents</code>, ni <code>moderation_log</code>, <code>is_admin</code>, <code>token_version</code> ni soft-delete (ver PD-001, PD-003, PD-004).</td></tr>
-    <tr><td class="id">RK-011</td><td>Licencias de los modelos</td><td>Los modelos mencionados (p. ej. Llama 3.2, Llama Guard 3, Flux) se distribuyen con licencias propias de sus autores, que pueden no ser OSI ni permitir uso comercial según la variante. Verificar cada licencia vigente y documentarla para los usuarios del proyecto open source.</td></tr>
+    <tr><td class="id">RK-011</td><td>Licencias de los modelos</td><td>Los modelos mencionados (p. ej. Llama 3.2, Llama Guard 3, FLUX.2 [klein]; del FLUX.2 [klein] solo la variante 4B es Apache-2.0) se distribuyen con licencias propias de sus autores, que pueden no ser OSI ni permitir uso comercial según la variante. Verificar cada licencia vigente y documentarla para los usuarios del proyecto open source.</td></tr>
     <tr><td class="id">RK-012</td><td>Barrera de hardware</td><td>La inferencia local de texto e imagen exige GPU y memoria de vídeo suficientes. Mitigación: backend <code>mock</code>, proveedores opcionales (RunPod), modelos más pequeños y requisitos documentados (NFR-019).</td></tr>
     <tr><td class="id">RK-013</td><td>Carga de mantenimiento y soporte</td><td>Un proyecto abierto genera issues, PR y solicitudes de soporte. Mitigación: alcance acotado, guía de contribución, plantillas y roadmap público.</td></tr>
     <tr><td class="id">RK-014</td><td>Exposición accidental de secretos o datos</td><td>Repositorio público e instancias mal configuradas aumentan el riesgo. Mitigación: <code>.env.example</code>, escaneo de secretos en CI y configuración segura por defecto (SEC-011, SEC-012, SEC-013).</td></tr>
-    <tr><td class="id">RK-015</td><td>Complejidad de instalación</td><td>El diseño base implica siete o más contenedores (Postgres, Redis, Qdrant, MinIO, Core, AI, Nginx), lo que dificulta el auto-hospedaje. Evaluar un perfil mínimo para instancias personales (PD-017). Django se conserva por decisión pese a este costo (sección 20.7).</td></tr>
-    <tr><td class="id">RK-016</td><td>Código inactivo detrás de banderas</td><td>Los módulos desactivados (<code>sharing</code>, <code>community</code>) pueden degradarse sin que nadie los use. Mitigación: pruebas en ambos perfiles en CI (NFR-024) y alcance mínimo hasta que se decida desplegar.</td></tr>
-    <tr><td class="id">RK-017</td><td>Activar el despliegue sin preparación</td><td>Exponer una instancia pública sin TLS, moderación, respaldos o aislamiento puede filtrar contenido privado. Mitigación: banderas apagadas por defecto y lista DEP-001 a DEP-015 como condición de activación (BR-019).</td></tr>
-    <tr><td class="id">RK-018</td><td>Cambios de esquema tardíos</td><td>Si el enlace de compartición vive como columnas de <code>dossiers</code>, activarlo después obliga a migrar datos existentes. Mitigación: tabla separada en <code>apps/sharing</code> (PD-020).</td></tr>
+    <tr><td class="id">RK-015</td><td>Complejidad de instalación</td><td>El diseño base implica siete o más contenedores (Postgres, Redis, Qdrant, MinIO, Core, AI, Nginx), lo que dificulta el auto-hospedaje. Evaluar un perfil mínimo para instancias personales (PD-017).</td></tr>
+    <tr><td class="id">RK-016</td><td>Código muerto tras banderas</td><td>Mantener funciones apagadas puede dejarlas sin pruebas y sin uso. Mitigación: pruebas con la bandera activada en CI (NFR-023).</td></tr>
+    <tr><td class="id">RK-017</td><td>Activación prematura</td><td>Encender una bandera sin completar la lista de verificación puede exponer datos. Mitigación: lista DEP de 20.6 y valores por defecto apagados.</td></tr>
+    <tr><td class="id">RK-018</td><td>Cambios tardíos de esquema</td><td>Si el despliegue exige tablas no previstas, habrá migraciones costosas. Mitigación: incluir desde ahora <code>dossier_shares</code> (20.8) y revisar el esquema (NFR-024).</td></tr>
+    <tr><td class="id">RK-019</td><td>Licencia de FLUX.2 [klein]</td><td>Solo la variante 4B es Apache-2.0; la 9B es de uso no comercial. Mitigación: fijar la 4B y verificar la licencia vigente antes de actualizar de modelo.</td></tr>
+    <tr><td class="id">RK-020</td><td>Memoria de GPU compartida</td><td>Un LLM y el modelo de imagen pueden no caber juntos en 12 GB de VRAM (hardware de referencia). LM Studio puede descargar modelos por inactividad (TTL); en la alternativa llama.cpp, el modo router también lo hace, aunque cada proceso detenido puede retener unos 600 MiB de VRAM (issue #19379). Mitigación: carga secuencial y tiempos de inactividad.</td></tr>
+    <tr><td class="id">RK-021</td><td>LM Studio no es software de código abierto</td><td>La aplicación es gratuita (también para trabajo) pero propietaria: sus condiciones podrían cambiar y no puede incluirse en el repositorio. Mitigación: acceder solo por la API compatible con OpenAI, mantener llama.cpp como alternativa probada (IM-012, IM-022) y verificar su licencia vigente.</td></tr>
+    <tr><td class="id">RK-022</td><td>Dependencia del anfitrión</td><td>Si los motores corren fuera de Docker, el usuario debe abrirlos antes de usar la IA y el proceso varía según el sistema operativo. Mitigación: «Probar conexión» con mensajes claros (FR-037, FR-040) y una guía por motor.</td></tr>
+    <tr><td class="id">RK-023</td><td>Primera descarga del embedder</td><td>El primer arranque necesita internet (≈ 90 MB desde Hugging Face) y torch en CPU hace pesada la imagen del Motor de IA. Mitigación: respaldo con caché local (NFR-030), comando de precarga para instalaciones sin conexión (IM-023) y progreso visible (FR-042).</td></tr>
   </table></div>
 
   <h3>16.3 Restricciones</h3>
@@ -744,7 +793,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <div class="tablewrap"><table>
     <tr><th>ID</th><th>Pendiente</th><th>Origen de la duda</th></tr>
     <tr><td class="id">PD-001</td><td>¿Dónde vive el ciclo de edición/confirmación (<code>pending/confirmed/discarded</code>) en el modelo 2.0? <code>generated_texts</code> es inmutable y no hay equivalente a <code>entity_contents</code>; las secciones de Dossier podrían cubrirlo parcialmente.</td><td>[S2 §3.7] vs [S3 §2.2]</td></tr>
-    <tr><td class="id">PD-002</td><td>Destino del feed público y de <code>is_shared</code>: el 2.0 elimina feeds públicos, pero el prototipo y el refactor los mantienen. Propuesta v2: quedan fuera del modo local y solo serían reactivables tras una bandera.</td><td>[S1][S2] vs [S3 §1.1.3]</td></tr>
+    <tr><td class="id">PD-002</td><td>Destino del feed público y de <code>is_shared</code>: el 2.0 elimina feeds públicos, pero el prototipo y el refactor los mantienen.</td><td>[S1][S2] vs [S3 §1.1.3]</td></tr>
     <tr><td class="id">PD-003</td><td>Soft-delete en 2.0: no aparece en el esquema [S3 §2.2]; las FK usan <code>ON DELETE CASCADE</code>. Definir política de borrado y papelera.</td><td>[S2 §7.2] vs [S3]</td></tr>
     <tr><td class="id">PD-004</td><td>Futuro de <code>moderation_log</code>, <code>is_admin</code>, <code>token_version</code>, <code>avatar_path</code>, <code>bio</code> y <code>display_name</code>, ausentes en la tabla <code>users</code> y en el modelo 2.0.</td><td>[S2 §3.1, §3.10] vs [S3 §2.2.1]</td></tr>
     <tr><td class="id">PD-005</td><td>Política de moderación para contenido privado frente a compartido, dado el retiro de advertencias defensivas en prompts privados.</td><td>[S3 §8.3.4] vs [S2 §3.10]</td></tr>
@@ -758,15 +807,22 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">PD-013</td><td>Discrepancias de redacción en [S2]: «6 de 10 tablas» con soft-delete pero se listan 7; «tres tablas» desnormalizadas pero se enumeran cuatro.</td><td>[S2 §1, §7.2]</td></tr>
     <tr><td class="id">PD-014</td><td>Licencia del código y de la documentación (permisiva, o copyleft como AGPL para dificultar servicios cerrados derivados).</td><td>[U1]</td></tr>
     <tr><td class="id">PD-015</td><td>Alcance exacto de «mayormente open source»: qué componentes podrían quedar fuera (p. ej. servicio gestionado, capa comunitaria, activos o modelos propios), cuándo se publica el repositorio y modelo de contribución (CLA o DCO).</td><td>[U1]</td></tr>
-    <tr><td class="id">PD-016</td><td>Alcance y momento del despliegue gestionado opcional (sin fecha; proyección en la sección 20): multi-tenancy, cuotas, facturación, dominio y operación.</td><td>[U1]</td></tr>
+    <tr><td class="id">PD-016</td><td>Alcance y momento del despliegue gestionado opcional: multi-tenancy, cuotas, facturación, dominio y operación.</td><td>[U1]</td></tr>
     <tr><td class="id">PD-017</td><td>Servicios predeterminados para instancias personales: MinIO o disco local, y si existirá un perfil mínimo sin Redis/Celery.</td><td>[U1][S3 §7.1]</td></tr>
     <tr><td class="id">PD-018</td><td>Autenticación en instancias auto-hospedadas: Google exige que cada operador cree su propio cliente OAuth; evaluar OIDC genérico para proveedores de identidad propios (IM-014).</td><td>Sección 19 [U1]</td></tr>
-    <tr><td class="id">PD-019</td><td>Modelos concretos de generación, embeddings y moderación servidos por Ollama; el modelo de embeddings no está definido en ninguna fuente.</td><td>[U1][S3 §3.1]</td></tr>
-    <tr><td class="id">PD-020</td><td>Esquema de compartición: mover <code>share_token</code> e <code>is_share_enabled</code> de <code>dossiers</code> a una tabla <code>dossier_shares</code> en <code>apps/sharing</code>, o conservar las columnas y ocultarlas (modifica [S3 §2.2.10]).</td><td>[U1][S3 §2.2]</td></tr>
-    <tr><td class="id">PD-021</td><td>Formatos y tecnología de exportación de la ficha: HTML estático, PDF o ambos; imágenes embebidas (base64) o en carpeta; herramienta para generar el PDF.</td><td>[U1]</td></tr>
-    <tr><td class="id">PD-022</td><td>Mecanismo de banderas y migraciones: <code>INSTALLED_APPS</code> condicional frente a app siempre instalada con rutas deshabilitadas.</td><td>[U1]</td></tr>
-    <tr><td class="id">PD-023</td><td>Criterios y responsable de la decisión de activar el despliegue; quién valida la lista DEP-001 a DEP-015.</td><td>[U1]</td></tr>
-    <tr><td class="id">PD-024</td><td>Qué ocurre con los enlaces ya emitidos si se desactiva <code>SHARING_ENABLED</code> después de haberse usado.</td><td>[U1]</td></tr>
+    <tr><td class="id">PD-019</td><td><b>Embeddings decididos [U2][R1]:</b> <code>paraphrase-multilingual-MiniLM-L12-v2</code> (384 dimensiones), heredado del prototipo. Pendiente: modelos recomendados de chat y moderación, y si se evalúa un embedder de mayor calidad.</td><td>[U2][R1]</td></tr>
+    <tr><td class="id">PD-020</td><td>Diseño final de <code>dossier_shares</code> y si se crea desde la primera migración o solo al activar la bandera.</td><td>Sección 20.8 [U1]</td></tr>
+    <tr><td class="id">PD-021</td><td>Plazo y presupuesto del despliegue (sin fecha definida): proveedor, dominio y operación.</td><td>[U1]</td></tr>
+    <tr><td class="id">PD-022</td><td>Formato exacto de la exportación: estructura del ZIP, plantilla del HTML estático y si se admite reimportación.</td><td>[U1]</td></tr>
+    <tr><td class="id">PD-023</td><td>Política de moderación y de privacidad necesaria antes de activar la comunidad.</td><td>[S3 §6][U1]</td></tr>
+    <tr><td class="id">PD-024</td><td>Qué banderas se exponen en la interfaz y cuáles solo por entorno.</td><td>[U1]</td></tr>
+    <tr><td class="id">PD-025</td><td><b>Decidido [U2]:</b> LM Studio es el motor principal y llama.cpp se soporta como alternativa. Pendiente: qué modelos concretos se recomiendan y cómo se prueba cada motor en CI.</td><td>[U2]</td></tr>
+    <tr><td class="id">PD-026</td><td>Cuantización y precisión de los pesos de FLUX.2 [klein] 4B (p. ej. FP8) según la VRAM disponible.</td><td>[U2]</td></tr>
+    <tr><td class="id">PD-027</td><td>Si se quisiera usar FLUX.2 [klein] 9B u otro modelo de licencia restringida, revisar antes su licencia (el 9B es de uso no comercial).</td><td>[U2]</td></tr>
+    <tr><td class="id">PD-028</td><td>Implementación del filtro de contenido opcional para las imágenes generadas (clasificador local, API o revisión humana).</td><td>[U2]</td></tr>
+    <tr><td class="id">PD-029</td><td>Uso de Unsloth para ajuste fino de LoRA o de modelos de texto, y licencia aceptable (núcleo Apache-2.0; interfaz Studio AGPL-3.0).</td><td>[U2]</td></tr>
+    <tr><td class="id">PD-030</td><td>Contenido y formato de la guía de motores (LM Studio, llama.cpp): pasos, puertos por defecto y cómo cargar los modelos.</td><td>[U2]</td></tr>
+    <tr><td class="id">PD-031</td><td>Carpeta por defecto del embedder (caché de Hugging Face del usuario o carpeta propia del proyecto) y su montaje en Docker, sobre todo en Windows, donde leer desde <code>C:\</code> puede ser más lento.</td><td>[U2]</td></tr>
   </table></div>
 </section>
 
@@ -785,14 +841,20 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">IM-007</td><td>Importadores de Obsidian/Notion (inverso del exportador).</td><td>Migración de lore existente</td><td>Analista <span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">IM-008</td><td>Expiración y rotación opcional del <code>share_token</code>.</td><td>Control fino de la compartición</td><td>Analista <span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">IM-009</td><td>Modelos 3D (<code>media_type='model_3d'</code> ya contemplado en el esquema).</td><td>Extensión multimodal</td><td>[S3 §2.2.8] <span class="tag pl">PLANIFICADO</span></td></tr>
-    <tr><td class="id">IM-010</td><td>Perfiles de Docker Compose (mínimo, completo, GPU) y script de arranque guiado.</td><td>Reduce la barrera de instalación</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-010</td><td>Perfiles de Docker Compose (mínimo, completo) y asistente de primer uso.</td><td>Reduce la barrera de instalación</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">IM-011</td><td>Despliegue gestionado opcional (p. ej. Kubernetes/Helm, observabilidad, cuotas) como capa separada, sin alterar el núcleo abierto.</td><td>Habilita el modelo futuro sin condicionar el diseño base</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">IM-012</td><td>Abstracción de proveedor LLM (Ollama por defecto; vLLM u otros servidores compatibles con la API de OpenAI como alternativas).</td><td>Permite cambiar de motor sin tocar el código (FR-027)</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-012</td><td>Abstracción de proveedor LLM sobre la API compatible con OpenAI (LM Studio por defecto; llama.cpp, vLLM u otros como alternativas).</td><td>Permite cambiar de motor sin tocar el código (FR-027)</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">IM-013</td><td>Plantillas de issues y PR, guía de contribución, roadmap público y etiquetas para primeras contribuciones.</td><td>Facilita la participación de la comunidad</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">IM-014</td><td>OIDC genérico como alternativa a Google para proveedores de identidad propios.</td><td>Autenticación acorde con el auto-hospedaje</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">IM-015</td><td>Exportar la ficha como HTML estático autocontenido y PDF, además del ZIP/Markdown.</td><td>Compartir sin servidor</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">IM-016</td><td>Guía para publicar el HTML exportado en un hosting estático propio, como alternativa ligera al despliegue.</td><td>Compartición pública sin operar un servicio</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">IM-017</td><td>Compose y settings de producción para el perfil <code>hosted</code>, preparados pero sin activar.</td><td>Acorta el camino a un despliegue futuro</td><td>[U1] <span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">IM-015</td><td>Exportador de ficha a HTML estático autocontenido, con plantilla de lectura.</td><td>Compartir sin servidor</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-016</td><td>Panel de administración de banderas con estado y dependencias.</td><td>Reduce errores de activación</td><td>[U1] <span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">IM-017</td><td>Pruebas de contrato con banderas encendidas y apagadas en CI.</td><td>Evita que el código apagado se degrade</td><td>[U1] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-018</td><td>Filtro de contenido modular (clasificador abierto o API de moderación) aplicado a las salidas de imagen.</td><td>Moderación opcional de las salidas</td><td>[U2] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-019</td><td>Flujo opcional de ajuste fino con Unsloth: entrenar LoRA o modelos de texto y exportarlos a GGUF.</td><td>Personalización sin depender de servicios externos</td><td>[U2] <span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><td class="id">IM-020</td><td>Perfil de LM Studio con carga bajo demanda (JIT) y descarga por inactividad (TTL); equivalente en modo router de llama.cpp para la alternativa.</td><td>Compartir la GPU con ComfyUI (RK-020)</td><td>[U2] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-021</td><td>Diagnóstico de entorno en Ajustes: comprueba que los motores respondan, que haya modelos cargados y que el embedder esté listo.</td><td>Reduce errores de configuración (RK-022)</td><td>[U2] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-022</td><td>Prueba de contrato en CI contra un servidor simulado compatible con OpenAI y prueba manual documentada con LM Studio y con llama.cpp.</td><td>Detecta cambios de API en cualquiera de los motores</td><td>[U2] <span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">IM-023</td><td>Comando de precarga del embedder (<code>preload-embedder</code>) para instalaciones sin conexión.</td><td>Evita depender de internet en el primer arranque (RK-023)</td><td>[U2] <span class="tag pr">PROPUESTO</span></td></tr>
   </table></div>
 </section>
 
@@ -806,9 +868,9 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 
   <h3>19.2 Justificación y alcance</h3>
   <ul>
-    <li><b>Dentro del alcance:</b> autenticación de identidad (OpenID Connect), alta automática, vinculación a cuentas existentes, emisión de la sesión propia de Lore Master, desvinculación.</li>
+    <li><b>Dentro del alcance:</b> autenticación de identidad (OpenID Connect), alta automática, vinculación a cuentas existentes, emisión de la sesión propia de tale-crafter, desvinculación.</li>
     <li><b>Fuera del alcance:</b> acceso a APIs de Google (Drive, Calendar), sincronización de contactos, inicio de sesión con otros proveedores (aunque el modelo propuesto lo permite).</li>
-    <li><b>Principio:</b> Google autentica; Lore Master autoriza. La sesión, los permisos y la propiedad de proyectos siguen controlados por el sistema.</li>
+    <li><b>Principio:</b> Google autentica; tale-crafter autoriza. La sesión, los permisos y la propiedad de proyectos siguen controlados por el sistema.</li>
     <li><b>Open source (v2):</b> ninguna instancia depende de Google. Con la opción A solo se necesita el <i>client ID</i>, que no es secreto, lo que simplifica el auto-hospedaje; el repositorio no incluye identificadores propios del autor [U1].</li>
   </ul>
 
@@ -880,7 +942,7 @@ user_identities
 
   <h3>19.6 Gestión de sesiones y tokens</h3>
   <ul>
-    <li>Google solo se usa para autenticar. Lore Master emite sus <b>propios JWT</b> (access/refresh), idénticos a los del login local, de modo que el resto de la plataforma no cambia.</li>
+    <li>Google solo se usa para autenticar. tale-crafter emite sus <b>propios JWT</b> (access/refresh), idénticos a los del login local, de modo que el resto de la plataforma no cambia.</li>
     <li>El ID token de Google <b>no se persiste</b>; no se almacenan tokens de Google (opción A).</li>
     <li>La revocación de sesiones reutiliza <code>token_version</code> del prototipo [S2 §3.1] o la blacklist de refresh equivalente en Django.</li>
     <li>El motor de IA valida el mismo JWT o recibe un contexto de usuario firmado (ver PD-008).</li>
@@ -987,146 +1049,132 @@ VITE_AUTH_GOOGLE_ENABLED=false</code></pre>
   </table></div>
 </section>
 
-<!-- ===================== 20 ===================== -->
-<section id="s20">
-  <h2>20. Proyección de despliegue futuro <span class="tag fu">FUTURO · FLAG</span></h2>
-  <div class="callout prop"><b>Estado:</b> sin fecha. Decisión del responsable [U1]: el proyecto se mantiene <b>local-first</b>, compartir significa <b>exportar la ficha</b>, y el código conserva la base Django y banderas de configuración para poder desplegarlo algún día. Esta sección documenta esa proyección; nada de lo descrito como «futuro» está implementado ni calendarizado.</div>
+<!-- ===================== 20. Proyección de despliegue ===================== -->
+<section id="s20" class="gauth">
+  <h2>20. Proyección de despliegue <span class="tag fu">FUTURO · FLAG</span></h2>
+  <div class="callout prop"><b>Decisión [U1]:</b> el proyecto se mantiene <b>local</b>; compartir es <b>exportar la ficha</b>; el despliegue queda preparado mediante <b>banderas (flags)</b> para activarlo algún día, y se <b>conserva la base Django</b>. No hay fecha de despliegue.</div>
 
   <h3>20.1 Principios</h3>
   <ul>
-    <li><b>Local-first hoy:</b> el uso diario no depende de ningún servidor público.</li>
-    <li><b>Preparado, no construido:</b> lo futuro vive en módulos opcionales y desactivados; se desarrolla solo cuando se decida desplegar.</li>
-    <li><b>Superficie mínima:</b> con las banderas apagadas no existen rutas, tablas ni puertos públicos de esas funciones (NFR-022, SEC-015).</li>
-    <li><b>Mismo núcleo:</b> local y hosted comparten código; cambia el perfil de configuración (NFR-023).</li>
-    <li><b>Base Django conservada:</b> aporta Admin, autenticación, migraciones y DRF para un servicio multiusuario [S3 §3, §7.1] (ver 20.7).</li>
+    <li>Local-first: todo funciona sin red ni cuentas.</li>
+    <li>Exportar es compartir: el receptor obtiene un archivo, no un acceso.</li>
+    <li>Preparado, no implementado: el despliegue deja banderas, esquema y documentación, no infraestructura.</li>
+    <li>Valores por defecto seguros: toda bandera de despliegue nace apagada.</li>
   </ul>
 
-  <h3>20.2 Banderas y perfiles <span class="tag pr">PROPUESTO</span></h3>
-  <p>Los nombres son propuestos y están pendientes de validación (PD-022).</p>
+  <h3>20.2 Banderas de configuración</h3>
   <div class="tablewrap"><table>
-    <tr><th>ID</th><th>Bandera</th><th>Controla</th><th>Perfil local (hoy)</th><th>Perfil hosted (futuro)</th></tr>
-    <tr><td class="id">BAN-001</td><td><code>DEPLOYMENT_PROFILE</code></td><td>Agrupa los valores por defecto de las demás banderas</td><td><code>local</code></td><td><code>hosted</code></td></tr>
-    <tr><td class="id">BAN-002</td><td><code>SHARING_ENABLED</code></td><td><code>apps/sharing</code>: enlace no listado y lector público (FR-019, FR-034, BR-009)</td><td><code>false</code></td><td><code>true</code></td></tr>
-    <tr><td class="id">BAN-003</td><td><code>COMMUNITY_ENABLED</code></td><td><code>apps/community</code>: foros y biblioteca (FR-024)</td><td><code>false</code></td><td>Opcional, decisión posterior</td></tr>
-    <tr><td class="id">BAN-004</td><td><code>AUTH_GOOGLE_ENABLED</code></td><td>Inicio de sesión con Google (sección 19)</td><td><code>false</code></td><td>Opcional</td></tr>
-    <tr><td class="id">BAN-005</td><td><code>REGISTRATION_MODE</code></td><td>Alta de usuarios: <code>closed</code>, <code>invite</code> u <code>open</code> (SEC-014)</td><td><code>closed</code></td><td><code>invite</code> u <code>open</code></td></tr>
-    <tr><td class="id">BAN-006</td><td><code>STORAGE_BACKEND</code></td><td>Almacenamiento de activos: <code>local</code>, <code>minio</code>, <code>s3</code></td><td><code>local</code> o <code>minio</code></td><td><code>s3</code> (S3/R2)</td></tr>
-    <tr><td class="id">BAN-007</td><td><code>IMAGE_BACKEND</code></td><td>Generación de imagen: <code>comfyui</code>, <code>runpod</code>, <code>mock</code></td><td><code>comfyui</code></td><td><code>runpod</code> u otro</td></tr>
-    <tr><td class="id">BAN-008</td><td><code>TELEMETRY_ENABLED</code></td><td>Telemetría de uso (NFR-021)</td><td><code>false</code></td><td><code>false</code> u opt-in</td></tr>
+    <tr><th>ID</th><th>Bandera</th><th>Valor por defecto</th><th>Efecto</th></tr>
+    <tr><td class="id">BAN-001</td><td><code>DEPLOYMENT_PROFILE</code></td><td><code>local</code></td><td><code>local</code> o <code>hosted</code>; ajusta valores por defecto de seguridad y exposición.</td></tr>
+    <tr><td class="id">BAN-002</td><td><code>SHARING_ENABLED</code></td><td><code>false</code></td><td>Habilita <code>apps/sharing</code>, enlaces no listados y lector público.</td></tr>
+    <tr><td class="id">BAN-003</td><td><code>COMMUNITY_ENABLED</code></td><td><code>false</code></td><td>Habilita foros y biblioteca del gremio (<code>apps/community</code>).</td></tr>
+    <tr><td class="id">BAN-004</td><td><code>AUTH_GOOGLE_ENABLED</code></td><td><code>false</code></td><td>Habilita el inicio de sesión con Google (sección 19).</td></tr>
+    <tr><td class="id">BAN-005</td><td><code>REGISTRATION_MODE</code></td><td><code>closed</code></td><td><code>closed</code>, <code>invite</code> u <code>open</code>.</td></tr>
+    <tr><td class="id">BAN-006</td><td><code>STORAGE_BACKEND</code></td><td><code>local</code></td><td><code>local</code>, <code>minio</code> o <code>s3</code>.</td></tr>
+    <tr><td class="id">BAN-007</td><td><code>IMAGE_BACKEND</code></td><td><code>comfyui</code></td><td><code>comfyui</code>, <code>runpod</code> o <code>mock</code>.</td></tr>
+    <tr><td class="id">BAN-008</td><td><code>TELEMETRY_ENABLED</code></td><td><code>false</code></td><td>Telemetría opt-in (NFR-021).</td></tr>
   </table></div>
 
   <h3>20.3 Qué se conserva y qué se desactiva</h3>
   <div class="tablewrap"><table>
-    <tr><th>Elemento</th><th>Modo local</th><th>Modo hosted</th></tr>
-    <tr><td>Editor de Dossier y exportación de la ficha</td><td>Activo</td><td>Activo</td></tr>
-    <tr><td>Enlace no listado y lector público (<code>apps/sharing</code>)</td><td>Inactivo, sin rutas</td><td>Activo</td></tr>
-    <tr><td>Feed público del prototipo</td><td>No existe</td><td>No previsto (PD-002)</td></tr>
-    <tr><td>Capa comunitaria (<code>apps/community</code>)</td><td>Inactiva</td><td>Opcional</td></tr>
-    <tr><td>Login local con JWT</td><td>Activo</td><td>Activo</td></tr>
-    <tr><td>Inicio de sesión con Google</td><td>Inactivo</td><td>Opcional</td></tr>
-    <tr><td>Django Admin</td><td>Activo, uso local</td><td>Activo, restringido a red interna (DEP-013)</td></tr>
-    <tr><td>Proxy (Nginx)</td><td>Local o proxy simple</td><td>Público con TLS (DEP-001)</td></tr>
-    <tr><td>Moderación de contenido compartido</td><td>No aplica (PD-005)</td><td>Obligatoria (DEP-004)</td></tr>
-    <tr><td>Cuotas y límites por usuario</td><td>No aplican</td><td>Requeridos (DEP-009)</td></tr>
-    <tr><td>Observabilidad</td><td>Logs locales</td><td>Métricas y alertas (DEP-008)</td></tr>
+    <tr><th>Elemento</th><th>En modo local</th><th>Con despliegue</th></tr>
+    <tr><td>Django como base del Core (DRF, Admin, ORM, migraciones)</td><td>Se conserva y se usa</td><td>Se usa sin cambios</td></tr>
+    <tr><td>Estudio privado, RAG, generación, exportación</td><td>Activo</td><td>Activo</td></tr>
+    <tr><td><code>share_token</code> y lector público</td><td>Código presente, apagado</td><td>Activo con <code>SHARING_ENABLED</code></td></tr>
+    <tr><td>Comunidad (foros, biblioteca)</td><td>Apagado</td><td>Activo con <code>COMMUNITY_ENABLED</code></td></tr>
+    <tr><td>Registro externo y Google</td><td>Apagado; login local</td><td>Según <code>REGISTRATION_MODE</code> y <code>AUTH_GOOGLE_ENABLED</code></td></tr>
+    <tr><td>Nginx, TLS, dominio, observabilidad</td><td>No necesarios</td><td>Necesarios</td></tr>
   </table></div>
 
-  <h3>20.4 Dos caminos para compartir</h3>
+  <h3>20.4 Dos vías de compartición</h3>
   <figure>
-  <svg viewBox="0 0 900 335" role="img" aria-label="Diagrama de los dos caminos para compartir una ficha">
-    <text class="s-tb" x="300" y="28">Modo local · hoy (predeterminado)</text>
-    <text class="s-tb" x="300" y="218" style="fill:#8a5a00">Modo hosted · futuro (bandera)</text>
-    <rect class="s-box" x="30" y="135" width="160" height="60"/>
-    <text class="s-tb" x="110" y="162" text-anchor="middle">Ficha (Dossier)</text>
-    <text class="s-ts" x="110" y="181" text-anchor="middle">privada por defecto</text>
-    <path class="s-ln" d="M190 165H245V70H298"/>
-    <path class="s-ld" d="M190 165H245V260H298"/>
-    <rect class="s-box" x="300" y="40" width="180" height="60"/>
-    <text class="s-tb" x="390" y="66" text-anchor="middle">Exportar ficha</text>
-    <text class="s-ts" x="390" y="85" text-anchor="middle">ZIP · MD · HTML · PDF</text>
-    <rect class="s-box" x="540" y="40" width="170" height="60"/>
-    <text class="s-tb" x="625" y="66" text-anchor="middle">Archivo local</text>
-    <text class="s-ts" x="625" y="85" text-anchor="middle">sin servidor ni cuenta</text>
-    <rect class="s-box" x="740" y="40" width="130" height="60"/>
-    <text class="s-tb" x="805" y="66" text-anchor="middle">Destinatario</text>
-    <text class="s-ts" x="805" y="85" text-anchor="middle">recibe el archivo</text>
-    <path class="s-ln" d="M480 70H538"/><path class="s-ln" d="M710 70H738"/>
-    <rect class="s-fut" x="300" y="230" width="180" height="60"/>
-    <text class="s-tb" x="390" y="256" text-anchor="middle">SHARING_ENABLED</text>
-    <text class="s-ts" x="390" y="275" text-anchor="middle">apps/sharing activo</text>
-    <rect class="s-fut" x="540" y="230" width="170" height="60"/>
-    <text class="s-tb" x="625" y="256" text-anchor="middle">/view/{share_token}</text>
-    <text class="s-ts" x="625" y="275" text-anchor="middle">enlace no listado</text>
-    <rect class="s-fut" x="740" y="230" width="130" height="60"/>
-    <text class="s-tb" x="805" y="256" text-anchor="middle">Lector</text>
-    <text class="s-ts" x="805" y="275" text-anchor="middle">abre el enlace</text>
-    <path class="s-ld" d="M480 260H538"/><path class="s-ld" d="M710 260H738"/>
-    <text class="s-ts" x="30" y="320">Trazo continuo = alcance actual. Trazo discontinuo = futuro, tras bandera [U1][S3 §4.2].</text>
+  <svg viewBox="0 0 900 300" role="img" aria-label="Dos vías de compartición: exportar la ficha o enlace con despliegue">
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b3f9e"/></marker>
+      <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a2fb5"/></marker>
+    </defs>
+    <rect class="s-box" x="30" y="110" width="150" height="70"/>
+    <text class="s-tb" x="105" y="140" text-anchor="middle">Ficha / Dossier</text><text class="s-ts" x="105" y="160" text-anchor="middle">instancia local</text>
+    <text class="s-tb" x="450" y="30" text-anchor="middle">Vía A · Exportar (vigente)</text>
+    <rect class="s-box" x="260" y="50" width="170" height="56"/>
+    <text class="s-t" x="345" y="74" text-anchor="middle">Exportar</text><text class="s-ts" x="345" y="92" text-anchor="middle">ZIP · MD · HTML · PDF</text>
+    <rect class="s-box" x="500" y="50" width="170" height="56"/>
+    <text class="s-t" x="585" y="74" text-anchor="middle">Canal externo</text><text class="s-ts" x="585" y="92" text-anchor="middle">correo · mensajería</text>
+    <rect class="s-box" x="730" y="50" width="140" height="56"/>
+    <text class="s-t" x="800" y="74" text-anchor="middle">Receptor</text><text class="s-ts" x="800" y="92" text-anchor="middle">abre el archivo</text>
+    <path class="s-ln" d="M180 135L220 135V78H260" style="marker-end:url(#arr3)"/>
+    <path class="s-ln" d="M430 78H500" style="marker-end:url(#arr3)"/>
+    <path class="s-ln" d="M670 78H730" style="marker-end:url(#arr3)"/>
+    <text class="s-tb" x="450" y="170" text-anchor="middle" style="fill:#6a2fb5">Vía B · Enlace (futura, con bandera)</text>
+    <rect class="s-fut" x="260" y="190" width="170" height="56"/>
+    <text class="s-t" x="345" y="214" text-anchor="middle">apps/sharing</text><text class="s-ts" x="345" y="232" text-anchor="middle">SHARING_ENABLED</text>
+    <rect class="s-fut" x="500" y="190" width="170" height="56"/>
+    <text class="s-t" x="585" y="214" text-anchor="middle">Servidor desplegado</text><text class="s-ts" x="585" y="232" text-anchor="middle">/view/:share_token</text>
+    <rect class="s-fut" x="730" y="190" width="140" height="56"/>
+    <text class="s-t" x="800" y="214" text-anchor="middle">Lector invitado</text><text class="s-ts" x="800" y="232" text-anchor="middle">solo lectura</text>
+    <path class="s-ld" d="M180 160L220 160V218H260" style="marker-end:url(#arr4)"/>
+    <path class="s-ld" d="M430 218H500" style="marker-end:url(#arr4)"/>
+    <path class="s-ld" d="M670 218H730" style="marker-end:url(#arr4)"/>
+    <text class="s-ts" x="30" y="285">Trazo continuo = vigente; discontinuo = futuro tras bandera. Fuente: [U1], [S3 §4.2].</text>
   </svg>
-  <figcaption>Figura 3. Compartir una ficha: exportación (local) o enlace no listado (hosted, futuro).</figcaption>
+  <figcaption>Figura 3. Vías de compartición: exportar la ficha (vigente) y enlace público (futura).</figcaption>
   </figure>
 
   <h3>20.5 Hitos de la proyección</h3>
   <div class="tablewrap"><table>
-    <tr><th>ID</th><th>Hito</th><th>Contenido</th><th>Estado</th></tr>
-    <tr><td class="id">HIT-001</td><td>Local-first (actual)</td><td>Estudio local; exportación de la ficha como forma de compartir.</td><td>Alcance actual</td></tr>
-    <tr><td class="id">HIT-002</td><td>Preparación</td><td>Separar <code>apps/sharing</code> y <code>apps/community</code>, introducir banderas y perfiles, CI en ambos perfiles.</td><td><span class="tag pr">PROPUESTO</span></td></tr>
-    <tr><td class="id">HIT-003</td><td>Pre-despliegue</td><td>Cumplir DEP-001 a DEP-015 en un entorno de staging.</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
-    <tr><td class="id">HIT-004</td><td>Despliegue inicial</td><td>Instancia pública con <code>SHARING_ENABLED</code>, TLS, respaldos y moderación.</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
-    <tr><td class="id">HIT-005</td><td>Evolución</td><td>Cuotas, capa comunitaria, Google y observabilidad avanzada.</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
+    <tr><th>ID</th><th>Hito</th><th>Condición</th></tr>
+    <tr><td class="id">HIT-001</td><td>Exportación de ficha operativa (ZIP, MD, HTML, PDF)</td><td>Fase 1–2 del plan [S3 §6]</td></tr>
+    <tr><td class="id">HIT-002</td><td>Esquema 3FN con <code>dossier_shares</code> incluido</td><td>Refactor 3FN [S1]</td></tr>
+    <tr><td class="id">HIT-003</td><td>Banderas implementadas y probadas encendidas y apagadas</td><td>NFR-023, IM-017</td></tr>
+    <tr><td class="id">HIT-004</td><td>Lista de verificación DEP completada</td><td>Sección 20.6</td></tr>
+    <tr><td class="id">HIT-005</td><td>Decisión de despliegue (sin fecha)</td><td>PD-021</td></tr>
   </table></div>
-  <p class="src">Sin fechas: el disparador de cada hito posterior es una decisión del responsable (PD-023), no un calendario.</p>
 
-  <h3>20.6 Lista de verificación para activar el despliegue</h3>
+  <h3>20.6 Lista de verificación previa al despliegue</h3>
   <div class="tablewrap"><table>
-    <tr><th>ID</th><th>Requisito</th><th>Relación</th></tr>
-    <tr><td class="id">DEP-001</td><td>Dominio, TLS y proxy público con solo los puertos 80/443 expuestos.</td><td>SEC-012</td></tr>
-    <tr><td class="id">DEP-002</td><td>Activar <code>SHARING_ENABLED</code> con las migraciones de <code>apps/sharing</code> y verificar la generación de tokens.</td><td>FR-034, SEC-004</td></tr>
-    <tr><td class="id">DEP-003</td><td>Limitación de tasa en login, API y lector público.</td><td>SEC-009</td></tr>
-    <tr><td class="id">DEP-004</td><td>Política de moderación para el contenido compartido.</td><td>PD-005</td></tr>
-    <tr><td class="id">DEP-005</td><td>Almacenamiento S3/R2 con URLs prefirmadas y CDN opcional.</td><td>SEC-005, INT-004</td></tr>
-    <tr><td class="id">DEP-006</td><td>Aislamiento entre usuarios verificado con pruebas.</td><td>SEC-003</td></tr>
-    <tr><td class="id">DEP-007</td><td>Respaldos y restauración probados (PostgreSQL, Qdrant, activos).</td><td>SEC-007</td></tr>
-    <tr><td class="id">DEP-008</td><td>Observabilidad: logs estructurados, métricas y alertas.</td><td>NFR-015</td></tr>
-    <tr><td class="id">DEP-009</td><td>Cuotas y límites por usuario y control de costos de GPU.</td><td>PD-011</td></tr>
-    <tr><td class="id">DEP-010</td><td>Gestión de secretos fuera del repositorio, con rotación.</td><td>BR-016, SEC-011</td></tr>
-    <tr><td class="id">DEP-011</td><td>Política de privacidad, términos de uso y tratamiento de datos.</td><td>19.9</td></tr>
-    <tr><td class="id">DEP-012</td><td>Procedimiento de reportes de abuso y retiro de enlaces compartidos.</td><td>BR-011</td></tr>
-    <tr><td class="id">DEP-013</td><td>Django Admin restringido a red interna o VPN; <code>DEBUG</code> apagado y hosts permitidos definidos.</td><td>SEC-012</td></tr>
-    <tr><td class="id">DEP-014</td><td>Pruebas de carga y dimensionamiento de los workers de GPU.</td><td>RK-012</td></tr>
-    <tr><td class="id">DEP-015</td><td>Correo transaccional si hay registro abierto o recuperación de contraseña.</td><td>INT-013</td></tr>
+    <tr><th>ID</th><th>Verificación</th></tr>
+    <tr><td class="id">DEP-001</td><td>Perfil <code>DEPLOYMENT_PROFILE=hosted</code> probado en un entorno de ensayo.</td></tr>
+    <tr><td class="id">DEP-002</td><td>TLS, dominio y cabeceras de seguridad configurados en el proxy.</td></tr>
+    <tr><td class="id">DEP-003</td><td>Servicios internos (Postgres, Redis, Qdrant, MinIO, Motor de IA) sin exposición pública.</td></tr>
+    <tr><td class="id">DEP-004</td><td>Secretos fuera del repositorio y rotados; escaneo de secretos limpio.</td></tr>
+    <tr><td class="id">DEP-005</td><td>Registro de usuarios definido (<code>REGISTRATION_MODE</code>) y límites de uso configurados.</td></tr>
+    <tr><td class="id">DEP-006</td><td>Tokens de compartición probados: entropía, revocación y no indexación (SEC-004).</td></tr>
+    <tr><td class="id">DEP-007</td><td>Respaldos y restauración de PostgreSQL y almacenamiento verificados.</td></tr>
+    <tr><td class="id">DEP-008</td><td>Observabilidad: logs, métricas y alertas básicas.</td></tr>
+    <tr><td class="id">DEP-009</td><td>Política de privacidad y términos redactados; normativa de datos revisada.</td></tr>
+    <tr><td class="id">DEP-010</td><td>Moderación de contenido definida antes de activar la comunidad (PD-023).</td></tr>
+    <tr><td class="id">DEP-011</td><td>Cliente OAuth de Google propio, si se activa <code>AUTH_GOOGLE_ENABLED</code>.</td></tr>
+    <tr><td class="id">DEP-012</td><td>Pruebas de contrato con banderas activadas en CI (IM-017).</td></tr>
+    <tr><td class="id">DEP-013</td><td>Plan de actualización y versionado de la instancia.</td></tr>
+    <tr><td class="id">DEP-014</td><td>Costos de GPU, almacenamiento y ancho de banda estimados (PD-021).</td></tr>
+    <tr><td class="id">DEP-015</td><td>Revisión de licencias de los modelos para uso en servicio (RK-011).</td></tr>
+    <tr><td class="id">DEP-016</td><td>Verificar la licencia vigente de FLUX.2 [klein] 4B y de los modelos de texto antes de ofrecer el sistema como servicio (RK-019).</td></tr>
+    <tr><td class="id">DEP-017</td><td>Filtro de contenido de las imágenes generadas implementado y documentado (PD-028).</td></tr>
   </table></div>
 
-  <h3>20.7 Decisión: conservar la base Django</h3>
-  <div class="tablewrap"><table>
-    <tr><th>Aspecto</th><th>Detalle</th></tr>
-    <tr><td><b>Decisión (DR-001)</b></td><td>Se mantiene Django (DRF, Admin, migraciones, autenticación) como Core, aunque el uso actual sea local [U1].</td></tr>
-    <tr><td><b>Motivo</b></td><td>Evita reconstruir Admin, autenticación y migraciones si algún día se despliega; encaja con la arquitectura Core + Motor de IA [S3 §3, §7.1].</td></tr>
-    <tr><td><b>Costo</b></td><td>Mayor complejidad de instalación local (RK-015, PD-017). Mitigación: perfil mínimo y banderas apagadas.</td></tr>
-    <tr><td><b>Alternativa descartada</b></td><td>Reducir el sistema a FastAPI solo, como el prototipo [S1][S2]: más ligero hoy, pero obligaría a rehacer la plataforma al desplegar.</td></tr>
-  </table></div>
+  <h3>20.7 Decisión DR-001 · Conservar Django</h3>
+  <div class="callout"><b>DR-001.</b> Se mantiene Django como base del Core aunque el proyecto sea local. Motivos: ORM y migraciones ya alineados con el esquema 3FN, Admin como backoffice, DRF para la API y autenticación, y que su infraestructura (permisos, sesiones, tokens) cubre el despliegue sin reescritura. Alternativa descartada: retirar Django y usar solo FastAPI, lo que obligaría a rehacer esa infraestructura si se despliega [U1].</div>
 
-  <h3>20.8 Impacto en el esquema de datos <span class="tag pr">PROPUESTO</span></h3>
-  <pre><code>-- [S3 §2.2.10] dossiers: id, entity_id UK, share_token UK, is_share_enabled, ...
--- Propuesta v2 (pendiente PD-020): sacar la compartición del núcleo
-
-dossiers          (id, entity_id UK, created_at, updated_at)
-dossier_sections  (sin cambios)
-
--- App opcional apps/sharing (solo con SHARING_ENABLED)
-dossier_shares    (id, dossier_id UK FK ON DELETE CASCADE,
-                   share_token UK, is_enabled, created_at, revoked_at)</code></pre>
-  <p>Con esta separación el modo local no crea tablas de compartición, el núcleo se mantiene en 3FN y activar el enlace después no obliga a migrar datos existentes (RK-018).</p>
+  <h3>20.8 Esquema <code>dossier_shares</code> <span class="tag pr">PROPUESTO</span></h3>
+  <pre><code>dossier_shares (
+  id            BIGINT PK,
+  dossier_id    BIGINT NOT NULL REFERENCES dossiers(id) ON DELETE CASCADE,
+  share_token   VARCHAR(64) NOT NULL UNIQUE,   -- secrets.token_urlsafe(32)
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at    TIMESTAMPTZ NULL,
+  revoked_at    TIMESTAMPTZ NULL
+)</code></pre>
+  <p>Separa la compartición del dossier, evita columnas anuladas y respeta la 3FN. Pendiente de validación (PD-020).</p>
 
   <h3>20.9 Criterios de aceptación</h3>
   <div class="tablewrap"><table>
     <tr><th>ID</th><th>Criterio</th></tr>
-    <tr><td class="id">DAC-001</td><td>Con <code>SHARING_ENABLED=false</code>, las rutas <code>/view/*</code> y los endpoints públicos responden 404 y no es posible crear tokens.</td></tr>
-    <tr><td class="id">DAC-002</td><td>Con las banderas apagadas no se aplican migraciones ni se crean tablas de <code>sharing</code> o <code>community</code> (sujeto a PD-022).</td></tr>
-    <tr><td class="id">DAC-003</td><td>La ficha se exporta sin conexión a internet ni servicios externos.</td></tr>
-    <tr><td class="id">DAC-004</td><td>El CI ejecuta y aprueba la suite en los perfiles <code>local</code> y <code>hosted</code>.</td></tr>
-    <tr><td class="id">DAC-005</td><td>Activar <code>SHARING_ENABLED</code> en un entorno de staging requiere solo configuración y migraciones, sin cambios de código.</td></tr>
-    <tr><td class="id">DAC-006</td><td>El HTML exportado se ve igual sin conexión y no carga recursos remotos.</td></tr>
+    <tr><td class="id">DAC-001</td><td>Con todas las banderas apagadas no aparece ningún control de compartición por enlace, comunidad ni registro externo.</td></tr>
+    <tr><td class="id">DAC-002</td><td>Una ficha exportada en HTML estático se abre sin red y sin servidor.</td></tr>
+    <tr><td class="id">DAC-003</td><td>Encender <code>SHARING_ENABLED</code> habilita los endpoints sin cambios de código.</td></tr>
+    <tr><td class="id">DAC-004</td><td>Apagar una bandera deja intactos los datos ya creados.</td></tr>
+    <tr><td class="id">DAC-005</td><td>Las exportaciones no contienen secretos ni datos ajenos.</td></tr>
+    <tr><td class="id">DAC-006</td><td>CI ejecuta la suite con las banderas apagadas y encendidas.</td></tr>
   </table></div>
 </section>
 
@@ -1138,7 +1186,9 @@ dossier_shares    (id, dossier_id UK FK ON DELETE CASCADE,
     <tr><td class="id">S1</td><td><code>PLAN-REFACTOR-3FN.md</code></td><td>Plan de refactorización a 3FN: columnas a eliminar, vistas SQL, migración Alembic, modelos, servicios, riesgos y criterios de aceptación.</td></tr>
     <tr><td class="id">S2</td><td><code>INFORME_MODELO_ER_Y_FORMAS_NORMALES.md</code></td><td>ERD de 10 tablas, diccionario de datos, evaluación 1FN/2FN/3FN, integridad referencial, política soft-delete, recomendaciones.</td></tr>
     <tr><td class="id">S3</td><td><code>MASTER-PLAN-ESTUDIO-CREATIVO-IA.md</code></td><td>Visión 2.0, esquema 11 tablas, arquitectura, secuencias, fases, árbol de directorios, Story Engine y taxonomía de entidades.</td></tr>
-    <tr><td class="id">U1</td><td>Indicaciones del responsable del proyecto (13/11/2026 y 29/11/2026)</td><td>Proyecto mayormente open source; se conserva Ollama. Proyección: local-first, compartir exportando la ficha, banderas para un despliegue futuro sin fecha y base Django conservada.</td></tr>
+    <tr><td class="id">U1</td><td>Indicaciones del responsable del proyecto (13/11/2026)</td><td>Proyecto mayormente open source, local-first; compartir = exportar la ficha; despliegue futuro mediante banderas; se conserva Django.</td></tr>
+    <tr><td class="id">U2</td><td>Indicaciones del responsable del proyecto (12/12/2026)</td><td>Se abandona Ollama; se adopta LM Studio como motor de texto principal, con llama.cpp como alternativa intercambiable (se evaluaron también ComfyUI y Unsloth); se mantiene FLUX.2 [klein] 4B como modelo de imagen (Krea 2 descartada por ahora).</td></tr>
+    <tr><td class="id">R1</td><td>Repositorio <code>sergiogonzalezch/loremaster</code> (rama principal, leído el 12/12/2026)</td><td>Código del prototipo: <code>backend/Dockerfile</code>, <code>app/engine/rag.py</code> y <code>app/core/config</code>; modelo de embeddings, descarga y carga desde caché.</td></tr>
   </table></div>
   <h3>Matriz de cobertura</h3>
   <div class="tablewrap"><table>
@@ -1150,55 +1200,51 @@ dossier_shares    (id, dossier_id UK FK ON DELETE CASCADE,
     <tr><td>Roadmap</td><td>●</td><td>●</td><td>●</td><td>5, 18</td></tr>
   </table></div>
   <p class="src">● cobertura principal · ○ cobertura parcial. La sección 19 no procede de las fuentes: es una propuesta nueva adaptada a ellas.</p>
+  <h3>Fuentes externas consultadas el 12/12/2026</h3>
+  <ul>
+    <li>Krea 2 Community License Agreement v.1 (evaluada y descartada): <code>krea.ai/krea-2-licensing</code>.</li>
+    <li>llama.cpp (MIT) y <code>llama-server</code>: <code>github.com/ggml-org/llama.cpp</code>.</li>
+    <li>LM Studio: <code>lmstudio.ai</code>; Unsloth: <code>github.com/unslothai/unsloth</code>; ComfyUI (GPL-3.0): <code>github.com/comfyanonymous/ComfyUI</code> y <code>docs.comfy.org</code>.</li>
+    <li>FLUX.2 [klein]: licencias de Black Forest Labs (4B Apache-2.0; 9B no comercial).</li>
+  </ul>
   <h3>Historial de versiones</h3>
   <div class="tablewrap"><table>
     <tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr>
     <tr><td class="id">1</td><td>12/11/2026</td><td>Documento inicial: 18 secciones y propuesta de autenticación con Google (sección 19).</td></tr>
-    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). <b>Revisión 29/11/2026:</b> sin despliegue por ahora (local-first); compartir = exportar la ficha; banderas para un despliegue futuro con la base Django conservada. Nueva sección 20 (BAN-001 a BAN-008, HIT-001 a HIT-005, DEP-001 a DEP-015, DAC-001 a DAC-006); OBJ-012; ACT-010; MOD-009; FR-031 a FR-034; NFR-022 a NFR-025; BR-017 a BR-019; INT-013; SEC-015/016; TEC-013; RK-016 a RK-018; PD-020 a PD-024; IM-015 a IM-017. FR-019, FR-024, NFR-011, SEC-004, ACT-003 y ACT-007 pasan a «Futuro · flag».</td></tr>
+    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11 y el 12/12/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). Revisión 29/11: proyección de despliegue (sección 20): compartir = exportar la ficha, banderas BAN-001 a BAN-008, DR-001 (conservar Django), OBJ-012, ACT-010, MOD-009, FR-031 a FR-034, NFR-022 a NFR-025, BR-017 a BR-019, INT-013, SEC-015/016, TEC-013, RK-016 a RK-018, PD-020 a PD-024, IM-015 a IM-017. Revisión 12/12 [U2] (motores como servicios del anfitrión que el usuario abre por su cuenta: FR-037/038, NFR-028/029, BR-021, RK-022, PD-030, IM-021/022). Embeddings [R1]: embedder integrado (7.5, 12.7), FR-039 a FR-042, NFR-030, BR-022, RK-023, PD-019 decidido, PD-031, IM-023; FR-038 simplificado a una dirección y Ajustes: se abandona Ollama; LM Studio como motor de texto principal y llama.cpp como alternativa (secciones 7.2 y 7.3; PD-025 cerrada), se mantiene FLUX.2 [klein] 4B y Krea 2 queda descartada por ahora (sección 7.4); FR-035/036, NFR-026/027, SEC-017, BR-020, RK-019 a RK-021, PD-025 a PD-029, IM-018 a IM-020, DEP-016/017.</td></tr>
   </table></div>
 </section>
 
-<footer class="docfoot"><span>Lore Master · HOF/HOR Versión 2 (borrador)</span><span>Actualizado el 29/11/2026 · Proyecto open source</span></footer>
+<footer class="docfoot"><span>tale-crafter · HOF/HOR Versión 2 (borrador)</span><span>Actualizado el 12/12/2026 · Proyecto open source</span></footer>
 
 </div>
 </main>
 </div>
 <script>
 (function(){
-  var b=document.body, mq=window.matchMedia('(max-width:980px)');
-  var o=document.getElementById('sbOpen'), c=document.getElementById('sbClose'),
-      bd=document.getElementById('sbBackdrop'), nav=document.getElementById('toc');
-  function set(open,save){
-    b.classList.toggle('sb-open',open);
-    o.setAttribute('aria-expanded',open?'true':'false');
-    nav.setAttribute('aria-hidden',open?'false':'true');
-    if(save&&!mq.matches){try{localStorage.setItem('hof-sidebar',open?'1':'0');}catch(e){}}
+  var b=document.body, KEY='hof-sidebar';
+  var mq=window.matchMedia('(min-width:981px)');
+  var btn=document.getElementById('sbOpen'), cls=document.getElementById('sbClose'), bd=document.getElementById('sbBackdrop');
+  function set(o,save){
+    b.classList.toggle('sb-open',o);
+    btn.setAttribute('aria-expanded',o?'true':'false');
+    if(save&&mq.matches){try{localStorage.setItem(KEY,o?'1':'0');}catch(e){}}
   }
-  var saved=null; try{saved=localStorage.getItem('hof-sidebar');}catch(e){}
-  set(!mq.matches&&saved!=='0',false);
-  requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.remove('sb-init');});});
-  o.addEventListener('click',function(){set(true,true);c.focus();});
-  c.addEventListener('click',function(){set(false,true);o.focus();});
-  bd.addEventListener('click',function(){set(false,false);});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&b.classList.contains('sb-open')&&mq.matches){set(false,false);o.focus();}
-  });
-  nav.addEventListener('click',function(e){
-    if(mq.matches&&e.target.closest('a')){set(false,false);}
-  });
-  if(mq.addEventListener){mq.addEventListener('change',function(){set(!mq.matches,false);});}
-  var links=[].slice.call(nav.querySelectorAll('li a[href^="#"]')), map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var init=true;
+  if(mq.matches){try{init=localStorage.getItem(KEY)!=='0';}catch(e){init=true;}}else{init=false;}
+  set(init,false);
+  setTimeout(function(){b.classList.add('sb-init');},60);
+  btn.addEventListener('click',function(){set(true,true);});
+  cls.addEventListener('click',function(){set(false,true);});
+  bd.addEventListener('click',function(){set(false,true);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('sb-open'))set(false,true);});
+  document.querySelectorAll('nav.toc a').forEach(function(a){a.addEventListener('click',function(){if(!mq.matches)set(false,false);});});
+  var links={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(en){
-        if(en.isIntersecting){
-          links.forEach(function(a){a.classList.remove('active');});
-          var a=map[en.target.id]; if(a){a.classList.add('active');}
-        }
-      });
-    },{rootMargin:'-10% 0px -80% 0px'});
-    Object.keys(map).forEach(function(id){var s=document.getElementById(id); if(s){io.observe(s);}});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove('active');});var l=links[en.target.id];if(l)l.classList.add('active');}
+    });},{rootMargin:'-10% 0px -80% 0px'});
+    Object.keys(links).forEach(function(k){var s=document.getElementById(k);if(s)io.observe(s);});
   }
 })();
 </script>

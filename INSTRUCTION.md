@@ -104,7 +104,7 @@ Estas reglas se **verifican automáticamente** con `import-linter` (ver §5.6).
 ```
 tale-crafter/
 ├── INSTRUCTION.md              # este documento
-├── CRONOGRAMA.md               # fases (para el agente)
+├── CRONOGRAMA.md               # fases (para el agente); versión HTML en docs/plan/
 ├── README.md  LICENSE  CHANGELOG.md  SECURITY.md  CONTRIBUTING.md
 ├── Makefile
 ├── .env.example  .gitignore  .editorconfig  .pre-commit-config.yaml
@@ -114,9 +114,10 @@ tale-crafter/
 │   ├── compose.dev.yml         # solo servicios de apoyo para desarrollo
 │   └── nginx/default.conf
 ├── docs/
-│   ├── hof/                    # HOR (HOF_Lore_Master_version_2.html)
+│   ├── hof/                    # HOR (HOR_tale-crafter_v2.html)
 │   ├── adr/                    # decisiones: 0001-capas.md, 0002-esquema-3fn.md, ...
-│   ├── diagramas/              # DIAGRAMAS.md
+│   ├── diagramas/              # DIAGRAMAS.md y DIAGRAMAS.html
+│   ├── plan/                   # CRONOGRAMA.html
 │   ├── instalacion.md  motores/  api/openapi.yaml
 ├── contracts/                  # paquete Python compartido (DRY): DTOs Core ↔ Motor
 │   ├── pyproject.toml
@@ -493,9 +494,9 @@ Nadie más lee `os.environ` para banderas. Todas nacen **apagadas** o con el val
 ```bash
 mkdir tale-crafter && cd tale-crafter
 git init -b main
-mkdir -p docker docs/{hof,adr,diagramas,api,motores} contracts/tale_contracts scripts backend frontend
+mkdir -p docker docs/{hof,adr,diagramas,plan,api,motores} contracts/tale_contracts scripts backend frontend
 cp /ruta/INSTRUCTION.md /ruta/CRONOGRAMA.md .
-cp /ruta/HOF_Lore_Master_version_2.html docs/hof/
+cp /ruta/HOR_tale-crafter_v2.html docs/hof/
 
 python3.12 -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -624,5 +625,5 @@ Sin routers, sin serializadores, sin Qdrant, sin LLM real, sin interfaz.
 ## 11. Referencias
 
 - `CRONOGRAMA.md` — qué se construye en cada semana y sus criterios de salida.
-- `DIAGRAMAS.md` — diagramas de flujo, de clases y de secuencia para consulta mientras se programa.
-- `docs/hof/HOF_Lore_Master_version_2.html` — requisitos completos (FR, NFR, SEC, BR, RK, PD).
+- `docs/diagramas/DIAGRAMAS.md` (y `.html`) — diagramas de flujo, de clases y de secuencia para consulta mientras se programa.
+- `docs/hof/HOR_tale-crafter_v2.html` — requisitos completos (FR, NFR, SEC, BR, RK, PD).
