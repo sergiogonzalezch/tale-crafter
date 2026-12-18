@@ -149,6 +149,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <li><a href="#s18">18. Mejoras y evolución</a></li>
     <li class="extra"><a href="#s19">19. Autenticación con Google</a></li>
     <li class="extra"><a href="#s20">20. Proyección de despliegue</a></li>
+    <li class="extra"><a href="#s21">21. Estado de construcción</a></li>
     <li><a href="#sa">Anexo A · Fuentes y trazabilidad</a></li>
   </ol>
 </nav>
@@ -156,7 +157,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 <main>
 <div class="doc">
 
-<div class="header-bar"><span>tale-crafter · Documento HOF/HOR</span><span>Versión 2 (borrador) · 12/12/2026</span></div>
+<div class="header-bar"><span>tale-crafter · Documento HOF/HOR</span><span>Versión 2 (borrador) · revisada el 17/12/2026</span></div>
 
 <!-- ===================== 1 ===================== -->
 <section id="s1">
@@ -166,8 +167,8 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <p class="lead">Estudio creativo privado de world-building y generación multimodal con IA (texto RAG, imagen, y a futuro audio y video), con exportación universal y compartición mediante enlaces no listados. Proyecto mayormente open source y local-first: compartir es exportar la ficha (los enlaces no listados quedan como opción futura) y el despliegue se prepara mediante banderas.</p>
     <div class="meta">
       <div><b>Documento</b>HOF/HOR · Versión 2 (borrador)</div>
-      <div><b>Fecha</b>12 de diciembre de 2026</div>
-      <div><b>Estado del sistema</b>Prototipo existente + rediseño 2.0 planificado</div>
+      <div><b>Fecha</b>17 de diciembre de 2026</div>
+      <div><b>Estado del sistema</b>Rediseño 2.0 en construcción: fases 1 a 4 de 24 (sección 21)</div>
       <div><b>Distribución</b>Open source · auto-hospedado</div>
       <div><b>Fuentes</b>3 documentos Markdown + indicaciones del responsable (Anexo A)</div>
     </div>
@@ -180,13 +181,13 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td>Tipo de sistema</td><td>Plataforma web RAG para world-building y generación creativa multimodal</td></tr>
     <tr><td>Motor de persistencia</td><td>PostgreSQL / SQLite (prototipo, vía SQLModel/SQLAlchemy y Alembic); PostgreSQL 16 (diseño 2.0)</td></tr>
     <tr><td>Modelo de distribución</td><td>Proyecto mayormente open source y auto-hospedable (local-first); el despliegue gestionado es una opción futura [U1]</td></tr>
-    <tr><td>Licencia del código</td><td>Por definir (ver PD-014)</td></tr>
+    <tr><td>Licencia del código</td><td>Apache License 2.0; titular: sergiogonzalezch [U3]</td></tr>
     <tr><td>Alcance documental</td><td>Visión general, arquitectura conceptual, requisitos de alto nivel y propuesta de autenticación con Google</td></tr>
     <tr><td>Documentos origen</td><td><code>INFORME_MODELO_ER_Y_FORMAS_NORMALES.md</code> [S2], <code>PLAN-REFACTOR-3FN.md</code> [S1], <code>MASTER-PLAN-ESTUDIO-CREATIVO-IA.md</code> [S3]; indicaciones del responsable del proyecto [U1]</td></tr>
   </table></div>
 
   <h3>Convención de estados y trazabilidad</h3>
-  <p>Cada elemento indica su origen documental entre corchetes (<code>[S1]</code>, <code>[S2]</code>, <code>[S3]</code>, <code>[U1]</code> y <code>[U2]</code> para las indicaciones del responsable, y <code>[R1]</code> para el código del repositorio original, con apartado cuando aplica) y uno de estos estados:</p>
+  <p>Cada elemento indica su origen documental entre corchetes (<code>[S1]</code>, <code>[S2]</code>, <code>[S3]</code>, <code>[U1]</code>, <code>[U2]</code> y <code>[U3]</code> para las indicaciones del responsable, y <code>[R1]</code> para el código del repositorio original, con apartado cuando aplica) y uno de estos estados:</p>
   <div class="legend">
     <span class="tag ex">EXISTENTE</span> descrito como implementado en el prototipo [S1][S2]
     <span class="tag pl">PLANIFICADO</span> definido en el Master Plan 2.0 o en el plan de refactor, aún no implementado
@@ -266,7 +267,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <li><b>Refactor 3FN</b> del prototipo y vistas de compatibilidad [S1].</li>
     <li><b>Story Engine</b> con ingesta dual, Auto-Discovery, parent-document retrieval y multi-canal [S3 §8].</li>
     <li>Autenticación con Google, opcional y desactivada por defecto <span class="tag pr">PROPUESTO</span>.</li>
-    <li><b>Open source (v2):</b> publicación del código con licencia OSI (por definir), documentación de instalación y guía de contribución <span class="tag pr">PROPUESTO</span> [U1].</li>
+    <li><b>Open source (v2):</b> publicación del código con licencia Apache 2.0, documentación de instalación y guía de contribución <span class="tag pr">PROPUESTO</span> [U1].</li>
     <li><b>Self-hosting como vía principal:</b> instalación con Docker Compose y proveedores locales por defecto (LM Studio, ComfyUI con FLUX.2 [klein] 4B, MinIO o disco local) <span class="tag pr">PROPUESTO</span> [U1].</li>
   </ul>
   <h3>5.2 Fuera del alcance (según la documentación)</h3>
@@ -600,6 +601,8 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">BR-020</td><td>Los pesos de los modelos no se redistribuyen con el repositorio; se usa FLUX.2 [klein] 4B (Apache-2.0) y no su variante 9B, de uso no comercial.</td><td>[U2]</td></tr>
     <tr><td class="id">BR-021</td><td>Las carpetas de modelos pertenecen al usuario y quedan fuera del repositorio (<code>.gitignore</code>); pueden compartirse con otras herramientas (p. ej. LM Studio) para no duplicar archivos.</td><td>[U2]</td></tr>
     <tr><td class="id">BR-022</td><td>Los vectores de un proyecto se generan siempre con un único modelo de embeddings; no se mezclan modelos ni dimensiones en una misma colección de Qdrant.</td><td>[U2][R1]</td></tr>
+    <tr><td class="id">BR-023</td><td>Cada entidad tiene como máximo un contenido <code>confirmed</code> por categoría; al confirmar otro, el anterior y los pendientes pasan a <code>discarded</code>.</td><td>[U3]</td></tr>
+    <tr><td class="id">BR-024</td><td>Un contenido <code>discarded</code> se puede recuperar confirmándolo, y sustituye al actual. Hay un máximo de 5 pendientes por categoría.</td><td>[U3]</td></tr>
   </table></div>
 </section>
 
@@ -706,6 +709,11 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">SEC-015</td><td>Las exportaciones no incluyen secretos, tokens, claves ni datos de otros usuarios; incluyen solo el contenido de la ficha elegida.</td><td>[U1]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
     <tr><td class="id">SEC-016</td><td>Al activar un despliegue, la revisión de seguridad de la sección 20.6 es previa y obligatoria.</td><td>[U1]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
     <tr><td class="id">SEC-017</td><td>Documentar la licencia vigente de cada modelo de texto e imagen y verificarla antes de cualquier uso comercial o despliegue.</td><td>[U2]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">SEC-018</td><td>La detección usa una copia normalizada y completa del texto: sin caracteres invisibles, con las letras parecidas de otros alfabetos convertidas y sin truncar.</td><td>[U3]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">SEC-019</td><td>Lo que no se puede evaluar (idioma no cubierto o moderador caído) es <code>unverified</code>: continúa con aviso en <code>local</code> y se bloquea en <code>hosted</code>.</td><td>[U3]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">SEC-020</td><td>Defensa contra inyección de prompts: instrucciones y datos en mensajes separados, delimitadores aleatorios, modelo sin herramientas y respuestas estructuradas validadas.</td><td>[U3]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">SEC-021</td><td>Las reglas se aplican en el servidor y ninguna bandera, ajuste o endpoint las desactiva. No se cifran; su huella se muestra en <code>/health/</code>.</td><td>[U3]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
+    <tr><td class="id">SEC-022</td><td>El texto generado se muestra y exporta sin HTML activo ni recursos remotos, y se modera por tramos antes de enviarlo.</td><td>[U3]</td><td><span class="tag pr">PROPUESTO</span></td></tr>
   </table></div>
   <div class="callout warn"><b>Observación:</b> el diseño 2.0 [S3 §8.3.4] retira las advertencias defensivas de los prompts privados, pero el prototipo mantiene moderación por capas [S2 §3.10]. La política de moderación para contenido privado vs. compartido debe confirmarse (PD-005).</div>
 </section>
@@ -726,7 +734,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">TEC-009</td><td>Testing</td><td>pytest</td><td><span class="tag ex">EXISTENTE</span></td><td>[S1 §5]</td></tr>
     <tr><td class="id">TEC-010</td><td>Documentación técnica</td><td>Mermaid (ERD, secuencia, estados, clases)</td><td><span class="tag ex">EXISTENTE</span></td><td>[S2][S3]</td></tr>
     <tr><td class="id">TEC-011</td><td>Distribución</td><td>Repositorio público, Docker Compose con perfiles y CI (plataforma por definir)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
-    <tr><td class="id">TEC-012</td><td>Licencias</td><td>Licencia OSI del código por definir (PD-014); modelos con licencias propias (RK-011)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
+    <tr><td class="id">TEC-012</td><td>Licencias</td><td>Código con Apache License 2.0 (ADR 0006); modelos con licencias propias (RK-011)</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
     <tr><td class="id">TEC-013</td><td>Banderas</td><td>Variables de entorno (<code>SHARING_ENABLED</code>, <code>DEPLOYMENT_PROFILE</code>, etc.) leídas por Core y frontend</td><td><span class="tag pr">PROPUESTO</span></td><td>[U1]</td></tr>
   </table></div>
   <h3>Modelo de datos objetivo (resumen) [S3 §2.2]</h3>
@@ -777,6 +785,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">RK-021</td><td>LM Studio no es software de código abierto</td><td>La aplicación es gratuita (también para trabajo) pero propietaria: sus condiciones podrían cambiar y no puede incluirse en el repositorio. Mitigación: acceder solo por la API compatible con OpenAI, mantener llama.cpp como alternativa probada (IM-012, IM-022) y verificar su licencia vigente.</td></tr>
     <tr><td class="id">RK-022</td><td>Dependencia del anfitrión</td><td>Si los motores corren fuera de Docker, el usuario debe abrirlos antes de usar la IA y el proceso varía según el sistema operativo. Mitigación: «Probar conexión» con mensajes claros (FR-037, FR-040) y una guía por motor.</td></tr>
     <tr><td class="id">RK-023</td><td>Primera descarga del embedder</td><td>El primer arranque necesita internet (≈ 90 MB desde Hugging Face) y torch en CPU hace pesada la imagen del Motor de IA. Mitigación: respaldo con caché local (NFR-030), comando de precarga para instalaciones sin conexión (IM-023) y progreso visible (FR-042).</td></tr>
+    <tr><td class="id">RK-024</td><td>Evasión de filtros e inyección de prompts</td><td>Un documento o petición puede disfrazar contenido dañino u órdenes para el modelo. Mitigación: varias capas, veredicto <code>unverified</code> y colección de casos en CI (SEC-018 a SEC-022). Ningún filtro es completo.</td></tr>
   </table></div>
 
   <h3>16.3 Restricciones</h3>
@@ -792,20 +801,20 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   <h2>17. Requisitos pendientes de definición</h2>
   <div class="tablewrap"><table>
     <tr><th>ID</th><th>Pendiente</th><th>Origen de la duda</th></tr>
-    <tr><td class="id">PD-001</td><td>¿Dónde vive el ciclo de edición/confirmación (<code>pending/confirmed/discarded</code>) en el modelo 2.0? <code>generated_texts</code> es inmutable y no hay equivalente a <code>entity_contents</code>; las secciones de Dossier podrían cubrirlo parcialmente.</td><td>[S2 §3.7] vs [S3 §2.2]</td></tr>
+    <tr><td class="id">PD-001</td><td><b>Resuelto [U3]:</b> en la tabla <code>EntityContent</code>, separada del texto generado (ADR 0003).<br>¿Dónde vive el ciclo de edición/confirmación (<code>pending/confirmed/discarded</code>) en el modelo 2.0? <code>generated_texts</code> es inmutable y no hay equivalente a <code>entity_contents</code>; las secciones de Dossier podrían cubrirlo parcialmente.</td><td>[S2 §3.7] vs [S3 §2.2]</td></tr>
     <tr><td class="id">PD-002</td><td>Destino del feed público y de <code>is_shared</code>: el 2.0 elimina feeds públicos, pero el prototipo y el refactor los mantienen.</td><td>[S1][S2] vs [S3 §1.1.3]</td></tr>
-    <tr><td class="id">PD-003</td><td>Soft-delete en 2.0: no aparece en el esquema [S3 §2.2]; las FK usan <code>ON DELETE CASCADE</code>. Definir política de borrado y papelera.</td><td>[S2 §7.2] vs [S3]</td></tr>
+    <tr><td class="id">PD-003</td><td><b>Resuelto [U3]:</b> borrado lógico en proyectos, documentos y entidades, con cascada; el resto depende de su entidad (ADR 0002).<br>Soft-delete en 2.0: no aparece en el esquema [S3 §2.2]; las FK usan <code>ON DELETE CASCADE</code>. Definir política de borrado y papelera.</td><td>[S2 §7.2] vs [S3]</td></tr>
     <tr><td class="id">PD-004</td><td>Futuro de <code>moderation_log</code>, <code>is_admin</code>, <code>token_version</code>, <code>avatar_path</code>, <code>bio</code> y <code>display_name</code>, ausentes en la tabla <code>users</code> y en el modelo 2.0.</td><td>[S2 §3.1, §3.10] vs [S3 §2.2.1]</td></tr>
-    <tr><td class="id">PD-005</td><td>Política de moderación para contenido privado frente a compartido, dado el retiro de advertencias defensivas en prompts privados.</td><td>[S3 §8.3.4] vs [S2 §3.10]</td></tr>
+    <tr><td class="id">PD-005</td><td><b>Resuelto [U3]:</b> se permiten la violencia y los temas oscuros de ficción; se bloquean siempre el contenido sexual con menores y las instrucciones reales para causar daño, y también el sexual explícito entre adultos (ADR 0005).<br>Política de moderación para contenido privado frente a compartido, dado el retiro de advertencias defensivas en prompts privados.</td><td>[S3 §8.3.4] vs [S2 §3.10]</td></tr>
     <tr><td class="id">PD-006</td><td>Proveedor de identidad vigente: <code>users</code> maneja contraseñas locales, pero <code>moderation_log.user_id</code> alude a un «Sub de Clerk / UUID».</td><td>[S2 §3.1 vs §3.10]</td></tr>
     <tr><td class="id">PD-007</td><td>Estrategia de migración de datos del prototipo (SQLModel/FastAPI) al nuevo Core (Django); no se describe.</td><td>[S3 «Clean Slate»]</td></tr>
     <tr><td class="id">PD-008</td><td>Mecanismo de autenticación entre servicios (Core ↔ AI) y formato del JWT compartido.</td><td>[S3 §4.1]</td></tr>
     <tr><td class="id">PD-009</td><td>Formato JSON de exportación y alcance de exportación por proyecto completo (<code>export_as_zip</code> en <code>Project</code>).</td><td>[S3 §1.1.2, §5, §7.1]</td></tr>
-    <tr><td class="id">PD-010</td><td>Atributos calculados: el refactor trata <code>documents.chunk_count</code> como opcional; el 2.0 lo elimina; el informe lo mantiene como justificado.</td><td>[S1 §2] vs [S2 §6.3] vs [S3 §2.2.3]</td></tr>
+    <tr><td class="id">PD-010</td><td><b>Resuelto [U3]:</b> no se guarda <code>chunk_count</code> (ADR 0002).<br>Atributos calculados: el refactor trata <code>documents.chunk_count</code> como opcional; el 2.0 lo elimina; el informe lo mantiene como justificado.</td><td>[S1 §2] vs [S2 §6.3] vs [S3 §2.2.3]</td></tr>
     <tr><td class="id">PD-011</td><td>Cuotas, límites de tamaño de archivo y de generación por usuario; costos de GPU/RunPod (relevantes sobre todo para el despliegue gestionado opcional).</td><td>Sin definición</td></tr>
-    <tr><td class="id">PD-012</td><td>Equivalencia entre categorías de texto: el prototipo usa <code>backstory|extended_description|scene</code> y el 2.0 <code>backstory|appearance|scene|lore</code>; además <code>entity_contents.category</code> es enum mientras <code>generated_texts.category</code> es texto libre.</td><td>[S2 §2] vs [S3 §2.2.6]</td></tr>
+    <tr><td class="id">PD-012</td><td><b>Resuelto [U3]:</b> <code>backstory</code>, <code>appearance</code>, <code>scene</code> y <code>lore</code>, como enumeración en ambas tablas.<br>Equivalencia entre categorías de texto: el prototipo usa <code>backstory|extended_description|scene</code> y el 2.0 <code>backstory|appearance|scene|lore</code>; además <code>entity_contents.category</code> es enum mientras <code>generated_texts.category</code> es texto libre.</td><td>[S2 §2] vs [S3 §2.2.6]</td></tr>
     <tr><td class="id">PD-013</td><td>Discrepancias de redacción en [S2]: «6 de 10 tablas» con soft-delete pero se listan 7; «tres tablas» desnormalizadas pero se enumeran cuatro.</td><td>[S2 §1, §7.2]</td></tr>
-    <tr><td class="id">PD-014</td><td>Licencia del código y de la documentación (permisiva, o copyleft como AGPL para dificultar servicios cerrados derivados).</td><td>[U1]</td></tr>
+    <tr><td class="id">PD-014</td><td><b>Resuelto [U3]:</b> Apache License 2.0 (ADR 0006).<br>Licencia del código y de la documentación (permisiva, o copyleft como AGPL para dificultar servicios cerrados derivados).</td><td>[U1]</td></tr>
     <tr><td class="id">PD-015</td><td>Alcance exacto de «mayormente open source»: qué componentes podrían quedar fuera (p. ej. servicio gestionado, capa comunitaria, activos o modelos propios), cuándo se publica el repositorio y modelo de contribución (CLA o DCO).</td><td>[U1]</td></tr>
     <tr><td class="id">PD-016</td><td>Alcance y momento del despliegue gestionado opcional: multi-tenancy, cuotas, facturación, dominio y operación.</td><td>[U1]</td></tr>
     <tr><td class="id">PD-017</td><td>Servicios predeterminados para instancias personales: MinIO o disco local, y si existirá un perfil mínimo sin Redis/Celery.</td><td>[U1][S3 §7.1]</td></tr>
@@ -1178,6 +1187,39 @@ VITE_AUTH_GOOGLE_ENABLED=false</code></pre>
   </table></div>
 </section>
 
+<!-- ===================== 21 ===================== -->
+<section id="s21">
+  <h2>21. Estado de construcción</h2>
+  <p>Situación del rediseño al 17/12/2026. Las etiquetas de las demás secciones describen el origen de cada requisito; esta tabla indica qué está construido en el repositorio. El plan vigente es <code>CRONOGRAMA.md</code>, con 24 fases.</p>
+  <h3>21.1 Fases</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Fase</th><th>Resultado</th><th>Estado</th></tr>
+    <tr><td class="id">1</td><td>Tronco del servicio con motor simulado</td><td>Hecha</td></tr>
+    <tr><td class="id">2</td><td>Esquema 3FN, borrado lógico y migraciones reversibles en SQLite y PostgreSQL</td><td>Hecha</td></tr>
+    <tr><td class="id">3</td><td>Ciclo de contenido y extensión del texto</td><td>Hecha</td></tr>
+    <tr><td class="id">4</td><td>API v1 con filtros, errores uniformes y OpenAPI</td><td>Hecha</td></tr>
+    <tr><td class="id">5</td><td>Autenticación local y primer arranque</td><td>Siguiente</td></tr>
+    <tr><td class="id">7S y 11S</td><td>Fases nuevas de guardrails, sin renumerar las demás</td><td>Pendientes</td></tr>
+  </table></div>
+  <h3>21.2 Requisitos</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Requisito</th><th>Construido</th><th>Falta</th></tr>
+    <tr><td class="id">FR-002</td><td>Servicio y API de proyectos</td><td>Interfaz</td></tr>
+    <tr><td class="id">FR-003</td><td>Registro, estados y consulta</td><td>Subida de archivos (fase 9)</td></tr>
+    <tr><td class="id">FR-007</td><td>Servicio y API de entidades</td><td>Interfaz</td></tr>
+    <tr><td class="id">FR-008, FR-012, FR-015</td><td>Job, texto y citas con motor simulado; regla de categorías</td><td>Motor real y streaming (fases 7 a 11)</td></tr>
+    <tr><td class="id">FR-011</td><td>Extensión obligatoria al generar</td><td>Rangos de palabras (fase 11)</td></tr>
+    <tr><td class="id">FR-013</td><td>Ciclo completo y API</td><td>Interfaz</td></tr>
+    <tr><td class="id">FR-016, FR-018</td><td>Tablas</td><td>Servicios e interfaz (fases 13, 17 y 18)</td></tr>
+    <tr><td class="id">FR-020</td><td>Borrado lógico en cascada de proyectos y entidades</td><td>Papelera, sin fase asignada</td></tr>
+    <tr><td class="id">FR-021</td><td>Tabla de registro</td><td>Filtros (fases 7S a 11S)</td></tr>
+    <tr><td class="id">NFR-005, NFR-006</td><td>Migraciones probadas en ambas bases</td><td>—</td></tr>
+    <tr><td class="id">SEC-003</td><td>Acceso limitado al propietario, con pruebas en cada ruta</td><td>—</td></tr>
+  </table></div>
+  <h3>21.3 Decisiones</h3>
+  <p>Están en <code>docs/adr/</code>: 0001 tronco, 0002 esquema, 0003 ciclo de contenido, 0004 API v1, 0005 seguridad y 0006 licencia. Si un ADR difiere de este documento, prevalece el ADR.</p>
+</section>
+
 <!-- ===================== Anexo A ===================== -->
 <section id="sa">
   <h2>Anexo A · Fuentes y trazabilidad</h2>
@@ -1188,6 +1230,7 @@ VITE_AUTH_GOOGLE_ENABLED=false</code></pre>
     <tr><td class="id">S3</td><td><code>MASTER-PLAN-ESTUDIO-CREATIVO-IA.md</code></td><td>Visión 2.0, esquema 11 tablas, arquitectura, secuencias, fases, árbol de directorios, Story Engine y taxonomía de entidades.</td></tr>
     <tr><td class="id">U1</td><td>Indicaciones del responsable del proyecto (13/11/2026)</td><td>Proyecto mayormente open source, local-first; compartir = exportar la ficha; despliegue futuro mediante banderas; se conserva Django.</td></tr>
     <tr><td class="id">U2</td><td>Indicaciones del responsable del proyecto (12/12/2026)</td><td>Se abandona Ollama; se adopta LM Studio como motor de texto principal, con llama.cpp como alternativa intercambiable (se evaluaron también ComfyUI y Unsloth); se mantiene FLUX.2 [klein] 4B como modelo de imagen (Krea 2 descartada por ahora).</td></tr>
+    <tr><td class="id">U3</td><td>Indicaciones del responsable del proyecto (17/12/2026)</td><td>Un solo contenido confirmado por categoría y recuperación de descartados; plan de seguridad con las fases 7S y 11S; uso responsable; licencia Apache 2.0.</td></tr>
     <tr><td class="id">R1</td><td>Repositorio <code>sergiogonzalezch/loremaster</code> (rama principal, leído el 12/12/2026)</td><td>Código del prototipo: <code>backend/Dockerfile</code>, <code>app/engine/rag.py</code> y <code>app/core/config</code>; modelo de embeddings, descarga y carga desde caché.</td></tr>
   </table></div>
   <h3>Matriz de cobertura</h3>
@@ -1211,11 +1254,11 @@ VITE_AUTH_GOOGLE_ENABLED=false</code></pre>
   <div class="tablewrap"><table>
     <tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr>
     <tr><td class="id">1</td><td>12/11/2026</td><td>Documento inicial: 18 secciones y propuesta de autenticación con Google (sección 19).</td></tr>
-    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11 y el 12/12/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). Revisión 29/11: proyección de despliegue (sección 20): compartir = exportar la ficha, banderas BAN-001 a BAN-008, DR-001 (conservar Django), OBJ-012, ACT-010, MOD-009, FR-031 a FR-034, NFR-022 a NFR-025, BR-017 a BR-019, INT-013, SEC-015/016, TEC-013, RK-016 a RK-018, PD-020 a PD-024, IM-015 a IM-017. Revisión 12/12 [U2] (motores como servicios del anfitrión que el usuario abre por su cuenta: FR-037/038, NFR-028/029, BR-021, RK-022, PD-030, IM-021/022). Embeddings [R1]: embedder integrado (7.5, 12.7), FR-039 a FR-042, NFR-030, BR-022, RK-023, PD-019 decidido, PD-031, IM-023; FR-038 simplificado a una dirección y Ajustes: se abandona Ollama; LM Studio como motor de texto principal y llama.cpp como alternativa (secciones 7.2 y 7.3; PD-025 cerrada), se mantiene FLUX.2 [klein] 4B y Krea 2 queda descartada por ahora (sección 7.4); FR-035/036, NFR-026/027, SEC-017, BR-020, RK-019 a RK-021, PD-025 a PD-029, IM-018 a IM-020, DEP-016/017.</td></tr>
+    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11, el 12/12 y el 17/12/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). Revisión 29/11: proyección de despliegue (sección 20): compartir = exportar la ficha, banderas BAN-001 a BAN-008, DR-001 (conservar Django), OBJ-012, ACT-010, MOD-009, FR-031 a FR-034, NFR-022 a NFR-025, BR-017 a BR-019, INT-013, SEC-015/016, TEC-013, RK-016 a RK-018, PD-020 a PD-024, IM-015 a IM-017. Revisión 12/12 [U2] (motores como servicios del anfitrión que el usuario abre por su cuenta: FR-037/038, NFR-028/029, BR-021, RK-022, PD-030, IM-021/022). Embeddings [R1]: embedder integrado (7.5, 12.7), FR-039 a FR-042, NFR-030, BR-022, RK-023, PD-019 decidido, PD-031, IM-023; FR-038 simplificado a una dirección y Ajustes: se abandona Ollama; LM Studio como motor de texto principal y llama.cpp como alternativa (secciones 7.2 y 7.3; PD-025 cerrada), se mantiene FLUX.2 [klein] 4B y Krea 2 queda descartada por ahora (sección 7.4); FR-035/036, NFR-026/027, SEC-017, BR-020, RK-019 a RK-021, PD-025 a PD-029, IM-018 a IM-020, DEP-016/017. Revisión 17/12 [U3]: estado de construcción (sección 21); BR-023/024; SEC-018 a SEC-022; RK-024; resueltos PD-001, PD-003, PD-005, PD-010, PD-012 y PD-014; licencia Apache 2.0.</td></tr>
   </table></div>
 </section>
 
-<footer class="docfoot"><span>tale-crafter · HOF/HOR Versión 2 (borrador)</span><span>Actualizado el 12/12/2026 · Proyecto open source</span></footer>
+<footer class="docfoot"><span>tale-crafter · HOF/HOR Versión 2 (borrador)</span><span>Actualizado el 17/12/2026 · Proyecto open source</span></footer>
 
 </div>
 </main>

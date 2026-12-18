@@ -79,7 +79,9 @@ flowchart TD
     G --> H[Responder 202 al cliente]
     G --> I[Worker llama al Motor de IA]
     I --> J[Extraer texto PDF, MD o TXT]
-    J --> K["Trocear 1000-1500 caracteres<br/>solape 200"]
+    J --> J2{"¿Documento permitido?<br/>moderación completa"}
+    J2 -- No --> Q
+    J2 -- Sí --> K["Trocear 1000-1500 caracteres<br/>solape 200"]
     K --> L[Vectorizar con el embedder integrado]
     L --> M["Guardar vectores en Qdrant<br/>colección del proyecto"]
     M --> N{¿Todo correcto?}
@@ -108,7 +110,7 @@ flowchart TD
     I --> J[Ensamblar contexto 4000-8000 tokens]
     J --> K[Plantilla de prompt por categoría]
     K --> L["LLM en streaming por SSE"]
-    L --> N["Filtro de salida<br/>moderación"]
+    L --> N["Filtro de salida por tramos<br/>antes de enviar cada uno"]
     N --> O[Guardar GeneratedText]
     O --> P["Guardar RagCitation inmutables<br/>fragmento, posición, puntuación"]
     P --> Q["Job completed"]
@@ -270,7 +272,7 @@ classDiagram
     Entity "1" --> "1" Dossier
     Dossier "1" --> "*" DossierSection
     DossierSection ..> MediaAsset : imagen destacada
-    GenerationJob "1" --> "*" ModerationLog
+    ModerationLog ..> GenerationJob : referencia blanda
 ```
 
 <a id="c2"></a>
@@ -313,6 +315,10 @@ classDiagram
         +generate_text(project_id, entity, category, extension) TextResult
         +generate_image(prompt, parameters) ImageResult
     }
+    class SourceTextPort {
+        <<Protocol>>
+        +get_source_text(owner_id, generated_text_id) SourceText
+    }
     class StoragePort {
         <<Protocol>>
         +save(path, data)
@@ -352,7 +358,8 @@ classDiagram
     EntityService --> ProjectService
     TextGenerationService --> EnginePort
     TextGenerationService --> EntityService
-    ContentService --> TextGenerationService
+    ContentService --> SourceTextPort
+    SourceTextService ..|> SourceTextPort
     ImageGenerationService --> EnginePort
     ImageGenerationService --> ContentService
     ImageGenerationService --> StoragePort
@@ -483,10 +490,10 @@ sequenceDiagram
     AI->>LLM: chat completions (stream)
     loop tokens
         LLM-->>AI: token
+        AI->>F: moderar tramo
         AI-->>TS: evento token
         TS-->>U: evento token
     end
-    AI->>F: moderar salida
     AI-->>TS: evento done + citas
     TS->>TS: guardar GeneratedText y RagCitation
     TS->>TS: job completed

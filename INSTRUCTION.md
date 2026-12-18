@@ -1,6 +1,6 @@
 # INSTRUCTION.md — Inicializar y construir tale-crafter
 
-> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de tale-crafter, versión 2 (12/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
+> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de tale-crafter, versión 2 (revisada el 17/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
 
 ---
 
@@ -105,7 +105,8 @@ Estas reglas se **verifican automáticamente** con `import-linter` (ver §5.6).
 tale-crafter/
 ├── INSTRUCTION.md              # este documento
 ├── CRONOGRAMA.md               # fases (para el agente); versión HTML en docs/plan/
-├── README.md  LICENSE  CHANGELOG.md  SECURITY.md  CONTRIBUTING.md
+├── README.md  LICENSE  NOTICE  USO_RESPONSABLE.md
+├── CHANGELOG.md  SECURITY.md  CONTRIBUTING.md
 ├── Makefile
 ├── .env.example  .gitignore  .editorconfig  .pre-commit-config.yaml
 ├── .github/workflows/ci.yml
@@ -366,11 +367,7 @@ root_packages = ["apps", "config"]
 [[tool.importlinter.contracts]]
 name = "Capas dentro de cada app"
 type = "layers"
-layers = [
-    "apps.*.routers",
-    "apps.*.services",
-    "apps.*.models",
-]
+layers = ["routers", "services", "models"]  # relativos a cada contenedor
 containers = ["apps.users", "apps.projects", "apps.documents", "apps.entities", "apps.jobs", "apps.media", "apps.dossiers", "apps.exporter"]
 
 [[tool.importlinter.contracts]]
@@ -505,7 +502,7 @@ python -m pip install --upgrade pip
 ### 8.2 Core (Django)
 
 ```bash
-pip install "django>=5.0,<5.3" djangorestframework django-filter pytest pytest-django \
+pip install "django>=5.2,<5.3" djangorestframework django-filter drf-spectacular pytest pytest-django \
             ruff import-linter psycopg[binary] bcrypt
 mkdir -p backend/core && cd backend/core
 django-admin startproject config .
@@ -558,6 +555,8 @@ SECRET_KEY = "test-only-not-a-secret"
 
 ### 8.5 Makefile
 
+Versión inicial; el `Makefile` del repositorio añade `test-pg`, `schema` y `docs`.
+
 ```make
 .PHONY: test lint fmt run dev-up dev-down
 test:
@@ -577,8 +576,8 @@ dev-down:
 ### 8.6 Calidad automática
 
 `.pre-commit-config.yaml`: `ruff`, `ruff-format`, comprobación de archivos grandes y un escáner de secretos (p. ej. `gitleaks`).
-`.github/workflows/ci.yml`: instala dependencias, ejecuta `make lint` y `make test`.
-`.gitignore`: `.env`, `.venv/`, `__pycache__/`, `node_modules/`, `media/`, `*.gguf`, `*.safetensors`.
+`.github/workflows/ci.yml`: instala dependencias, ejecuta `make lint`, `make test` y `make test-pg` (PostgreSQL).
+`.gitignore`: `.env`, `.venv/`, `__pycache__/`, `node_modules/`, `/media/` (con barra inicial, para no excluir la app `apps/media`), `*.gguf`, `*.safetensors`.
 `.env.example`: solo marcadores (`SECRET_KEY=change-me`) y las banderas de §5.8 con sus valores por defecto.
 
 ### 8.7 Motor de IA y frontend
@@ -622,8 +621,19 @@ Sin routers, sin serializadores, sin Qdrant, sin LLM real, sin interfaz.
 
 ---
 
-## 11. Referencias
+## 11. Seguridad (ADR 0005)
+
+- Todo texto que llega al modelo pasa por el constructor de prompts: las instrucciones y los datos nunca se mezclan.
+- Entradas, documentos y salidas pasan por el puerto `Moderator`. Lo que no se puede evaluar es `unverified`, nunca `allowed`.
+- Ninguna bandera, ajuste o endpoint desactiva los filtros. El system prompt no contiene secretos.
+- Un cambio en las reglas no puede empeorar la colección de casos: ataques, evasiones y ficción legítima.
+- Toda dependencia nueva debe ser compatible con Apache 2.0 (ADR 0006).
+
+---
+
+## 12. Referencias
 
 - `CRONOGRAMA.md` — qué se construye en cada semana y sus criterios de salida.
 - `docs/diagramas/DIAGRAMAS.md` (y `.html`) — diagramas de flujo, de clases y de secuencia para consulta mientras se programa.
+- `docs/adr/` — decisiones tomadas en cada fase; prevalecen sobre los ejemplos de este documento.
 - `docs/hof/HOR_tale-crafter_v2.html` — requisitos completos (FR, NFR, SEC, BR, RK, PD).

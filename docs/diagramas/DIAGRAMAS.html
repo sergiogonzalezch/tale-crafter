@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagramas · Lore Master</title><style>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagramas · tale-crafter</title><style>
 :root{--bg:#f5f6fa;--card:#fff;--ink:#1b2233;--muted:#5b6478;--line:#dfe3ee;--acc:#3b3f9e}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:flex}
@@ -19,7 +19,7 @@ code{background:#f0f2f8;padding:1px 6px;border-radius:4px;font:12.5px ui-monospa
 details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;border-radius:8px;overflow:auto;font-size:12px}
 @media(max-width:860px){body{display:block}aside{position:static;height:auto;width:auto;max-height:220px}main{padding:14px}}
 @media print{aside,.mm-tools,details{display:none}body{display:block;background:#fff}.mm-view{max-height:none;overflow:visible}.card{break-inside:avoid;border:none}}
-</style></head><body><aside><h1>Diagramas</h1><p>Lore Master · HOR v2. Para consultar mientras programas.</p><div class="ng">1. Diagramas de flujo</div><a href="#f1">F1 · Primer uso y conexión de motores</a><a href="#f2">F2 · Ingesta de documentos</a><a href="#f3">F3 · Consulta RAG</a><a href="#f4">F4 · Del contenido confirmado a la imagen</a><a href="#f5">F5 · Ciclo de vida del contenido (EntityContent)</a><div class="ng">2. Diagramas de clases</div><a href="#c1">C1 · Modelo de dominio (2.0, 3FN)</a><a href="#c2">C2 · Servicios, puertos y adaptadores</a><div class="ng">3. Diagramas de secuencia</div><a href="#s1">S1 · Primer arranque y conexión</a><a href="#s2">S2 · Subir e indexar un documento</a><a href="#s3">S3 · Consulta RAG con streaming</a><a href="#s4">S4 · Generación de imagen</a><a href="#s5">S5 · Confirmar un contenido</a><a href="#s6">S6 · Exportar la ficha</a><a href="#s7">S7 · Tronco de la fase 1 (solo servicios y falsos)</a></aside><main><h2 class="group">1. Diagramas de flujo</h2>
+</style></head><body><aside><h1>Diagramas</h1><p>tale-crafter · HOR v2. Para consultar mientras programas.</p><div class="ng">1. Diagramas de flujo</div><a href="#f1">F1 · Primer uso y conexión de motores</a><a href="#f2">F2 · Ingesta de documentos</a><a href="#f3">F3 · Consulta RAG</a><a href="#f4">F4 · Del contenido confirmado a la imagen</a><a href="#f5">F5 · Ciclo de vida del contenido (EntityContent)</a><div class="ng">2. Diagramas de clases</div><a href="#c1">C1 · Modelo de dominio (2.0, 3FN)</a><a href="#c2">C2 · Servicios, puertos y adaptadores</a><div class="ng">3. Diagramas de secuencia</div><a href="#s1">S1 · Primer arranque y conexión</a><a href="#s2">S2 · Subir e indexar un documento</a><a href="#s3">S3 · Consulta RAG con streaming</a><a href="#s4">S4 · Generación de imagen</a><a href="#s5">S5 · Confirmar un contenido</a><a href="#s6">S6 · Exportar la ficha</a><a href="#s7">S7 · Tronco de la fase 1 (solo servicios y falsos)</a></aside><main><h2 class="group">1. Diagramas de flujo</h2>
 <section class="card" id="f1"><h3>F1 · Primer uso y conexión de motores</h3>
 <p>Regla: el sistema <b>nunca</b> inicia ni detiene los motores; solo se conecta a la dirección que el usuario indica.</p>
 <div class="mm-wrap"><div class="mm-tools"><button data-z="-">−</button><button data-z="+">+</button><button data-z="0">100%</button><button data-open>Abrir grande</button></div><div class="mm-view"><pre class="mermaid">flowchart TD
@@ -96,7 +96,9 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     G --&gt; H[Responder 202 al cliente]
     G --&gt; I[Worker llama al Motor de IA]
     I --&gt; J[Extraer texto PDF, MD o TXT]
-    J --&gt; K[&quot;Trocear 1000-1500 caracteres&lt;br/&gt;solape 200&quot;]
+    J --&gt; J2{&quot;¿Documento permitido?&lt;br/&gt;moderación completa&quot;}
+    J2 -- No --&gt; Q
+    J2 -- Sí --&gt; K[&quot;Trocear 1000-1500 caracteres&lt;br/&gt;solape 200&quot;]
     K --&gt; L[Vectorizar con el embedder integrado]
     L --&gt; M[&quot;Guardar vectores en Qdrant&lt;br/&gt;colección del proyecto&quot;]
     M --&gt; N{¿Todo correcto?}
@@ -115,7 +117,9 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     G --&gt; H[Responder 202 al cliente]
     G --&gt; I[Worker llama al Motor de IA]
     I --&gt; J[Extraer texto PDF, MD o TXT]
-    J --&gt; K[&quot;Trocear 1000-1500 caracteres&lt;br/&gt;solape 200&quot;]
+    J --&gt; J2{&quot;¿Documento permitido?&lt;br/&gt;moderación completa&quot;}
+    J2 -- No --&gt; Q
+    J2 -- Sí --&gt; K[&quot;Trocear 1000-1500 caracteres&lt;br/&gt;solape 200&quot;]
     K --&gt; L[Vectorizar con el embedder integrado]
     L --&gt; M[&quot;Guardar vectores en Qdrant&lt;br/&gt;colección del proyecto&quot;]
     M --&gt; N{¿Todo correcto?}
@@ -141,7 +145,7 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     I --&gt; J[Ensamblar contexto 4000-8000 tokens]
     J --&gt; K[Plantilla de prompt por categoría]
     K --&gt; L[&quot;LLM en streaming por SSE&quot;]
-    L --&gt; N[&quot;Filtro de salida&lt;br/&gt;moderación&quot;]
+    L --&gt; N[&quot;Filtro de salida por tramos&lt;br/&gt;antes de enviar cada uno&quot;]
     N --&gt; O[Guardar GeneratedText]
     O --&gt; P[&quot;Guardar RagCitation inmutables&lt;br/&gt;fragmento, posición, puntuación&quot;]
     P --&gt; Q[&quot;Job completed&quot;]
@@ -161,7 +165,7 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     I --&gt; J[Ensamblar contexto 4000-8000 tokens]
     J --&gt; K[Plantilla de prompt por categoría]
     K --&gt; L[&quot;LLM en streaming por SSE&quot;]
-    L --&gt; N[&quot;Filtro de salida&lt;br/&gt;moderación&quot;]
+    L --&gt; N[&quot;Filtro de salida por tramos&lt;br/&gt;antes de enviar cada uno&quot;]
     N --&gt; O[Guardar GeneratedText]
     O --&gt; P[&quot;Guardar RagCitation inmutables&lt;br/&gt;fragmento, posición, puntuación&quot;]
     P --&gt; Q[&quot;Job completed&quot;]
@@ -345,7 +349,7 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     Entity &quot;1&quot; --&gt; &quot;1&quot; Dossier
     Dossier &quot;1&quot; --&gt; &quot;*&quot; DossierSection
     DossierSection ..&gt; MediaAsset : imagen destacada
-    GenerationJob &quot;1&quot; --&gt; &quot;*&quot; ModerationLog</pre></div><details><summary>Ver código Mermaid</summary><pre class="src">classDiagram
+    ModerationLog ..&gt; GenerationJob : referencia blanda</pre></div><details><summary>Ver código Mermaid</summary><pre class="src">classDiagram
     direction LR
     class User {
         +UUID id
@@ -443,7 +447,7 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     Entity &quot;1&quot; --&gt; &quot;1&quot; Dossier
     Dossier &quot;1&quot; --&gt; &quot;*&quot; DossierSection
     DossierSection ..&gt; MediaAsset : imagen destacada
-    GenerationJob &quot;1&quot; --&gt; &quot;*&quot; ModerationLog</pre></details></div>
+    ModerationLog ..&gt; GenerationJob : referencia blanda</pre></details></div>
 </section>
 <section class="card" id="c2"><h3>C2 · Servicios, puertos y adaptadores</h3>
 <p>Los servicios dependen de <b>puertos</b> (<code>Protocol</code>); los adaptadores los implementan. Los falsos de las pruebas también.</p>
@@ -480,6 +484,10 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
         +index_document(project_id, document_id, storage_path)
         +generate_text(project_id, entity, category, extension) TextResult
         +generate_image(prompt, parameters) ImageResult
+    }
+    class SourceTextPort {
+        &lt;&lt;Protocol&gt;&gt;
+        +get_source_text(owner_id, generated_text_id) SourceText
     }
     class StoragePort {
         &lt;&lt;Protocol&gt;&gt;
@@ -520,7 +528,8 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     EntityService --&gt; ProjectService
     TextGenerationService --&gt; EnginePort
     TextGenerationService --&gt; EntityService
-    ContentService --&gt; TextGenerationService
+    ContentService --&gt; SourceTextPort
+    SourceTextService ..|&gt; SourceTextPort
     ImageGenerationService --&gt; EnginePort
     ImageGenerationService --&gt; ContentService
     ImageGenerationService --&gt; StoragePort
@@ -568,6 +577,10 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
         +generate_text(project_id, entity, category, extension) TextResult
         +generate_image(prompt, parameters) ImageResult
     }
+    class SourceTextPort {
+        &lt;&lt;Protocol&gt;&gt;
+        +get_source_text(owner_id, generated_text_id) SourceText
+    }
     class StoragePort {
         &lt;&lt;Protocol&gt;&gt;
         +save(path, data)
@@ -607,7 +620,8 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     EntityService --&gt; ProjectService
     TextGenerationService --&gt; EnginePort
     TextGenerationService --&gt; EntityService
-    ContentService --&gt; TextGenerationService
+    ContentService --&gt; SourceTextPort
+    SourceTextService ..|&gt; SourceTextPort
     ImageGenerationService --&gt; EnginePort
     ImageGenerationService --&gt; ContentService
     ImageGenerationService --&gt; StoragePort
@@ -791,10 +805,10 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     AI-&gt;&gt;LLM: chat completions (stream)
     loop tokens
         LLM--&gt;&gt;AI: token
+        AI-&gt;&gt;F: moderar tramo
         AI--&gt;&gt;TS: evento token
         TS--&gt;&gt;U: evento token
     end
-    AI-&gt;&gt;F: moderar salida
     AI--&gt;&gt;TS: evento done + citas
     TS-&gt;&gt;TS: guardar GeneratedText y RagCitation
     TS-&gt;&gt;TS: job completed
@@ -822,10 +836,10 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     AI-&gt;&gt;LLM: chat completions (stream)
     loop tokens
         LLM--&gt;&gt;AI: token
+        AI-&gt;&gt;F: moderar tramo
         AI--&gt;&gt;TS: evento token
         TS--&gt;&gt;U: evento token
     end
-    AI-&gt;&gt;F: moderar salida
     AI--&gt;&gt;TS: evento done + citas
     TS-&gt;&gt;TS: guardar GeneratedText y RagCitation
     TS-&gt;&gt;TS: job completed

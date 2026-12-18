@@ -9,7 +9,7 @@ Estudio open source y *local-first* para crear mundos, personajes y lore a parti
 | `docs/hof/HOR_tale-crafter_v2.html` | Requisitos y decisiones del proyecto (HOR, versión 2) |
 | `INSTRUCTION.md` | Reglas de construcción: capas, principios, plantilla |
 | `CRONOGRAMA.md` | Plan vigente, de 24 fases de una semana |
-| `docs/plan/CRONOGRAMA.html` | Plan original de 22 fases, sin los cambios posteriores |
+| `docs/plan/CRONOGRAMA.html` | El mismo plan para leer en el navegador (`make docs` lo regenera) |
 | `USO_RESPONSABLE.md` | Usos no permitidos y responsabilidades |
 | `docs/diagramas/DIAGRAMAS.md` · `.html` | Diagramas de flujo, clases y secuencia |
 | `docs/adr/` | Decisiones técnicas de cada fase |
@@ -53,6 +53,7 @@ make test
 | `make fmt` | Formatea el código |
 | `make run` | Inicia la API en `http://127.0.0.1:8000` |
 | `make schema` | Regenera `docs/api/openapi.yaml` |
+| `make docs` | Regenera `docs/plan/CRONOGRAMA.html` desde `CRONOGRAMA.md` |
 | `make dev-up` / `make dev-down` | Inicia o detiene PostgreSQL, Redis y Qdrant en Docker |
 
 Para `make dev-up` y `make test-pg`, define antes `POSTGRES_PASSWORD` en el entorno. Si el puerto 5432 está ocupado, define también `POSTGRES_PORT`. El resto de variables está en `.env.example`.
