@@ -47,3 +47,6 @@ class EntityService:
         if entity is None:
             raise NotFound("Entidad no encontrada", entity_id=entity_id)
         return entity
+
+    def delete(self, *, owner_id: UUID, entity_id: UUID) -> None:
+        self.get_owned(owner_id=owner_id, entity_id=entity_id).soft_delete()

@@ -114,12 +114,12 @@
 
 **Tareas**
 
-- [ ] Modelos restantes: MediaAsset, EntityAsset, Dossier, DossierSection, ModerationLog y la tabla de Ajustes (`AppSetting`).
-- [ ] Restricciones: `UNIQUE(owner_id, name)`, `UNIQUE(project_id, name)`, CHECK de enumeraciones y claves foráneas con la política ON DELETE del HOR.
-- [ ] Mixin de borrado lógico (`is_deleted`, `deleted_at`) y manager que lo excluye por defecto.
-- [ ] Vistas SQL de lectura (`v_entity_contents`, `v_image_records`) mediante migración.
-- [ ] Prueba de migración: aplicar, revertir y volver a aplicar en SQLite y en PostgreSQL (servicio del Compose de desarrollo).
-- [ ] Ajustar los servicios de la fase 1 al esquema final sin cambiar su API pública.
+- [x] Modelos restantes: MediaAsset, EntityAsset, Dossier, DossierSection, ModerationLog y la tabla de Ajustes (`AppSetting`).
+- [x] Restricciones: `UNIQUE(owner_id, name)`, `UNIQUE(project_id, name)`, CHECK de enumeraciones y claves foráneas con la política ON DELETE del HOR.
+- [x] Mixin de borrado lógico (`is_deleted`, `deleted_at`) y manager que lo excluye por defecto.
+- [ ] Vistas SQL de lectura (`v_entity_contents`, `v_image_records`) mediante migración. *(Hecha `v_image_records`; `v_entity_contents` pasa a la fase 3, ver ADR 0002.)*
+- [x] Prueba de migración: aplicar, revertir y volver a aplicar en SQLite y en PostgreSQL (servicio del Compose de desarrollo).
+- [x] Ajustar los servicios de la fase 1 al esquema final sin cambiar su API pública.
 
 **Archivos esperados**
 
@@ -133,9 +133,9 @@
 
 **Criterios de salida**
 
-- [ ] `migrate` y `migrate <app> zero` funcionan en SQLite y PostgreSQL.
-- [ ] Las pruebas de la fase 1 siguen en verde sin modificar sus aserciones.
-- [ ] Documento `docs/adr/0002-esquema-3fn.md` con las decisiones de claves y cascadas.
+- [x] `migrate` y `migrate <app> zero` funcionan en SQLite y PostgreSQL.
+- [x] Las pruebas de la fase 1 siguen en verde sin modificar sus aserciones.
+- [x] Documento `docs/adr/0002-esquema-3fn.md` con las decisiones de claves y cascadas.
 
 **No hacer (YAGNI)**
 

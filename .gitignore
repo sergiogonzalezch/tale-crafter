@@ -9,3 +9,4 @@ node_modules/
 *.safetensors
 .pytest_cache/
 .ruff_cache/
+db.sqlite3

@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 import pytest
+from django.db import IntegrityError
 
 from apps.common.errors import ExternalServiceError, NotFound, ValidationFailed
 from apps.entities.services import EntityService
@@ -52,7 +53,7 @@ def test_generate_rolls_back_text_when_citations_cannot_be_saved(entities, owner
             return TextResult(content="text", citations=[citation])
 
     service = TextGenerationService(engine=BrokenCitationEngine(), entities=entities)
-    with pytest.raises(Exception, match="NOT NULL"):
+    with pytest.raises(IntegrityError):
         service.generate(owner_id=owner.id, entity_id=location.id, category="lore")
     assert not GeneratedText.objects.exists()
     assert GenerationJob.objects.get().status == GenerationJob.Status.FAILED

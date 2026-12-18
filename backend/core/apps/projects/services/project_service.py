@@ -23,3 +23,6 @@ class ProjectService:
         if project is None:
             raise NotFound("Proyecto no encontrado", project_id=project_id)
         return project
+
+    def delete(self, *, owner_id: UUID, project_id: UUID) -> None:
+        self.get_owned(owner_id=owner_id, project_id=project_id).soft_delete()
