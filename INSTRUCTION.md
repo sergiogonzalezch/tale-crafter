@@ -1,6 +1,6 @@
-# INSTRUCTION.md — Inicializar y construir forge-story
+# INSTRUCTION.md — Inicializar y construir tale-crafter
 
-> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de forge-story, versión 2 (12/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
+> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de tale-crafter, versión 2 (12/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
 
 ---
 
@@ -102,7 +102,7 @@ Estas reglas se **verifican automáticamente** con `import-linter` (ver §5.6).
 ## 4. Estructura de carpetas
 
 ```
-forge-story/
+tale-crafter/
 ├── INSTRUCTION.md              # este documento
 ├── CRONOGRAMA.md               # fases (para el agente)
 ├── README.md  LICENSE  CHANGELOG.md  SECURITY.md  CONTRIBUTING.md
@@ -120,7 +120,7 @@ forge-story/
 │   ├── instalacion.md  motores/  api/openapi.yaml
 ├── contracts/                  # paquete Python compartido (DRY): DTOs Core ↔ Motor
 │   ├── pyproject.toml
-│   └── forge_contracts/{engine.py, jobs.py, errors.py}
+│   └── tale_contracts/{engine.py, jobs.py, errors.py}
 ├── backend/
 │   ├── core/                   # Django 5 + DRF
 │   │   ├── manage.py  pyproject.toml
@@ -491,9 +491,9 @@ Nadie más lee `os.environ` para banderas. Todas nacen **apagadas** o con el val
 ### 8.1 Repositorio y entorno
 
 ```bash
-mkdir forge-story && cd forge-story
+mkdir tale-crafter && cd tale-crafter
 git init -b main
-mkdir -p docker docs/{hof,adr,diagramas,api,motores} contracts/forge_contracts scripts backend frontend
+mkdir -p docker docs/{hof,adr,diagramas,api,motores} contracts/tale_contracts scripts backend frontend
 cp /ruta/INSTRUCTION.md /ruta/CRONOGRAMA.md .
 cp /ruta/HOF_Lore_Master_version_2.html docs/hof/
 

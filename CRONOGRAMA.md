@@ -1,6 +1,6 @@
-# CRONOGRAMA — forge-story (22 fases de 1 semana)
+# CRONOGRAMA — tale-crafter (22 fases de 1 semana)
 
-> Documento para el **agente de código**. Fuente: HOR de forge-story, versión 2 (12/12/2026). Se lee junto con `INSTRUCTION.md`.
+> Documento para el **agente de código**. Fuente: HOR de tale-crafter, versión 2 (12/12/2026). Se lee junto con `INSTRUCTION.md`.
 
 ## Cómo usar este documento
 
@@ -315,7 +315,7 @@
 - `backend/ai_engine/app/adapters/llm_openai.py`
 - `backend/ai_engine/app/services/connection_service.py`
 - `backend/ai_engine/app/routers/connection.py`
-- `contracts/forge_contracts/engine.py`
+- `contracts/tale_contracts/engine.py`
 - `backend/core/apps/jobs/adapters/engine_http.py`
 
 **Requisitos del HOR:** FR-027, FR-037, FR-038, FR-040 (parte del motor); SEC-008, NFR-029
