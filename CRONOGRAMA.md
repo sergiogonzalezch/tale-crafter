@@ -274,6 +274,8 @@
 
 **Objetivo.** Centralizar la configuración y las banderas, y exponer el estado de la instancia.
 
+Nota: al diseñar los Ajustes, revisar la idea de otros motores y claves de API anotada en la [fase 7](#fase-7).
+
 **Tareas**
 
 - [ ] Módulo único `config/flags.py` que lee `SHARING_ENABLED`, `COMMUNITY_ENABLED`, `AUTH_GOOGLE_ENABLED`, `REGISTRATION_MODE`, `STORAGE_BACKEND`, `IMAGE_BACKEND`, `TELEMETRY_ENABLED`, `DEPLOYMENT_PROFILE`.
@@ -313,6 +315,15 @@
 **Semana:** 7 · **Bloque:** Motor de IA
 
 **Objetivo.** Levantar el servicio FastAPI con las mismas cuatro capas y conectarlo al motor de texto elegido por el usuario.
+
+Nota: admitir **otros motores y servicios con clave de API** es una idea sin decidir. No es un requisito; si se aprueba, necesita un ADR y actualizar el HOR e `INSTRUCTION.md`. La propuesta:
+
+- Con el cliente único: Ollama, Unsloth y OpenRouter primero; después, claves de OpenAI y Google Gemini. El adaptador propio de Claude sería opcional, en la fase 21.
+- En la fase 6: elegir proveedor, dirección y modelo, con una sola conexión activa. La clave (`LLM_API_KEY`) va en `.env`, nunca en la base de datos, la API ni los registros.
+- En la fase 7: parámetros opcionales según el modelo, nombre del modelo escrito a mano y errores claros de clave inválida, falta de saldo o límite de peticiones. Cada job guarda el proveedor y el modelo.
+- La nube, apagada por defecto y con aviso: la petición, la ficha y los fragmentos salen del equipo. Sin un moderador local, los textos quedan `unverified`.
+
+Nota: revisar aquí la ventana de contexto, la temperatura y los tokens de salida; la lista completa está en la [fase 10](#fase-10).
 
 **Tareas**
 
@@ -432,6 +443,8 @@
 
 **Objetivo.** Subir documentos y dejarlos indexados de forma asíncrona.
 
+Nota: antes de fijar el tamaño de los chunks, comprobar cuántos tokens lee el embedder (`max_seq_length`). Podría ser de unos 128, y entonces ignoraría el final de un chunk de 1.000–1.500 caracteres. Ver las variables de la [fase 10](#fase-10).
+
 **Tareas**
 
 - [ ] Extractores de PDF, Markdown y TXT con límites de tamaño.
@@ -473,6 +486,18 @@
 **Semana:** 11 · **Bloque:** Motor de IA
 
 **Objetivo.** Responder preguntas sobre el mundo con citas auditables y respuesta en vivo.
+
+Nota: **variables del LLM y del RAG por revisar** al llegar a las fases 7, 9, 10 y 11. Las que no tienen valor están sin decidir.
+
+| Variable | Valor en el plan |
+|---|---|
+| Tamaño y solape de los chunks | 1.000–1.500 caracteres, solape de 200 |
+| Contexto enviado al LLM | 4.000–8.000 tokens |
+| Ventana de contexto del modelo | Sin decidir; depende del motor y del modelo |
+| Temperatura (`temperature`) | Sin decidir |
+| Máximo de tokens de salida | Sin decidir; debe cubrir las extensiones corta, media y larga |
+| Fragmentos recuperados (`top_k`) | Sin decidir; en el prototipo, 4 con chunks de 400 fue insuficiente |
+| Puntuación mínima (`score_threshold`) | Sin decidir |
 
 **Tareas**
 
