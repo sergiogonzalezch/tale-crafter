@@ -20,7 +20,7 @@ root_packages = ["apps", "config"]
 [[tool.importlinter.contracts]]
 name = "Layers inside each app"
 type = "layers"
-layers = ["apps.*.routers", "apps.*.services", "apps.*.models"]
+layers = ["routers", "services", "models"]
 containers = ["apps.users", "apps.projects", "apps.documents", "apps.entities", "apps.jobs", "apps.media", "apps.dossiers", "apps.exporter"]
 
 [[tool.importlinter.contracts]]

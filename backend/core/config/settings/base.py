@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "apps.exporter",
 ]
 
+AUTH_USER_MODEL = "users.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 TIME_ZONE = "UTC"

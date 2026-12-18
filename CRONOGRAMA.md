@@ -63,13 +63,13 @@
 
 **Tareas**
 
-- [ ] Crear el repositorio desde la plantilla de INSTRUCTION.md (carpetas, pyproject, ruff, pytest, import-linter, CI mínimo).
-- [ ] Modelos núcleo mínimos en `models/`: Project, Document, Entity, GenerationJob, GeneratedText, RagCitation (solo los campos que el flujo usa).
-- [ ] Definir los puertos (Protocol) que el Core necesita: `EnginePort` (indexar documento, generar texto) y `StoragePort` (guardar archivo).
-- [ ] Escribir los adaptadores falsos en memoria (`FakeEngine`, `FakeStorage`) dentro de `tests/fakes/`.
-- [ ] Servicios: `ProjectService`, `DocumentService` (registrar → indexar por puerto → estado), `EntityService`, `TextGenerationService` (job → generar → guardar texto y citas).
-- [ ] Errores de dominio en `common/errors.py` (NotFound, Conflict, ValidationFailed, PermissionDenied) y regla «categoría válida según tipo de entidad».
-- [ ] Prueba de extremo a extremo del tronco: un solo test que recorre el flujo completo con los falsos.
+- [x] Crear el repositorio desde la plantilla de INSTRUCTION.md (carpetas, pyproject, ruff, pytest, import-linter, CI mínimo).
+- [x] Modelos núcleo mínimos en `models/`: Project, Document, Entity, GenerationJob, GeneratedText, RagCitation (solo los campos que el flujo usa).
+- [x] Definir los puertos (Protocol) que el Core necesita: `EnginePort` (indexar documento, generar texto) y `StoragePort` (guardar archivo).
+- [x] Escribir los adaptadores falsos en memoria (`FakeEngine`, `FakeStorage`) dentro de `tests/fakes/`.
+- [x] Servicios: `ProjectService`, `DocumentService` (registrar → indexar por puerto → estado), `EntityService`, `TextGenerationService` (job → generar → guardar texto y citas).
+- [x] Errores de dominio en `common/errors.py` (NotFound, Conflict, ValidationFailed, PermissionDenied) y regla «categoría válida según tipo de entidad».
+- [x] Prueba de extremo a extremo del tronco: un solo test que recorre el flujo completo con los falsos.
 
 **Archivos esperados**
 
@@ -92,9 +92,9 @@
 
 **Criterios de salida**
 
-- [ ] `make test` en verde, incluido `test_trunk_flow` ejecutado solo con falsos (sin red, sin Qdrant, sin GPU).
-- [ ] `make lint` en verde: ruff e import-linter confirman que `services` no importa `routers` ni `adapters`.
-- [ ] Ningún `views.py`, serializador ni URL todavía.
+- [x] `make test` en verde, incluido `test_trunk_flow` ejecutado solo con falsos (sin red, sin Qdrant, sin GPU).
+- [x] `make lint` en verde: ruff e import-linter confirman que `services` no importa `routers` ni `adapters`.
+- [x] Ningún `views.py`, serializador ni URL todavía.
 
 **No hacer (YAGNI)**
 

@@ -1,0 +1,58 @@
+from uuid import uuid4
+
+import pytest
+
+from apps.common.errors import ExternalServiceError, NotFound, ValidationFailed
+from apps.entities.services import EntityService
+from apps.jobs.models import GeneratedText, GenerationJob
+from apps.jobs.services import TextGenerationService
+from apps.jobs.services.ports import Citation, TextResult
+from apps.jobs.tests.fakes import FakeEngine
+from apps.projects.services import ProjectService
+
+
+@pytest.fixture
+def entities():
+    return EntityService(projects=ProjectService())
+
+
+@pytest.fixture
+def location(entities, owner, project):
+    return entities.create(
+        owner_id=owner.id, project_id=project.id, entity_type="location", name="Torre"
+    )
+
+
+def test_generate_rejects_category_before_creating_job(entities, owner, location):
+    service = TextGenerationService(engine=FakeEngine(), entities=entities)
+    with pytest.raises(ValidationFailed):
+        service.generate(owner_id=owner.id, entity_id=location.id, category="backstory")
+    assert not GenerationJob.objects.exists()
+
+
+def test_generate_rejects_entity_of_another_owner(entities, stranger, location):
+    service = TextGenerationService(engine=FakeEngine(), entities=entities)
+    with pytest.raises(NotFound):
+        service.generate(owner_id=stranger.id, entity_id=location.id, category="lore")
+    assert not GenerationJob.objects.exists()
+
+
+def test_generate_marks_job_failed_when_engine_is_down(entities, owner, location):
+    service = TextGenerationService(engine=FakeEngine(fails=True), entities=entities)
+    with pytest.raises(ExternalServiceError):
+        service.generate(owner_id=owner.id, entity_id=location.id, category="lore")
+    job = GenerationJob.objects.get()
+    assert (job.status, job.error_message) == (GenerationJob.Status.FAILED, "engine is down")
+
+
+def test_generate_rolls_back_text_when_citations_cannot_be_saved(entities, owner, location):
+    class BrokenCitationEngine(FakeEngine):
+        def generate_text(self, **kwargs):
+            citation = Citation(document_id=uuid4(), chunk_text=None, similarity_score=0.5)
+            return TextResult(content="text", citations=[citation])
+
+    service = TextGenerationService(engine=BrokenCitationEngine(), entities=entities)
+    with pytest.raises(Exception, match="NOT NULL"):
+        service.generate(owner_id=owner.id, entity_id=location.id, category="lore")
+    assert not GeneratedText.objects.exists()
+    assert GenerationJob.objects.get().status == GenerationJob.Status.FAILED

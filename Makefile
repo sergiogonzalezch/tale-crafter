@@ -1,3 +1,6 @@
+# lint-imports prints characters that the default Windows code page cannot encode.
+export PYTHONUTF8 = 1
+
 .PHONY: test lint fmt run dev-up dev-down
 test:
 	cd backend/core && pytest
