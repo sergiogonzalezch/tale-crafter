@@ -217,25 +217,31 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     pending --&gt; pending: Editar
     pending --&gt; confirmed: Confirmar
     pending --&gt; discarded: Descartar
-    confirmed --&gt; discarded: Descartar
+    confirmed --&gt; confirmed: Editar
+    confirmed --&gt; discarded: Descartar o confirmar otro
+    discarded --&gt; confirmed: Recuperar
     discarded --&gt; [*]
     confirmed --&gt; [*]: Se usa para imagen y ficha
     note right of pending
         Máximo 5 pendientes por categoría.
-        Al confirmar uno, los otros pendientes
-        de su categoría pasan a discarded.
+        Un solo confirmado por categoría:
+        al confirmar uno, los demás de su
+        categoría pasan a discarded.
     end note</pre></div><details><summary>Ver código Mermaid</summary><pre class="src">stateDiagram-v2
     [*] --&gt; pending: Generar o escribir
     pending --&gt; pending: Editar
     pending --&gt; confirmed: Confirmar
     pending --&gt; discarded: Descartar
-    confirmed --&gt; discarded: Descartar
+    confirmed --&gt; confirmed: Editar
+    confirmed --&gt; discarded: Descartar o confirmar otro
+    discarded --&gt; confirmed: Recuperar
     discarded --&gt; [*]
     confirmed --&gt; [*]: Se usa para imagen y ficha
     note right of pending
         Máximo 5 pendientes por categoría.
-        Al confirmar uno, los otros pendientes
-        de su categoría pasan a discarded.
+        Un solo confirmado por categoría:
+        al confirmar uno, los demás de su
+        categoría pasan a discarded.
     end note</pre></details></div>
 </section>
 <h2 class="group">2. Diagramas de clases</h2>
@@ -902,12 +908,12 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     R-&gt;&gt;CS: confirm(content_id)
     CS-&gt;&gt;DB: BEGIN
     CS-&gt;&gt;DB: leer contenido
-    alt Estado no es pending
+    alt Ya está confirmed
         CS--&gt;&gt;R: Conflict
         R--&gt;&gt;U: 409
-    else Es pending
+    else Es pending o discarded
+        CS-&gt;&gt;DB: marcar discarded los demás de la categoría
         CS-&gt;&gt;DB: marcar confirmed
-        CS-&gt;&gt;DB: marcar discarded los otros pending de la categoría
         CS-&gt;&gt;DB: COMMIT
         CS--&gt;&gt;R: contenido confirmado
         R--&gt;&gt;U: 200
@@ -922,12 +928,12 @@ details{margin-top:8px;font-size:13px}pre.src{background:#f0f2f8;padding:10px;bo
     R-&gt;&gt;CS: confirm(content_id)
     CS-&gt;&gt;DB: BEGIN
     CS-&gt;&gt;DB: leer contenido
-    alt Estado no es pending
+    alt Ya está confirmed
         CS--&gt;&gt;R: Conflict
         R--&gt;&gt;U: 409
-    else Es pending
+    else Es pending o discarded
+        CS-&gt;&gt;DB: marcar discarded los demás de la categoría
         CS-&gt;&gt;DB: marcar confirmed
-        CS-&gt;&gt;DB: marcar discarded los otros pending de la categoría
         CS-&gt;&gt;DB: COMMIT
         CS--&gt;&gt;R: contenido confirmado
         R--&gt;&gt;U: 200

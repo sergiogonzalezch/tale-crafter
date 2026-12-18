@@ -17,7 +17,7 @@ def test_migrations_can_be_reverted_and_reapplied(app):
     own_tables = {model._meta.db_table for model in apps.get_app_config(app).get_models()}
     before = existing_tables()
     assert own_tables <= before
-    assert "v_image_records" in before
+    assert {"v_image_records", "v_entity_contents"} <= before
     try:
         call_command("migrate", app, "zero", verbosity=0)
         assert not own_tables & existing_tables()

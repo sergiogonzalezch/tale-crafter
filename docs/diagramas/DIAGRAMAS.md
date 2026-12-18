@@ -151,13 +151,16 @@ stateDiagram-v2
     pending --> pending: Editar
     pending --> confirmed: Confirmar
     pending --> discarded: Descartar
-    confirmed --> discarded: Descartar
+    confirmed --> confirmed: Editar
+    confirmed --> discarded: Descartar o confirmar otro
+    discarded --> confirmed: Recuperar
     discarded --> [*]
     confirmed --> [*]: Se usa para imagen y ficha
     note right of pending
         Máximo 5 pendientes por categoría.
-        Al confirmar uno, los otros pendientes
-        de su categoría pasan a discarded.
+        Un solo confirmado por categoría:
+        al confirmar uno, los demás de su
+        categoría pasan a discarded.
     end note
 ```
 
@@ -542,12 +545,12 @@ sequenceDiagram
     R->>CS: confirm(content_id)
     CS->>DB: BEGIN
     CS->>DB: leer contenido
-    alt Estado no es pending
+    alt Ya está confirmed
         CS-->>R: Conflict
         R-->>U: 409
-    else Es pending
+    else Es pending o discarded
+        CS->>DB: marcar discarded los demás de la categoría
         CS->>DB: marcar confirmed
-        CS->>DB: marcar discarded los otros pending de la categoría
         CS->>DB: COMMIT
         CS-->>R: contenido confirmado
         R-->>U: 200

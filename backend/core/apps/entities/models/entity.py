@@ -16,6 +16,7 @@ class EntityType(models.TextChoices):
 
 class Entity(UUIDModel, TimestampedModel, SoftDeleteModel):
     Type = EntityType
+    soft_delete_children = ("contents",)
 
     project = models.ForeignKey(
         "projects.Project", on_delete=models.CASCADE, related_name="entities"

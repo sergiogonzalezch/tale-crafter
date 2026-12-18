@@ -1,0 +1,26 @@
+# ADR 0003 — Ciclo de contenido (fase 3)
+
+**Fecha:** 17/12/2026 · **Estado:** aceptada
+
+## Transiciones
+
+| Estado | Editar | Confirmar | Descartar |
+|---|---|---|---|
+| `pending` | sigue `pending` | `confirmed` | `discarded` |
+| `confirmed` | sigue `confirmed` | error | `discarded` |
+| `discarded` | error | `confirmed` (recuperar) | error |
+
+Una transición inválida lanza `Conflict`.
+
+## Decisiones
+
+- **`SourceTextPort`.** `ContentService` vive en `entities` y necesita textos de `jobs`, que ya depende de `entities`. El puerto evita la importación circular; lo implementa `TextGenerationService`. Sustituye a la dependencia directa del diagrama C2.
+- **Todos los métodos reciben `owner_id`**, aunque C2 no lo muestre (SEC-003).
+- **Un solo contenido confirmado por entidad y categoría** (decisión del autor del proyecto). Es el que se usa en la imagen y la ficha. Al confirmar otro, el anterior y los pendientes pasan a `discarded`. Un índice único parcial lo garantiza en la base de datos.
+- **El confirmado se puede editar** sin perder su estado, o descartar para generar otro.
+- **Un descartado se recupera confirmándolo de nuevo**, y sustituye al confirmado actual. Amplía el diagrama F5 y la regla del cronograma, que no lo contemplaban. Para editar un descartado hay que recuperarlo antes.
+- **Límite de 5 pendientes:** el sexto se rechaza con `Conflict`; no se descarta ninguno automáticamente.
+- **Cada cambio bloquea la fila de la entidad**, para que dos peticiones simultáneas no superen el límite ni confirmen dos pendientes a la vez. SQLite ignora ese bloqueo.
+- **El contenido sobrevive a su job.** `generated_text` pasa a `NULL` si se borra el texto de origen.
+- **`TextExtension` es obligatoria en `generate`** (FR-011). Los rangos de palabras los aplicará el Story Engine (fase 11).
+- **`v_entity_contents`**, aplazada en el ADR 0002, se crea aquí. Una migración que altere `entities_entitycontent` o `entities_entity` debe borrarla antes y recrearla después.

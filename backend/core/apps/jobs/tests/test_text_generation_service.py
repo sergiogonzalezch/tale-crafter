@@ -27,21 +27,27 @@ def location(entities, owner, project):
 def test_generate_rejects_category_before_creating_job(entities, owner, location):
     service = TextGenerationService(engine=FakeEngine(), entities=entities)
     with pytest.raises(ValidationFailed):
-        service.generate(owner_id=owner.id, entity_id=location.id, category="backstory")
+        service.generate(
+            owner_id=owner.id, entity_id=location.id, category="backstory", extension="scene"
+        )
     assert not GenerationJob.objects.exists()
 
 
 def test_generate_rejects_entity_of_another_owner(entities, stranger, location):
     service = TextGenerationService(engine=FakeEngine(), entities=entities)
     with pytest.raises(NotFound):
-        service.generate(owner_id=stranger.id, entity_id=location.id, category="lore")
+        service.generate(
+            owner_id=stranger.id, entity_id=location.id, category="lore", extension="scene"
+        )
     assert not GenerationJob.objects.exists()
 
 
 def test_generate_marks_job_failed_when_engine_is_down(entities, owner, location):
     service = TextGenerationService(engine=FakeEngine(fails=True), entities=entities)
     with pytest.raises(ExternalServiceError):
-        service.generate(owner_id=owner.id, entity_id=location.id, category="lore")
+        service.generate(
+            owner_id=owner.id, entity_id=location.id, category="lore", extension="scene"
+        )
     job = GenerationJob.objects.get()
     assert (job.status, job.error_message) == (GenerationJob.Status.FAILED, "engine is down")
 
@@ -54,6 +60,17 @@ def test_generate_rolls_back_text_when_citations_cannot_be_saved(entities, owner
 
     service = TextGenerationService(engine=BrokenCitationEngine(), entities=entities)
     with pytest.raises(IntegrityError):
-        service.generate(owner_id=owner.id, entity_id=location.id, category="lore")
+        service.generate(
+            owner_id=owner.id, entity_id=location.id, category="lore", extension="scene"
+        )
     assert not GeneratedText.objects.exists()
     assert GenerationJob.objects.get().status == GenerationJob.Status.FAILED
+
+
+def test_generate_rejects_unknown_extension(entities, owner, location):
+    service = TextGenerationService(engine=FakeEngine(), entities=entities)
+    with pytest.raises(ValidationFailed):
+        service.generate(
+            owner_id=owner.id, entity_id=location.id, category="lore", extension="novel"
+        )
+    assert not GenerationJob.objects.exists()
