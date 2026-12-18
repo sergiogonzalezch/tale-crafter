@@ -99,7 +99,7 @@ flowchart TD
     A([Usuario pregunta o pide una categoría]) --> B["Filtro de entrada<br/>moderación y tamaño"]
     B --> C{¿Permitido?}
     C -- No --> X["Rechazo + fila en moderation_log"]
-    C -- Sí --> D{¿Categoría válida para el tipo de entidad?}
+    C -- Sí --> D{"¿Categoría válida para la entidad<br/>y extensión válida para la categoría?"}
     D -- No --> X2[Error de dominio]
     D -- Sí --> E[Crear GenerationJob text_rag]
     E --> F{¿Caché semántica con similitud >= 0.95?}
@@ -479,7 +479,7 @@ sequenceDiagram
 
     U->>R: POST /entities/{id}/generate {categoría}
     R->>TS: generate(...)
-    TS->>TS: validar categoría y crear job
+    TS->>TS: validar categoría y extensión, y crear job
     TS->>AI: POST /query (SSE)
     AI->>F: moderar entrada
     F-->>AI: permitido

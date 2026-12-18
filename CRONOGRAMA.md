@@ -519,7 +519,8 @@
 
 - [ ] Plantillas de prompt por categoría y tipo de entidad (backstory, appearance, scene, lore).
 - [ ] Recuperación multicanal: un canal por entidad y uno de contexto común.
-- [ ] Control de extensión (sinopsis, escena, crónica).
+- [ ] Control de extensión: rangos de palabras de corta, media y larga (`synopsis`, `scene`, `chronicle`).
+- [ ] Una función única decide qué extensiones admite cada categoría, y `TextGenerationService` rechaza las demás (BR-028, ADR 0003).
 - [ ] Eliminar contenidos descartados, uno a uno o todos los de una categoría, en `ContentService` y en la API (BR-027, ADR 0003).
 
 **Archivos esperados**
@@ -527,6 +528,7 @@
 - `backend/ai_engine/app/services/story_engine.py`
 - `backend/ai_engine/app/services/prompt_templates.py`
 - `backend/core/apps/entities/services/content_service.py`
+- `backend/core/apps/jobs/services/text_generation_service.py`
 
 **Requisitos del HOR:** FR-008, FR-010, FR-011, FR-013; MOD-013
 
@@ -534,6 +536,7 @@
 
 - [ ] Prueba con dos entidades que mezcla contexto de ambas.
 - [ ] Eliminar un contenido pendiente o confirmado devuelve `Conflict`.
+- [ ] Las 8 combinaciones válidas de categoría y extensión se aceptan, y las otras 4 devuelven `ValidationFailed`.
 - [ ] Todos los prompts pasan por el constructor de la fase 7S y sus respuestas por los filtros.
 
 **No hacer (YAGNI)**
@@ -776,6 +779,7 @@
 **Tareas**
 
 - [ ] Editor de contenido con estados pendiente, confirmado y descartado.
+- [ ] Al pedir un texto, ofrecer solo las extensiones de esa categoría como Corta, Media y Larga, con sus palabras (BR-028).
 - [ ] Descartados en un carrusel, de uno en uno, con recuperar, eliminar y eliminar todos.
 - [ ] Generación de imagen con prompt editable y vista de estado.
 - [ ] Galería con todas las imágenes de la entidad y acciones para usar o quitar como avatar y banner, separadas de «Eliminar imagen».
@@ -788,7 +792,7 @@
 - `frontend/src/app/features/images/`
 - `frontend/src/app/features/dossiers/`
 
-**Requisitos del HOR:** FR-013, FR-014, FR-016, FR-018
+**Requisitos del HOR:** FR-011, FR-013, FR-014, FR-016, FR-018
 
 **Criterios de salida**
 

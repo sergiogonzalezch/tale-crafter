@@ -1,6 +1,6 @@
 # ADR 0003 — Ciclo de contenido (fase 3)
 
-**Fecha:** 17/12/2026 · **Estado:** aceptada · **Ampliada:** 18/12/2026 (eliminar descartados)
+**Fecha:** 17/12/2026 · **Estado:** aceptada · **Ampliada:** 18/12/2026 (eliminar descartados y extensión según la categoría)
 
 ## Transiciones
 
@@ -11,6 +11,19 @@
 | `discarded` | error | `confirmed` (recuperar) | error | borrado lógico |
 
 Una transición inválida lanza `Conflict`.
+
+## Extensión según la categoría
+
+La interfaz usa **Corta, Media y Larga**. El código conserva `synopsis`, `scene` y `chronicle`. Cada celda indica el nombre que puede acompañar a la extensión en esa categoría, como «Media: momento».
+
+| Categoría | Corta (`synopsis`, 150–300 palabras) | Media (`scene`, 600–1.000) | Larga (`chronicle`, 1.500–2.500) | Por defecto |
+|---|---|---|---|---|
+| Historia (`backstory`) | Resumen | Relato | Historia completa | Corta |
+| Apariencia (`appearance`) | Descripción | no válida | no válida | Corta, sin preguntarla |
+| Escena (`scene`) | no válida | Momento | Secuencia | Media |
+| Lore (`lore`) | Apunte | Artículo | Crónica | Corta |
+
+Nota: estos nombres son una ayuda para leer la interfaz, no valores del sistema. Otros sinónimos válidos: «semblanza» por resumen, «retrato» por descripción, «episodio» por secuencia y «leyenda» por apunte. Conviene no usar «Escena» como extensión, porque ya es una categoría.
 
 ## Decisiones
 
@@ -24,4 +37,5 @@ Una transición inválida lanza `Conflict`.
 - **Cada cambio bloquea la fila de la entidad**, para que dos peticiones simultáneas no superen el límite ni confirmen dos pendientes a la vez. SQLite ignora ese bloqueo.
 - **El contenido sobrevive a su job.** `generated_text` pasa a `NULL` si se borra el texto de origen.
 - **`TextExtension` es obligatoria en `generate`** (FR-011). Los rangos de palabras los aplicará el Story Engine (fase 11).
+- **La extensión depende de la categoría** (BR-028, decisión del autor del proyecto). Una apariencia larga repite rasgos y confunde el prompt de la imagen; una escena corta se queda en resumen. Hoy `generate` acepta cualquier combinación; la fase 11 rechazará las no válidas.
 - **`v_entity_contents`**, aplazada en el ADR 0002, se crea aquí. Una migración que altere `entities_entitycontent` o `entities_entity` debe borrarla antes y recrearla después.
