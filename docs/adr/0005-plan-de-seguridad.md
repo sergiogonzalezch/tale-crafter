@@ -78,7 +78,7 @@ El system prompt ayuda, pero **no es una barrera**: un modelo puede ignorarlo. N
 
 El system prompt se trata como público: no contiene secretos y ninguna defensa depende de que se desconozca.
 
-`USO_RESPONSABLE.md` fija los usos no permitidos y la responsabilidad de quien modifica o instala el proyecto. Es una política aparte: incluir restricciones de uso en la licencia la haría incompatible con la definición de código abierto (PD-014 sigue pendiente).
+`USO_RESPONSABLE.md` fija los usos no permitidos y la responsabilidad de quien modifica o instala el proyecto. Es una política aparte: incluir restricciones de uso en la licencia la haría incompatible con la definición de código abierto. La licencia es Apache-2.0 (ADR 0006).
 
 ## Streaming
 

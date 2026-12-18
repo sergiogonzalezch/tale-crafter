@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- Licencia Apache 2.0 (ADR 0006).
 - Plan de seguridad y guardrails (ADR 0005), con las fases nuevas 7S y 11S, y política de uso responsable.
 - Fase 4: API v1 de proyectos, documentos (lectura), entidades y contenidos, con filtros, errores uniformes y OpenAPI.
 - Fase 3: ciclo de contenido (pendiente, confirmado, descartado), extensión del texto y vista `v_entity_contents`.

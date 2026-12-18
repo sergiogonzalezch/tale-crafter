@@ -80,6 +80,12 @@ El contrato completo está en `docs/api/openapi.yaml`. La autenticación básica
 
 Quien usa, modifica o instala tale-crafter es responsable de ese uso y de sus cambios. Los usos no permitidos están en [`USO_RESPONSABLE.md`](USO_RESPONSABLE.md).
 
+## Licencia
+
+Copyright 2026 sergiogonzalezch. El código y la documentación se publican con la licencia [Apache 2.0](LICENSE), sin garantías. Si distribuyes una versión modificada, conserva los avisos de `LICENSE` y `NOTICE` e indica qué archivos cambiaste.
+
+Los modelos de IA no forman parte del repositorio y tienen sus propias licencias. `USO_RESPONSABLE.md` expresa la política del proyecto y no añade condiciones a la licencia.
+
 ## Nota
 
 El prototipo anterior vive en un repositorio aparte (`loremaster`); este proyecto lo rediseña.

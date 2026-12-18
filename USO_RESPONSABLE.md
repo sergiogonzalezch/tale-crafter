@@ -28,4 +28,4 @@ El repositorio original no ofrece ninguna opción para desactivar estos filtros 
 
 Una versión modificada no debe presentarse como el proyecto original ni dar a entender que su autor la respalda.
 
-Este documento es una política de uso; no sustituye a la licencia del código ni es asesoramiento legal.
+Este documento es una política de uso. No sustituye ni modifica la licencia del código (Apache 2.0, en `LICENSE`) y no es asesoramiento legal.
