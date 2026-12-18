@@ -159,7 +159,7 @@
 - [x] `ContentService`: promover un texto generado a contenido pendiente, editar, confirmar y descartar.
 - [x] Regla: un solo confirmado por categoría; al confirmar uno, los demás de su categoría pasan a `discarded`; un descartado se recupera confirmándolo; máximo 5 pendientes por categoría (ver ADR 0003).
 - [x] Reglas de categoría por tipo de entidad en `entities/services/category_rules.py` (por ejemplo, `location` sin `backstory`, `item` sin `scene`).
-- [x] Extensión del texto (sinopsis, escena, crónica) como valor tipado que `TextGenerationService` recibe.
+- [x] Extensión del texto (corta, media, larga) como valor tipado que `TextGenerationService` recibe.
 - [x] Pruebas de cada transición de estado, incluidas las inválidas.
 
 **Archivos esperados**
@@ -519,8 +519,8 @@
 
 - [ ] Plantillas de prompt por categoría y tipo de entidad (backstory, appearance, scene, lore).
 - [ ] Recuperación multicanal: un canal por entidad y uno de contexto común.
-- [ ] Control de extensión: rangos de palabras de corta, media y larga (`synopsis`, `scene`, `chronicle`).
-- [ ] Una función única decide qué extensiones admite cada categoría, y `TextGenerationService` rechaza las demás (BR-028, ADR 0003).
+- [ ] Control de extensión: rangos de palabras de corta, media y larga (`short`, `medium`, `long`).
+- [x] Una función única (`extension_rules.is_extension_allowed`) decide qué extensiones admite cada categoría, y `TextGenerationService` rechaza las demás (BR-028, ADR 0003).
 - [ ] Eliminar contenidos descartados, uno a uno o todos los de una categoría, en `ContentService` y en la API (BR-027, ADR 0003).
 
 **Archivos esperados**
@@ -528,7 +528,7 @@
 - `backend/ai_engine/app/services/story_engine.py`
 - `backend/ai_engine/app/services/prompt_templates.py`
 - `backend/core/apps/entities/services/content_service.py`
-- `backend/core/apps/jobs/services/text_generation_service.py`
+- `backend/core/apps/jobs/services/extension_rules.py`
 
 **Requisitos del HOR:** FR-008, FR-010, FR-011, FR-013; MOD-013
 
@@ -536,7 +536,7 @@
 
 - [ ] Prueba con dos entidades que mezcla contexto de ambas.
 - [ ] Eliminar un contenido pendiente o confirmado devuelve `Conflict`.
-- [ ] Las 8 combinaciones válidas de categoría y extensión se aceptan, y las otras 4 devuelven `ValidationFailed`.
+- [x] Las 8 combinaciones válidas de categoría y extensión se aceptan, y las otras 4 devuelven `ValidationFailed`.
 - [ ] Todos los prompts pasan por el constructor de la fase 7S y sus respuestas por los filtros.
 
 **No hacer (YAGNI)**

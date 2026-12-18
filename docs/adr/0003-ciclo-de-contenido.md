@@ -14,9 +14,9 @@ Una transición inválida lanza `Conflict`.
 
 ## Extensión según la categoría
 
-La interfaz usa **Corta, Media y Larga**. El código conserva `synopsis`, `scene` y `chronicle`. Cada celda indica el nombre que puede acompañar a la extensión en esa categoría, como «Media: momento».
+La interfaz usa **Corta, Media y Larga**. En el código son `short`, `medium` y `long`; antes eran `synopsis`, `scene` y `chronicle`, y `scene` se confundía con la categoría. Cada celda indica el nombre que puede acompañar a la extensión en esa categoría, como «Media: momento».
 
-| Categoría | Corta (`synopsis`, 150–300 palabras) | Media (`scene`, 600–1.000) | Larga (`chronicle`, 1.500–2.500) | Por defecto |
+| Categoría | Corta (`short`, 150–300 palabras) | Media (`medium`, 600–1.000) | Larga (`long`, 1.500–2.500) | Por defecto |
 |---|---|---|---|---|
 | Historia (`backstory`) | Resumen | Relato | Historia completa | Corta |
 | Apariencia (`appearance`) | Descripción | no válida | no válida | Corta, sin preguntarla |
@@ -37,5 +37,5 @@ Nota: estos nombres son una ayuda para leer la interfaz, no valores del sistema.
 - **Cada cambio bloquea la fila de la entidad**, para que dos peticiones simultáneas no superen el límite ni confirmen dos pendientes a la vez. SQLite ignora ese bloqueo.
 - **El contenido sobrevive a su job.** `generated_text` pasa a `NULL` si se borra el texto de origen.
 - **`TextExtension` es obligatoria en `generate`** (FR-011). Los rangos de palabras los aplicará el Story Engine (fase 11).
-- **La extensión depende de la categoría** (BR-028, decisión del autor del proyecto). Una apariencia larga repite rasgos y confunde el prompt de la imagen; una escena corta se queda en resumen. Hoy `generate` acepta cualquier combinación; la fase 11 rechazará las no válidas.
+- **La extensión depende de la categoría** (BR-028, decisión del autor del proyecto). Una apariencia larga repite rasgos y confunde el prompt de la imagen; una escena corta se queda en resumen. `generate` rechaza las combinaciones no válidas con `ValidationFailed`, y la regla vive en `jobs/services/extension_rules.py`.
 - **`v_entity_contents`**, aplazada en el ADR 0002, se crea aquí. Una migración que altere `entities_entitycontent` o `entities_entity` debe borrarla antes y recrearla después.

@@ -47,7 +47,7 @@ def generate(texts, owner, entity):
             owner_id=owner.id,
             entity_id=target.id,
             category=category,
-            extension=TextExtension.SCENE,
+            extension=TextExtension.MEDIUM,
         )
 
     return _generate

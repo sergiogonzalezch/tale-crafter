@@ -10,9 +10,9 @@ from apps.entities.services import Entity
 class TextExtension(StrEnum):
     """Length the user asks for; the engine maps it to a word range (FR-011)."""
 
-    SYNOPSIS = "synopsis"
-    SCENE = "scene"
-    CHRONICLE = "chronicle"
+    SHORT = "short"
+    MEDIUM = "medium"
+    LONG = "long"
 
 
 @dataclass(frozen=True)

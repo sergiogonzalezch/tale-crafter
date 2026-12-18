@@ -6,6 +6,7 @@ from apps.common.errors import ValidationFailed
 from apps.entities.services import EntityService, is_allowed
 from apps.jobs.models import GeneratedText, GenerationJob, RagCitation
 
+from .extension_rules import is_extension_allowed
 from .ports import EnginePort, TextExtension, TextResult
 
 
@@ -24,8 +25,10 @@ class TextGenerationService:
                 entity_type=entity.entity_type,
                 category=category,
             )
-        if extension not in TextExtension:
-            raise ValidationFailed("Extensión de texto no soportada", extension=extension)
+        if not is_extension_allowed(category=category, extension=extension):
+            raise ValidationFailed(
+                "Extensión no válida para esta categoría", category=category, extension=extension
+            )
         job = GenerationJob.objects.create(
             entity=entity,
             modality=GenerationJob.Modality.TEXT_RAG,

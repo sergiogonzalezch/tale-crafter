@@ -35,13 +35,13 @@ def test_trunk_flow(owner):
         owner_id=owner.id,
         entity_id=entity.id,
         category="backstory",
-        extension=TextExtension.SYNOPSIS,
+        extension=TextExtension.SHORT,
     )
 
     assert set(storage.files) == {document.storage_path for document in registered}
     assert all(document.status == Document.Status.INDEXED for document in registered)
     text.refresh_from_db()
-    assert (text.content, text.category) == ("synopsis backstory of Aria", "backstory")
+    assert (text.content, text.category) == ("short backstory of Aria", "backstory")
     assert [(c.rank_order, c.document_id) for c in text.citations.all()] == [
         (1, registered[0].id),
         (2, registered[1].id),
@@ -49,4 +49,4 @@ def test_trunk_flow(owner):
     job = GenerationJob.objects.get()
     assert (job.id, job.entity_id) == (text.job_id, entity.id)
     assert job.status == GenerationJob.Status.COMPLETED
-    assert job.parameters == {"category": "backstory", "extension": "synopsis"}
+    assert job.parameters == {"category": "backstory", "extension": "short"}
