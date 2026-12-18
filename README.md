@@ -15,14 +15,15 @@ Estudio open source y *local-first* para crear mundos, personajes y lore a parti
 
 ## Estado
 
-En desarrollo: fases 1 a 3 de 22 completadas. Todavía no hay API ni interfaz; la lógica se comprueba con las pruebas.
+En desarrollo: fases 1 a 4 de 22 completadas. Hay una primera API; el inicio de sesión, el motor de IA y la interfaz llegan después.
 
 | Fase | Contenido | Estado |
 |---:|---|---|
 | 1 | Tronco del servicio: proyecto → documento → entidad → texto con citas | Hecha |
 | 2 | Esquema 3FN, borrado lógico y migraciones en SQLite y PostgreSQL | Hecha |
 | 3 | Ciclo de contenido: pendiente, confirmado y descartado | Hecha |
-| 4 | API v1 | Siguiente |
+| 4 | API v1: proyectos, documentos (lectura), entidades y contenidos | Hecha |
+| 5 | Autenticación local | Siguiente |
 | 7 | Conexión con LM Studio o llama.cpp | Pendiente |
 | 15 | Interfaz web | Pendiente |
 
@@ -47,9 +48,30 @@ make test
 | `make test-pg` | Las mismas pruebas en PostgreSQL |
 | `make lint` | Estilo (ruff) y reglas de capas (import-linter) |
 | `make fmt` | Formatea el código |
+| `make run` | Inicia la API en `http://127.0.0.1:8000` |
+| `make schema` | Regenera `docs/api/openapi.yaml` |
 | `make dev-up` / `make dev-down` | Inicia o detiene PostgreSQL, Redis y Qdrant en Docker |
 
 Para `make dev-up` y `make test-pg`, define antes `POSTGRES_PASSWORD` en el entorno. Si el puerto 5432 está ocupado, define también `POSTGRES_PORT`. El resto de variables está en `.env.example`.
+
+### Probar la API
+
+Define `SECRET_KEY` en el entorno (cualquier valor sirve en local). Después crea la base de datos y un usuario:
+
+```bash
+python backend/core/manage.py migrate
+python backend/core/manage.py createsuperuser
+make run
+```
+
+En otra terminal, con ese usuario:
+
+```bash
+curl -u USUARIO -H "Content-Type: application/json" -d '{"name": "Mi mundo"}' http://127.0.0.1:8000/api/v1/projects/
+curl -u USUARIO http://127.0.0.1:8000/api/v1/projects/
+```
+
+El contrato completo está en `docs/api/openapi.yaml`. La autenticación básica es solo para desarrollo, hasta la fase 5.
 
 ## Nota
 

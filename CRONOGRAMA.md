@@ -190,12 +190,12 @@
 
 **Tareas**
 
-- [ ] Routers DRF (`DefaultRouter`) para proyectos, documentos (metadatos), entidades y contenidos; los viewsets solo traducen petición ↔ servicio.
-- [ ] Serializadores de entrada y salida en `routers/serializers.py`; validación de forma aquí, validación de negocio en servicios.
-- [ ] Filtros de listado con `django-filter` en `filters/` (tipo, tags, texto, estado) y paginación común.
-- [ ] Manejador único de excepciones: `DomainError` → respuesta HTTP con formato de error uniforme.
-- [ ] Autorización por propietario en un solo punto (`common/permissions.py`): toda consulta se restringe al dueño.
-- [ ] Esquema OpenAPI generado y prueba de contrato de los endpoints principales.
+- [x] Routers DRF (`DefaultRouter`) para proyectos, documentos (metadatos), entidades y contenidos; los viewsets solo traducen petición ↔ servicio.
+- [x] Serializadores de entrada y salida en `routers/serializers.py`; validación de forma aquí, validación de negocio en servicios.
+- [x] Filtros de listado con `django-filter` en `filters/` (tipo, tags, texto, estado) y paginación común.
+- [x] Manejador único de excepciones: `DomainError` → respuesta HTTP con formato de error uniforme.
+- [x] Autorización por propietario en un solo punto (`common/permissions.py`): toda consulta se restringe al dueño.
+- [x] Esquema OpenAPI generado y prueba de contrato de los endpoints principales.
 
 **Archivos esperados**
 
@@ -210,9 +210,9 @@
 
 **Criterios de salida**
 
-- [ ] Cada viewset tiene menos de 40 líneas y no contiene reglas de negocio.
-- [ ] Un usuario no puede leer ni modificar recursos de otro (prueba explícita).
-- [ ] `/api/schema/` publica el OpenAPI y se guarda en `docs/api/openapi.yaml`.
+- [x] Cada viewset tiene menos de 40 líneas y no contiene reglas de negocio.
+- [x] Un usuario no puede leer ni modificar recursos de otro (prueba explícita).
+- [x] `/api/schema/` publica el OpenAPI y se guarda en `docs/api/openapi.yaml`.
 
 **No hacer (YAGNI)**
 

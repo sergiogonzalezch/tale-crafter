@@ -7,7 +7,7 @@ from apps.common.errors import Conflict, NotFound, ValidationFailed
 from apps.entities.models import EntityContent
 from apps.entities.services import ContentService, EntityService
 from apps.jobs.models import GenerationJob
-from apps.jobs.services import TextExtension, TextGenerationService
+from apps.jobs.services import SourceTextService, TextExtension, TextGenerationService
 from apps.jobs.tests.fakes import FakeEngine
 from apps.projects.services import ProjectService
 
@@ -29,8 +29,8 @@ def texts(entities):
 
 
 @pytest.fixture
-def service(texts):
-    return ContentService(texts=texts)
+def service():
+    return ContentService(texts=SourceTextService())
 
 
 @pytest.fixture

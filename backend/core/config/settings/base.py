@@ -12,6 +12,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "rest_framework",
     "django_filters",
+    "drf_spectacular",
     "apps.common",
     "apps.users",
     "apps.projects",
@@ -21,6 +22,12 @@ INSTALLED_APPS = [
     "apps.media",
     "apps.dossiers",
     "apps.exporter",
+]
+
+ROOT_URLCONF = "config.urls"
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.middleware.common.CommonMiddleware",
 ]
 
 # PostgreSQL when POSTGRES_HOST is set; a local SQLite file otherwise.
@@ -42,10 +49,26 @@ else:
 
 AUTH_USER_MODEL = "users.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+LANGUAGE_CODE = "es"
 USE_TZ = True
 TIME_ZONE = "UTC"
 ENGINE_URL = os.environ.get("ENGINE_URL", "http://localhost:8001")
 
 REST_FRAMEWORK = {
+    # No authentication method until phase 5: every anonymous request is rejected.
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    "DEFAULT_PAGINATION_CLASS": "apps.common.pagination.DefaultPagination",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "apps.common.routers.error_handler.handle_exception",
+    "TEST_REQUEST_DEFAULT_FORMAT": "json",
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "tale-crafter API",
+    "VERSION": "1",
+    "SERVE_INCLUDE_SCHEMA": False,
 }

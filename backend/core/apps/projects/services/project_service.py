@@ -8,14 +8,10 @@ from apps.projects.models import Project
 
 class ProjectService:
     def create(self, *, owner_id: UUID, name: str) -> Project:
-        name = name.strip()
-        if not name:
-            raise ValidationFailed("El nombre del proyecto es obligatorio")
-        try:
-            with transaction.atomic():
-                return Project.objects.create(owner_id=owner_id, name=name)
-        except IntegrityError as error:
-            raise Conflict("Ya existe un proyecto con ese nombre", name=name) from error
+        return self._save(Project(owner_id=owner_id), name=name)
+
+    def rename(self, *, owner_id: UUID, project_id: UUID, name: str) -> Project:
+        return self._save(self.get_owned(owner_id=owner_id, project_id=project_id), name=name)
 
     def get_owned(self, *, owner_id: UUID, project_id: UUID) -> Project:
         # Someone else's project is reported as missing so its existence is not leaked.
@@ -26,3 +22,15 @@ class ProjectService:
 
     def delete(self, *, owner_id: UUID, project_id: UUID) -> None:
         self.get_owned(owner_id=owner_id, project_id=project_id).soft_delete()
+
+    @staticmethod
+    def _save(project: Project, *, name: str) -> Project:
+        project.name = name.strip()
+        if not project.name:
+            raise ValidationFailed("El nombre del proyecto es obligatorio")
+        try:
+            with transaction.atomic():
+                project.save()
+        except IntegrityError as error:
+            raise Conflict("Ya existe un proyecto con ese nombre", name=project.name) from error
+        return project

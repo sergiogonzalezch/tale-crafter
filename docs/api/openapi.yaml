@@ -1,0 +1,817 @@
+openapi: 3.0.3
+info:
+  title: tale-crafter API
+  version: '1'
+paths:
+  /api/v1/contents/:
+    get:
+      operationId: v1_contents_list
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - appearance
+          - backstory
+          - lore
+          - scene
+        description: |-
+          * `backstory` - Backstory
+          * `appearance` - Appearance
+          * `scene` - Scene
+          * `lore` - Lore
+      - in: query
+        name: entity_id
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+          enum:
+          - confirmed
+          - discarded
+          - pending
+        description: |-
+          * `pending` - Pending
+          * `confirmed` - Confirmed
+          * `discarded` - Discarded
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedContentList'
+          description: ''
+    post:
+      operationId: v1_contents_create
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentCreate'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+          description: ''
+  /api/v1/contents/{id}/:
+    get:
+      operationId: v1_contents_retrieve
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+          description: ''
+    patch:
+      operationId: v1_contents_partial_update
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedContentUpdate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+          description: ''
+  /api/v1/contents/{id}/confirm/:
+    post:
+      operationId: v1_contents_confirm_create
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+          description: ''
+  /api/v1/contents/{id}/discard/:
+    post:
+      operationId: v1_contents_discard_create
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+          description: ''
+  /api/v1/documents/:
+    get:
+      operationId: v1_documents_list
+      description: 'Metadata only: uploading files arrives in phase 9.'
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: project_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - failed
+          - indexed
+          - queued
+        description: |-
+          * `queued` - Queued
+          * `indexed` - Indexed
+          * `failed` - Failed
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDocumentList'
+          description: ''
+  /api/v1/documents/{id}/:
+    get:
+      operationId: v1_documents_retrieve
+      description: 'Metadata only: uploading files arrives in phase 9.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/entities/:
+    get:
+      operationId: v1_entities_list
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: query
+        name: entity_type
+        schema:
+          type: string
+          enum:
+          - character
+          - creature
+          - event
+          - faction
+          - item
+          - location
+        description: |-
+          * `character` - Character
+          * `creature` - Creature
+          * `location` - Location
+          * `faction` - Faction
+          * `item` - Item
+          * `event` - Event
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: project_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: tag
+        schema:
+          type: string
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEntityList'
+          description: ''
+    post:
+      operationId: v1_entities_create
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EntityCreate'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity'
+          description: ''
+  /api/v1/entities/{id}/:
+    get:
+      operationId: v1_entities_retrieve
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity'
+          description: ''
+    patch:
+      operationId: v1_entities_partial_update
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEntityUpdate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity'
+          description: ''
+    delete:
+      operationId: v1_entities_destroy
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '204':
+          description: No response body
+  /api/v1/projects/:
+    get:
+      operationId: v1_projects_list
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProjectList'
+          description: ''
+    post:
+      operationId: v1_projects_create
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectWrite'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+          description: ''
+  /api/v1/projects/{id}/:
+    get:
+      operationId: v1_projects_retrieve
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+          description: ''
+    patch:
+      operationId: v1_projects_partial_update
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProjectWrite'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+          description: ''
+    delete:
+      operationId: v1_projects_destroy
+      description: Single point that restricts every query to the authenticated owner
+        (SEC-003).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    CategoryEnum:
+      enum:
+      - backstory
+      - appearance
+      - scene
+      - lore
+      type: string
+      description: |-
+        * `backstory` - Backstory
+        * `appearance` - Appearance
+        * `scene` - Scene
+        * `lore` - Lore
+    Content:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        entity_id:
+          type: string
+          format: uuid
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        body:
+          type: string
+        state:
+          $ref: '#/components/schemas/StateEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        edited_at:
+          type: string
+          format: date-time
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - body
+      - category
+      - created_at
+      - entity_id
+      - id
+    ContentCreate:
+      type: object
+      properties:
+        generated_text_id:
+          type: string
+          format: uuid
+      required:
+      - generated_text_id
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        project_id:
+          type: string
+          format: uuid
+        filename:
+          type: string
+          maxLength: 255
+        file_type:
+          type: string
+          maxLength: 10
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - file_type
+      - filename
+      - id
+      - project_id
+    Entity:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        project_id:
+          type: string
+          format: uuid
+        entity_type:
+          $ref: '#/components/schemas/EntityTypeEnum'
+        name:
+          type: string
+          maxLength: 200
+        role_or_title:
+          type: string
+          maxLength: 150
+        tags:
+          type: array
+          items:
+            type: string
+        summary:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - entity_type
+      - id
+      - name
+      - project_id
+      - tags
+    EntityCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        role_or_title:
+          type: string
+          maxLength: 150
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 50
+        summary:
+          type: string
+        project_id:
+          type: string
+          format: uuid
+        entity_type:
+          $ref: '#/components/schemas/EntityTypeEnum'
+      required:
+      - entity_type
+      - name
+      - project_id
+    EntityTypeEnum:
+      enum:
+      - character
+      - creature
+      - location
+      - faction
+      - item
+      - event
+      type: string
+      description: |-
+        * `character` - Character
+        * `creature` - Creature
+        * `location` - Location
+        * `faction` - Faction
+        * `item` - Item
+        * `event` - Event
+    PaginatedContentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Content'
+    PaginatedDocumentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+    PaginatedEntityList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Entity'
+    PaginatedProjectList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Project'
+    PatchedContentUpdate:
+      type: object
+      properties:
+        body:
+          type: string
+    PatchedEntityUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        role_or_title:
+          type: string
+          maxLength: 150
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 50
+        summary:
+          type: string
+    PatchedProjectWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - name
+    ProjectWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+      required:
+      - name
+    StateEnum:
+      enum:
+      - pending
+      - confirmed
+      - discarded
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `confirmed` - Confirmed
+        * `discarded` - Discarded
+    StatusEnum:
+      enum:
+      - queued
+      - indexed
+      - failed
+      type: string
+      description: |-
+        * `queued` - Queued
+        * `indexed` - Indexed
+        * `failed` - Failed
