@@ -140,7 +140,7 @@ flowchart TD
     L -- No --> Y["Job failed<br/>guardar error"]
     L -- Sí --> M[Guardar archivo con StoragePort]
     M --> N[Crear MediaAsset]
-    N --> O["Asignar EntityAsset<br/>rol avatar, banner o gallery"]
+    N --> O["Asignar EntityAsset<br/>rol gallery<br/>avatar y banner los elige el usuario"]
     O --> P["Job completed"]
 ```
 
@@ -156,7 +156,7 @@ stateDiagram-v2
     confirmed --> confirmed: Editar
     confirmed --> discarded: Descartar o confirmar otro
     discarded --> confirmed: Recuperar
-    discarded --> [*]
+    discarded --> [*]: Eliminar
     confirmed --> [*]: Se usa para imagen y ficha
     note right of pending
         Máximo 5 pendientes por categoría.

@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- Regla de contenidos: solo se eliminan los descartados (BR-027, ADR 0003). Se construye en las fases 11 y 17.
+- Regla de imágenes: todas están en la galería, con un avatar y un banner como máximo por entidad; quitar el uso no elimina la imagen (BR-025, BR-026).
 - El frontend pasa de React a Angular 22, con spartan/ui y Tailwind CSS 4 (ADR 0007).
 - Documentación al día: HOR revisado, diagramas y cronograma HTML generado desde `CRONOGRAMA.md` (`make docs`).
 - Licencia Apache 2.0 (ADR 0006).

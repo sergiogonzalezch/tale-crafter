@@ -157,7 +157,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 <main>
 <div class="doc">
 
-<div class="header-bar"><span>tale-crafter · Documento HOF/HOR</span><span>Versión 2 (borrador) · revisada el 17/12/2026</span></div>
+<div class="header-bar"><span>tale-crafter · Documento HOF/HOR</span><span>Versión 2 (borrador) · revisada el 18/12/2026</span></div>
 
 <!-- ===================== 1 ===================== -->
 <section id="s1">
@@ -493,10 +493,10 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">FR-010</td><td>Ante crossovers o consultas multientidad, el sistema debe ejecutar recuperación multi-canal independiente por entidad y por contexto común.</td><td>[S3 §8.3.3]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">FR-011</td><td>El usuario debe elegir la extensión: sinopsis (~150–300 palabras), escena (~600–1.000) o crónica (~1.500–2.500).</td><td>[S3 §8.3.2]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">FR-012</td><td>Cada texto generado debe conservar sus citas (fragmento, posición, score) como registro inmutable.</td><td>[S2 §3.5-3.6][S3 §2.2]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
-    <tr><td class="id">FR-013</td><td>El contenido editable debe seguir el ciclo pending → confirmed / discarded, con marca de confirmación y auditoría de edición.</td><td>[S2 §3.7]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
+    <tr><td class="id">FR-013</td><td>El contenido editable debe seguir el ciclo pending → confirmed / discarded, con marca de confirmación y auditoría de edición. Solo los contenidos descartados se pueden eliminar (BR-027).</td><td>[S2 §3.7][U3]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">FR-014</td><td>El sistema debe generar imágenes por lotes (backends comfyui, runpod, mock) con prompt automático por LLM y prompt final editable, registrando semilla, tiempos y dimensiones.</td><td>[S2 §3.8-3.9]</td><td><span class="tag ex">EXISTENTE</span></td></tr>
     <tr><td class="id">FR-015</td><td>Toda petición a modelos debe registrarse como <code>generation_job</code> con modalidad, parámetros y estado (queued, processing, completed, failed).</td><td>[S3 §2.2.5]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
-    <tr><td class="id">FR-016</td><td>El usuario debe asignar activos a una entidad con rol (avatar, banner, gallery, theme_song, action_clip) y orden.</td><td>[S3 §2.2.9]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
+    <tr><td class="id">FR-016</td><td>El usuario debe asignar activos a una entidad con rol (avatar, banner, gallery, theme_song, action_clip) y orden. Toda imagen de la entidad está siempre en la galería; el usuario puede usarla como avatar o banner y quitarle ese uso sin eliminarla (BR-025, BR-026).</td><td>[S3 §2.2.9][U3]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">FR-017</td><td>El sistema debe exportar una entidad (<code>GET /api/v1/entities/{id}/export/</code>) como ZIP con <code>character_sheet.md</code> (frontmatter YAML) e imágenes en <code>/images/</code>; el diseño indica además exportación JSON estructurada.</td><td>[S3 §1.1.2, §6]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">FR-018</td><td>El usuario debe ensamblar un Dossier por entidad (1:1) con secciones ordenadas, texto Markdown e imagen destacada.</td><td>[S3 §2.2.10-11, §6 Fase 2]</td><td><span class="tag pl">PLANIFICADO</span></td></tr>
     <tr><td class="id">FR-019</td><td>El usuario debe poder activar o revocar un enlace no listado (<code>share_token</code>) para lectura pública del Dossier.</td><td>[S3 §4.2]</td><td><span class="tag fu">FUTURO · FLAG</span></td></tr>
@@ -604,6 +604,9 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td class="id">BR-022</td><td>Los vectores de un proyecto se generan siempre con un único modelo de embeddings; no se mezclan modelos ni dimensiones en una misma colección de Qdrant.</td><td>[U2][R1]</td></tr>
     <tr><td class="id">BR-023</td><td>Cada entidad tiene como máximo un contenido <code>confirmed</code> por categoría; al confirmar otro, el anterior y los pendientes pasan a <code>discarded</code>.</td><td>[U3]</td></tr>
     <tr><td class="id">BR-024</td><td>Un contenido <code>discarded</code> se puede recuperar confirmándolo, y sustituye al actual. Hay un máximo de 5 pendientes por categoría.</td><td>[U3]</td></tr>
+    <tr><td class="id">BR-025</td><td>Toda imagen asignada a una entidad tiene el rol <code>gallery</code>. <code>avatar</code> y <code>banner</code> son roles adicionales: hay como máximo uno de cada por entidad, y una misma imagen puede tener ambos. Al elegir otra imagen, la anterior pierde el rol y sigue en la galería.</td><td>[U3]</td></tr>
+    <tr><td class="id">BR-026</td><td>Quitar una imagen como avatar o banner no la elimina. Eliminarla es una acción distinta, que la retira de la galería junto con todos sus roles.</td><td>[U3]</td></tr>
+    <tr><td class="id">BR-027</td><td>Solo se eliminan contenidos <code>discarded</code>, uno a uno o todos los de una categoría. Un <code>pending</code> o <code>confirmed</code> debe descartarse antes. El borrado es lógico y un contenido eliminado ya no se recupera confirmándolo.</td><td>[U3]</td></tr>
   </table></div>
 </section>
 
@@ -747,7 +750,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <tr><td><code>entities</code></td><td>Entidades creativas</td><td>FK project_id; UK(project_id, name); <code>tags</code> JSONB</td></tr>
     <tr><td><code>generation_jobs</code></td><td>Auditoría multimodal</td><td>FK entity_id; modality; parameters JSONB; status</td></tr>
     <tr><td><code>generated_texts</code> / <code>rag_citations</code></td><td>Texto y citas</td><td>FK job_id CASCADE; document_id referencia suave</td></tr>
-    <tr><td><code>media_assets</code> / <code>entity_assets</code></td><td>Binarios y su rol en la ficha</td><td>media_type; UK(entity_id, media_asset_id, role)</td></tr>
+    <tr><td><code>media_assets</code> / <code>entity_assets</code></td><td>Binarios y su rol en la ficha</td><td>media_type; UK(entity_id, media_asset_id, role); un solo avatar y un solo banner por entidad (BR-025, fase 13)</td></tr>
     <tr><td><code>dossiers</code> / <code>dossier_sections</code></td><td>Ficha ensamblada y compartición</td><td>entity_id UK; share_token UK; featured_asset_id SET NULL</td></tr>
   </table></div>
 </section>
@@ -1209,7 +1212,7 @@ JWT_SECRET_KEY=&lt;secreto-propio&gt;
     <tr><td class="id">FR-007</td><td>Servicio y API de entidades</td><td>Interfaz</td></tr>
     <tr><td class="id">FR-008, FR-012, FR-015</td><td>Job, texto y citas con motor simulado; regla de categorías</td><td>Motor real y streaming (fases 7 a 11)</td></tr>
     <tr><td class="id">FR-011</td><td>Extensión obligatoria al generar</td><td>Rangos de palabras (fase 11)</td></tr>
-    <tr><td class="id">FR-013</td><td>Ciclo completo y API</td><td>Interfaz</td></tr>
+    <tr><td class="id">FR-013</td><td>Ciclo completo y API</td><td>Eliminar descartados (fase 11) e interfaz (fase 17)</td></tr>
     <tr><td class="id">FR-016, FR-018</td><td>Tablas</td><td>Servicios e interfaz (fases 13, 17 y 18)</td></tr>
     <tr><td class="id">FR-020</td><td>Borrado lógico en cascada de proyectos y entidades</td><td>Papelera, sin fase asignada</td></tr>
     <tr><td class="id">FR-021</td><td>Tabla de registro</td><td>Filtros (fases 7S a 11S)</td></tr>
@@ -1230,7 +1233,7 @@ JWT_SECRET_KEY=&lt;secreto-propio&gt;
     <tr><td class="id">S3</td><td><code>MASTER-PLAN-ESTUDIO-CREATIVO-IA.md</code></td><td>Visión 2.0, esquema 11 tablas, arquitectura, secuencias, fases, árbol de directorios, Story Engine y taxonomía de entidades.</td></tr>
     <tr><td class="id">U1</td><td>Indicaciones del responsable del proyecto (13/11/2026)</td><td>Proyecto mayormente open source, local-first; compartir = exportar la ficha; despliegue futuro mediante banderas; se conserva Django.</td></tr>
     <tr><td class="id">U2</td><td>Indicaciones del responsable del proyecto (12/12/2026)</td><td>Se abandona Ollama; se adopta LM Studio como motor de texto principal, con llama.cpp como alternativa intercambiable (se evaluaron también ComfyUI y Unsloth); se mantiene FLUX.2 [klein] 4B como modelo de imagen (Krea 2 descartada por ahora).</td></tr>
-    <tr><td class="id">U3</td><td>Indicaciones del responsable del proyecto (17/12/2026)</td><td>Un solo contenido confirmado por categoría y recuperación de descartados; plan de seguridad con las fases 7S y 11S; uso responsable; licencia Apache 2.0; frontend con Angular, spartan/ui y Tailwind CSS (ADR 0007).</td></tr>
+    <tr><td class="id">U3</td><td>Indicaciones del responsable del proyecto (17/12 y 18/12/2026)</td><td>Un solo contenido confirmado por categoría y recuperación de descartados; plan de seguridad con las fases 7S y 11S; uso responsable; licencia Apache 2.0; frontend con Angular, spartan/ui y Tailwind CSS (ADR 0007).</td></tr>
     <tr><td class="id">R1</td><td>Repositorio <code>sergiogonzalezch/loremaster</code> (rama principal, leído el 12/12/2026)</td><td>Código del prototipo: <code>backend/Dockerfile</code>, <code>app/engine/rag.py</code> y <code>app/core/config</code>; modelo de embeddings, descarga y carga desde caché.</td></tr>
   </table></div>
   <h3>Matriz de cobertura</h3>
@@ -1254,11 +1257,11 @@ JWT_SECRET_KEY=&lt;secreto-propio&gt;
   <div class="tablewrap"><table>
     <tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr>
     <tr><td class="id">1</td><td>12/11/2026</td><td>Documento inicial: 18 secciones y propuesta de autenticación con Google (sección 19).</td></tr>
-    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11, el 12/12 y el 17/12/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). Revisión 29/11: proyección de despliegue (sección 20): compartir = exportar la ficha, banderas BAN-001 a BAN-008, DR-001 (conservar Django), OBJ-012, ACT-010, MOD-009, FR-031 a FR-034, NFR-022 a NFR-025, BR-017 a BR-019, INT-013, SEC-015/016, TEC-013, RK-016 a RK-018, PD-020 a PD-024, IM-015 a IM-017. Revisión 12/12 [U2] (motores como servicios del anfitrión que el usuario abre por su cuenta: FR-037/038, NFR-028/029, BR-021, RK-022, PD-030, IM-021/022). Embeddings [R1]: embedder integrado (7.5, 12.7), FR-039 a FR-042, NFR-030, BR-022, RK-023, PD-019 decidido, PD-031, IM-023; FR-038 simplificado a una dirección y Ajustes: se abandona Ollama; LM Studio como motor de texto principal y llama.cpp como alternativa (secciones 7.2 y 7.3; PD-025 cerrada), se mantiene FLUX.2 [klein] 4B y Krea 2 queda descartada por ahora (sección 7.4); FR-035/036, NFR-026/027, SEC-017, BR-020, RK-019 a RK-021, PD-025 a PD-029, IM-018 a IM-020, DEP-016/017. Revisión 17/12 [U3]: estado de construcción (sección 21); BR-023/024; SEC-018 a SEC-022; RK-024; resueltos PD-001, PD-003, PD-005, PD-010, PD-012 y PD-014; licencia Apache 2.0; frontend con Angular en lugar de React (TEC-007, sección 8.4, ADR 0007).</td></tr>
+    <tr><td class="id">2</td><td>13/11/2026 (revisada el 29/11, el 12/12, el 17/12 y el 18/12/2026)</td><td>Dirección open source y despliegue como opción futura: objetivos OBJ-009 a OBJ-011; alcance y exclusiones; actores ACT-008/009; modos de despliegue y proveedores (7.2); componentes de distribución (8.5); FR-026 a FR-030; NFR-016 a NFR-021; BR-015/016; instalación auto-hospedada (12.6); INT-012; SEC-011 a SEC-014; TEC-011/012; riesgos RK-011 a RK-015; pendientes PD-014 a PD-019; mejoras IM-010 a IM-014. Google Auth pasa a ser opcional y desactivado por defecto (GFR-011, GAC-011/012). Revisión 29/11: proyección de despliegue (sección 20): compartir = exportar la ficha, banderas BAN-001 a BAN-008, DR-001 (conservar Django), OBJ-012, ACT-010, MOD-009, FR-031 a FR-034, NFR-022 a NFR-025, BR-017 a BR-019, INT-013, SEC-015/016, TEC-013, RK-016 a RK-018, PD-020 a PD-024, IM-015 a IM-017. Revisión 12/12 [U2] (motores como servicios del anfitrión que el usuario abre por su cuenta: FR-037/038, NFR-028/029, BR-021, RK-022, PD-030, IM-021/022). Embeddings [R1]: embedder integrado (7.5, 12.7), FR-039 a FR-042, NFR-030, BR-022, RK-023, PD-019 decidido, PD-031, IM-023; FR-038 simplificado a una dirección y Ajustes: se abandona Ollama; LM Studio como motor de texto principal y llama.cpp como alternativa (secciones 7.2 y 7.3; PD-025 cerrada), se mantiene FLUX.2 [klein] 4B y Krea 2 queda descartada por ahora (sección 7.4); FR-035/036, NFR-026/027, SEC-017, BR-020, RK-019 a RK-021, PD-025 a PD-029, IM-018 a IM-020, DEP-016/017. Revisión 17/12 [U3]: estado de construcción (sección 21); BR-023/024; SEC-018 a SEC-022; RK-024; resueltos PD-001, PD-003, PD-005, PD-010, PD-012 y PD-014; licencia Apache 2.0; frontend con Angular en lugar de React (TEC-007, sección 8.4, ADR 0007). Revisión 18/12 [U3]: uso de las imágenes de una entidad como galería, avatar y banner (FR-016, BR-025/026); eliminación de contenidos descartados (FR-013, BR-027).</td></tr>
   </table></div>
 </section>
 
-<footer class="docfoot"><span>tale-crafter · HOF/HOR Versión 2 (borrador)</span><span>Actualizado el 17/12/2026 · Proyecto open source</span></footer>
+<footer class="docfoot"><span>tale-crafter · HOF/HOR Versión 2 (borrador)</span><span>Actualizado el 18/12/2026 · Proyecto open source</span></footer>
 
 </div>
 </main>

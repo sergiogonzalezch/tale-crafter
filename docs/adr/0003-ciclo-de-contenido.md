@@ -1,14 +1,14 @@
 # ADR 0003 — Ciclo de contenido (fase 3)
 
-**Fecha:** 17/12/2026 · **Estado:** aceptada
+**Fecha:** 17/12/2026 · **Estado:** aceptada · **Ampliada:** 18/12/2026 (eliminar descartados)
 
 ## Transiciones
 
-| Estado | Editar | Confirmar | Descartar |
-|---|---|---|---|
-| `pending` | sigue `pending` | `confirmed` | `discarded` |
-| `confirmed` | sigue `confirmed` | error | `discarded` |
-| `discarded` | error | `confirmed` (recuperar) | error |
+| Estado | Editar | Confirmar | Descartar | Eliminar (fase 11) |
+|---|---|---|---|---|
+| `pending` | sigue `pending` | `confirmed` | `discarded` | error |
+| `confirmed` | sigue `confirmed` | error | `discarded` | error |
+| `discarded` | error | `confirmed` (recuperar) | error | borrado lógico |
 
 Una transición inválida lanza `Conflict`.
 
@@ -19,6 +19,7 @@ Una transición inválida lanza `Conflict`.
 - **Un solo contenido confirmado por entidad y categoría** (decisión del autor del proyecto). Es el que se usa en la imagen y la ficha. Al confirmar otro, el anterior y los pendientes pasan a `discarded`. Un índice único parcial lo garantiza en la base de datos.
 - **El confirmado se puede editar** sin perder su estado, o descartar para generar otro.
 - **Un descartado se recupera confirmándolo de nuevo**, y sustituye al confirmado actual. Amplía el diagrama F5 y la regla del cronograma, que no lo contemplaban. Para editar un descartado hay que recuperarlo antes.
+- **Solo se elimina lo descartado** (BR-027, decisión del autor del proyecto), uno a uno o todos los de una categoría. Un pendiente o un confirmado se descarta antes, para no perder por error el texto que usan la imagen y la ficha. Es un borrado lógico con los campos que `EntityContent` ya tiene. Está decidido, pero sin construir.
 - **Límite de 5 pendientes:** el sexto se rechaza con `Conflict`; no se descarta ninguno automáticamente.
 - **Cada cambio bloquea la fila de la entidad**, para que dos peticiones simultáneas no superen el límite ni confirmen dos pendientes a la vez. SQLite ignora ese bloqueo.
 - **El contenido sobrevive a su job.** `generated_text` pasa a `NULL` si se borra el texto de origen.

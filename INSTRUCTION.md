@@ -1,6 +1,6 @@
 # INSTRUCTION.md — Inicializar y construir tale-crafter
 
-> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de tale-crafter, versión 2 (revisada el 17/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
+> Documento para el **agente de código** y para el desarrollador. Se basa en el HOR de tale-crafter, versión 2 (revisada el 18/12/2026). Léelo completo antes de crear cualquier archivo y consúltalo antes de cada fase de `CRONOGRAMA.md`.
 
 ---
 

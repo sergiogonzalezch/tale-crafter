@@ -520,17 +520,20 @@
 - [ ] Plantillas de prompt por categoría y tipo de entidad (backstory, appearance, scene, lore).
 - [ ] Recuperación multicanal: un canal por entidad y uno de contexto común.
 - [ ] Control de extensión (sinopsis, escena, crónica).
+- [ ] Eliminar contenidos descartados, uno a uno o todos los de una categoría, en `ContentService` y en la API (BR-027, ADR 0003).
 
 **Archivos esperados**
 
 - `backend/ai_engine/app/services/story_engine.py`
 - `backend/ai_engine/app/services/prompt_templates.py`
+- `backend/core/apps/entities/services/content_service.py`
 
-**Requisitos del HOR:** FR-008, FR-010, FR-011; MOD-013
+**Requisitos del HOR:** FR-008, FR-010, FR-011, FR-013; MOD-013
 
 **Criterios de salida**
 
 - [ ] Prueba con dos entidades que mezcla contexto de ambas.
+- [ ] Eliminar un contenido pendiente o confirmado devuelve `Conflict`.
 - [ ] Todos los prompts pasan por el constructor de la fase 7S y sus respuestas por los filtros.
 
 **No hacer (YAGNI)**
@@ -626,6 +629,8 @@
 - [ ] Extracción de atributos visuales con el LLM a partir del contenido `confirmed`.
 - [ ] Prompt final editable por el usuario antes de enviar a ComfyUI.
 - [ ] Asignación de imágenes a la entidad con rol (avatar, banner, galería) y orden.
+- [ ] Regla de roles (BR-025): toda imagen está en la galería; un solo avatar y un solo banner por entidad, con restricción única parcial y su migración.
+- [ ] Quitar el rol de avatar o banner sin eliminar la imagen; eliminarla es una operación aparte (BR-026).
 - [ ] URLs prefirmadas o servidas con control de acceso; los activos nunca son públicos por defecto.
 - [ ] Regla de dominio: rechazar la petición si el contenido no está confirmado.
 - [ ] Seguridad (ADR 0005): validar los atributos visuales con un esquema estricto y volver a moderar el prompt si el usuario lo edita.
@@ -643,6 +648,7 @@
 
 - [ ] Pedir imagen desde un contenido pendiente devuelve error de dominio claro.
 - [ ] Un activo de otro usuario no se puede descargar.
+- [ ] Al elegir otro avatar o banner, la imagen anterior pierde el rol y sigue en la galería.
 
 **No hacer (YAGNI)**
 
@@ -770,8 +776,9 @@
 **Tareas**
 
 - [ ] Editor de contenido con estados pendiente, confirmado y descartado.
+- [ ] Descartados en un carrusel, de uno en uno, con recuperar, eliminar y eliminar todos.
 - [ ] Generación de imagen con prompt editable y vista de estado.
-- [ ] Galería y asignación de roles de imagen.
+- [ ] Galería con todas las imágenes de la entidad y acciones para usar o quitar como avatar y banner, separadas de «Eliminar imagen».
 - [ ] Editor de secciones del dossier con orden y imagen destacada.
 - [ ] Seguridad (ADR 0005): usar el mismo visor seguro de Markdown en contenidos y fichas.
 
